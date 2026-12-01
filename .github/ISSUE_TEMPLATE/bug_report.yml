@@ -1,0 +1,38 @@
+name: Bug Report
+description: Report a rendering issue, API bug, or Card Studio problem in Waka-TRACE
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thank you for reporting an issue with Waka-TRACE!
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the unexpected behavior clearly.
+    validations:
+      required: true
+  - type: input
+    id: card_url
+    attributes:
+      label: Card query or parameters (optional)
+      placeholder: "?theme=editorial&mode=dark&pattern=grid_glow"
+  - type: dropdown
+    id: provider
+    attributes:
+      label: Stats provider
+      options:
+        - WakaTime
+        - Wakapi
+        - Card Studio / UI
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Select ...
+        3. See error ...

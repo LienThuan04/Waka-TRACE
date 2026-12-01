@@ -1,0 +1,19 @@
+name: Theme or Feature Request
+description: Suggest a new card theme, background pattern, or IDE/language icon
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: Have an idea for a new Waka-TRACE theme, pattern, or customization option?
+  - type: textarea
+    id: idea
+    attributes:
+      label: Describe your idea
+      description: Share visual inspiration, layout ideas, or missing IDE/language names.
+    validations:
+      required: true
+  - type: textarea
+    id: use_case
+    attributes:
+      label: Why would this help your README or portfolio?

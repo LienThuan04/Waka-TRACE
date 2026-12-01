@@ -2,6 +2,9 @@
 
 # Waka-TRACE
 
+[![CI](https://github.com/LienThuan04/Waka-TRACE/actions/workflows/ci.yml/badge.svg)](https://github.com/LienThuan04/Waka-TRACE/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-1b1938.svg)](LICENSE)
+
 **TRACE** is the Telemetry Render & Activity Coding Engine: coding activity cards for GitHub profile READMEs and a live auto-resizing embed for websites, maintained by [LianHarman(LienThuan04)](https://github.com/LienThuan04). Ten themes, 14 PatternCraft-inspired background patterns with full tint/opacity/scale customization, automatic WCAG contrast, and active IDE header badges powered by WakaTime or Wakapi.
 
 <p align="center">

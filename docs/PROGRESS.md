@@ -19,6 +19,9 @@ Cập nhật: 2026-12-01 · **Nâng cấp 14 Pattern kiểu `patterncraft.fun`, 
   - Xây dựng **<PatternControl />** (`src/components/studio/PatternControl.tsx`) hiển thị lưới 14 thẻ thumbnail preview trực tiếp kèm slider Intensity (`5–100%`), Scale (`50–200%`), bảng chọn màu `pattern_color` và nút Reset.
 - **Pha 4 & Pha 5 — Tài liệu & Kiểm thử hoàn chỉnh:**
   - Cập nhật [README.md](../README.md), [wiki/Home.md](../wiki/Home.md), [docs/PROJECT.md](PROJECT.md), [tests/styles.test.tsx](../tests/styles.test.tsx), [tests/registry.test.ts](../tests/registry.test.ts), [tests/options.test.ts](../tests/options.test.ts), [tests/themes.test.tsx](../tests/themes.test.tsx), [tests/examples.test.ts](../tests/examples.test.ts), sinh **56 SVG mẫu** vào `public/examples/`.
+- **CI/CD & Quy chuẩn Repo Sản phẩm (`.github/`):**
+  - Thêm [ci.yml](../.github/workflows/ci.yml) với 3 job song song (`quality`: kiểm tra `.env` / lộ `waka_` API key, `pnpm lint`, `pnpm typecheck`, `pnpm test`, `python3 scripts/check-doc-links.py`; `build`: `pnpm build` Vercel + `pnpm exec opennextjs-cloudflare build` Cloudflare Workers; `audit`: `pnpm audit --prod --audit-level=high`).
+  - Thêm [dependabot.yml](../.github/dependabot.yml), [PULL_REQUEST_TEMPLATE.md](../.github/PULL_REQUEST_TEMPLATE.md), [bug_report.yml](../.github/ISSUE_TEMPLATE/bug_report.yml), [theme_request.yml](../.github/ISSUE_TEMPLATE/theme_request.yml), và gắn badge CI/MIT lên [README.md](../README.md).
 
 ## Trạng thái xác minh hiện tại
 
