@@ -12,6 +12,18 @@ function stripXmlForbiddenChars(markup: string): string {
     .replace(/[\ud800-\udbff](?![\udc00-\udfff])|(?<![\ud800-\udbff])[\udc00-\udfff]/g, "");
 }
 
+/**
+ * Inside `<foreignObject>` the content is parsed as XHTML (the SVG is loaded as an image, i.e. XML),
+ * so every nested `<svg>` needs its own SVG namespace or browsers drop it silently (invisible icons).
+ */
+function addNestedSvgNamespace(markup: string): string {
+  const rootEnd = markup.indexOf(">") + 1;
+  return (
+    markup.slice(0, rootEnd) +
+    markup.slice(rootEnd).replace(/<svg(?![^>]*\bxmlns=)(?=[\s>])/g, '<svg xmlns="http://www.w3.org/2000/svg"')
+  );
+}
+
 export function renderSvg(
   data: WakaCardData,
   options: WakaCardOptions,
@@ -39,5 +51,5 @@ export function renderSvg(
     </svg>,
   );
 
-  return `<?xml version="1.0" encoding="UTF-8"?>${stripXmlForbiddenChars(markup)}`;
+  return `<?xml version="1.0" encoding="UTF-8"?>${stripXmlForbiddenChars(addNestedSvgNamespace(markup))}`;
 }
