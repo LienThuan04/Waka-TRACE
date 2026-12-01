@@ -26,7 +26,7 @@
 
 ## Card Studio
 
-Card Studio runs at the root route `/` of your Waka-TRACE deployment. It renders live previews using the exact React theme components shared by `/live/{username}` and can switch directly to the `/api/{username}` `<img src="...">` SVG snapshot to verify GitHub README parity before copying embed code.
+Card Studio runs at the root route `/` of your Waka-TRACE deployment. It renders live previews using the exact React theme components shared by `/live/{username}` and can switch directly to the `/api/{username}` SVG snapshot (loaded as a standalone image) to verify GitHub README parity before copying embed code.
 
 1. **Identity & Source (`01 Identity & Source`):**
    - **Username or WakaTime User ID** starts **blank** so visitors can type immediately without clearing a prefilled handle. Leading `@` characters are stripped automatically.
