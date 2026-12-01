@@ -281,7 +281,7 @@ export function CardStudio({
               Turn your coding pulse into an editorial README card.
             </h1>
             <p className={styles.heroLead}>
-              Connect your WakaTime or Wakapi profile, pick from eight distinct layouts, and ship
+              Connect your WakaTime or Wakapi profile, pick from ten distinct layouts, and ship
               crisp zero-dependency SVG snapshots or live website embeds in seconds.
             </p>
             <a href="#studio" className={styles.heroPillBtn}>
@@ -1004,7 +1004,7 @@ export function CardStudio({
       <section className={styles.tealBand}>
         <div className={styles.tealInner}>
           <h2 className={styles.tealHeading}>
-            Complete your developer profile with Spotify-SPARK, Discord-PULSE &amp; Waka-TRACE.
+            Share your coding activity cleanly on GitHub READMEs and personal websites.
           </h2>
           <a
             href="https://github.com/LienThuan04/Waka-TRACE"
@@ -1026,18 +1026,18 @@ export function CardStudio({
               Suggest a theme or feature
             </a>
             <a
-              href="https://github.com/LienThuan04/Spotify-SPARK"
+              href="https://github.com/LienThuan04/Waka-TRACE/wiki"
               target="_blank"
               rel="noreferrer"
             >
-              Spotify-SPARK
+              Wiki
             </a>
             <a
-              href="https://github.com/LienThuan04/Discord-PULSE"
+              href="https://github.com/LienThuan04/Waka-TRACE"
               target="_blank"
               rel="noreferrer"
             >
-              Discord-PULSE
+              View on GitHub
             </a>
           </div>
         </div>

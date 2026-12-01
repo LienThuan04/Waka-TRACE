@@ -183,7 +183,7 @@ The hero uses a **half-bleed floating Waka-TRACE card showcase** occupying the r
 - Text `{colors.ink}` rendered in `{typography.body-md}` with persistent underline.
 
 **`footer-light`** — site-wide footer.
-- Background `{colors.canvas}`, text `{colors.ink-mute}`, type `{typography.caption}`, padding `{spacing.huge} {spacing.xl}` (`64px 24px`). Holds grouped links (Docs, Wiki, GitHub, Suggest a theme/feature, sibling links to Spotify-SPARK and Discord-PULSE) and MIT attribution for `LianHarman(LienThuan04)`.
+- Background `{colors.canvas}`, text `{colors.ink-mute}`, type `{typography.caption}`, padding `{spacing.huge} {spacing.xl}` (`64px 24px`). Holds grouped links (Docs, Wiki, GitHub, Suggest a theme/feature) and MIT attribution for `LianHarman(LienThuan04)`.
 
 ## Do's and Don'ts
 

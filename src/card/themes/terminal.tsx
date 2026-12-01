@@ -114,6 +114,7 @@ export function TerminalCard({ data, options: rawOptions, error }: CardProps) {
 
   const effectiveMode = resolveEffectiveMode(options.mode, options.bg, options.gradient);
   const promptAccent = effectiveMode === "dark" ? "#2dd4bf" : "#155555";
+  const rangeMaxChars = Math.min(32, Math.max(16, Math.floor(size.width / 22)));
 
   const css = `
 ${styled.css}
@@ -121,12 +122,14 @@ ${styled.css}
 .wt-term-inner { display: flex; flex-direction: column; gap: 12px; }
 .wt-term-top {
   height: 28px; display: flex; align-items: center; justify-content: space-between;
-  border-bottom: 1px solid transparent; padding-bottom: 8px;
+  gap: 12px; border-bottom: 1px solid transparent; padding-bottom: 8px;
 }
-.wt-term-dots { display: flex; align-items: center; gap: 6px; }
+.wt-term-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+.wt-term-dots { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 .wt-term-dot { width: 9px; height: 9px; border-radius: 9999px; }
-.wt-term-title { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 11px; }
-.wt-term-title-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wt-term-title { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1; font-size: 11px; }
+.wt-term-title-text { min-width: 0; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wt-term-range { flex-shrink: 0; font-size: 11px; white-space: nowrap; }
 .wt-term-cmd {
   height: 22px; font-size: 12px; line-height: 22px;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
@@ -168,30 +171,35 @@ ${PROJECTS_GRID_CSS}
         {sec.showHeader && (
           <div>
             <div className="wt-term-top" style={{ borderBottomColor: palette.hairline }}>
-              <div className="wt-term-dots" aria-hidden="true">
-                <span className="wt-term-dot" style={{ backgroundColor: "#ff5f56" }} />
-                <span className="wt-term-dot" style={{ backgroundColor: "#ffbd2e" }} />
-                <span className="wt-term-dot" style={{ backgroundColor: "#27c93f" }} />
-              </div>
-              <span className="wt-term-title" style={{ color: palette.inkMute }}>
-                <IdeMark
-                  editorName={data.editors[0]?.name}
-                  color={palette.ink}
-                  accent={palette.accent}
-                  mode={effectiveMode}
-                  size={15}
-                  seed={`${data.username}-terminal`}
-                />
-                <span className="wt-term-title-text">
-                  {truncateText(options.title ?? "waka-trace", 24)} · {truncateText(data.rangeLabel, 18)}
+              <div className="wt-term-left">
+                <div className="wt-term-dots" aria-hidden="true">
+                  <span className="wt-term-dot" style={{ backgroundColor: "#ff5f56" }} />
+                  <span className="wt-term-dot" style={{ backgroundColor: "#ffbd2e" }} />
+                  <span className="wt-term-dot" style={{ backgroundColor: "#27c93f" }} />
+                </div>
+                <span className="wt-term-title" style={{ color: palette.inkMute }}>
+                  <IdeMark
+                    editorName={data.editors[0]?.name}
+                    color={palette.ink}
+                    accent={palette.accent}
+                    mode={effectiveMode}
+                    size={15}
+                    seed={`${data.username}-terminal`}
+                  />
+                  <span className="wt-term-title-text" style={{ color: palette.ink, fontWeight: 600 }}>
+                    {truncateText(options.title ?? "waka-trace", 60)}
+                  </span>
                 </span>
+              </div>
+              <span className="wt-term-range" style={{ color: palette.inkMute }}>
+                {truncateText(data.rangeLabel, rangeMaxChars)}
               </span>
             </div>
             <div className="wt-term-cmd">
               <span style={{ color: promptAccent }}>$ </span>
               <span style={{ color: palette.accent }}>waka-trace</span>{" "}
               <span style={{ color: palette.inkMute }}>
-                --user {truncateText(data.displayName, 20)} --src {data.source}
+                --user {truncateText(data.displayName, 48)} --src {data.source}
               </span>
             </div>
           </div>

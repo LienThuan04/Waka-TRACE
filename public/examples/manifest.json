@@ -518,8 +518,8 @@
       "mode": "dark",
       "width": 480,
       "height": 330,
-      "bytes": 13284,
-      "sha256": "356d897ebda5d7ab3bb8e61a858e1b25035f053b0da1d4be70e3da43d7a426cc"
+      "bytes": 13627,
+      "sha256": "64dd9b0c80faa4b38e10343405a1127dd9b5578e0ff7892a39f76af22e3f828c"
     },
     {
       "relPath": "terminal-light.svg",
@@ -528,8 +528,8 @@
       "mode": "light",
       "width": 480,
       "height": 330,
-      "bytes": 13292,
-      "sha256": "b00e409d05dce51ac342b65b633b19dbbe07e80654ab7a0f3bf8dccb4ec8fbd6"
+      "bytes": 13635,
+      "sha256": "4f4b09d9fe80b665b5fd85a7c3e93cc71d4d9088ea829ff09d13e360d7b930f1"
     },
     {
       "relPath": "wave-dark.svg",

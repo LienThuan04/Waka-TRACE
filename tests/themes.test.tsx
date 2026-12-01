@@ -312,4 +312,21 @@ describe("all 8 themes matrix", () => {
       }
     }
   });
+
+  it("places IDE icon and full scalable title on the left of terminal header without 24-char truncation", () => {
+    const opts = parseOptions(
+      new URLSearchParams({
+        theme: "terminal",
+        width: "900",
+        title: "Today's programming activity",
+      }),
+    );
+    const svg = renderSvg(activeData, opts);
+    assertValidSvg(svg, 900, getTheme("terminal").measure(activeData, opts).height);
+    expect(svg).toContain('class="wt-term-left"');
+    expect(svg).toContain('class="wt-term-title"');
+    expect(svg).toContain('class="wt-term-range"');
+    expect(svg).toMatch(/Today(?:&#x27;|&apos;|')s programming activity/);
+    expect(svg).not.toContain("programming act…");
+  });
 });

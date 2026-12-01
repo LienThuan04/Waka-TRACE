@@ -146,10 +146,4 @@ pnpm dev
 - `/live/{username}` renders a live React card with auto-refresh and posts its height (`{ type: "wt:height", height }`) to parent windows for seamless portfolio embeds. Copy **Live iframe** from Card Studio and review the safe parent listener snippet in the [Wiki iframe guide](https://github.com/LienThuan04/Waka-TRACE/wiki#iframe-and-auto-resize).
 - `/api/{username}/stats` exposes normalized CORS-enabled JSON metrics for custom portfolio widgets.
 
-## Part of the Live Presence Trio
-
-- [Spotify-SPARK](https://github.com/LienThuan04/Spotify-SPARK) — Spotify currently-playing SVG & live cards
-- [Discord-PULSE](https://github.com/LienThuan04/Discord-Github-Profile) — Discord presence, activities & profile cosmetics cards
-- **Waka-TRACE** (`LienThuan04/Waka-TRACE`) — Coding telemetry cards for WakaTime & Wakapi
-
 Maintained by [LianHarman(LienThuan04)](https://github.com/LienThuan04) under the [MIT License](LICENSE).

@@ -625,11 +625,6 @@ Follow [`docs/THEME-CONTRACT.md`](https://github.com/LienThuan04/Waka-TRACE/blob
 - [Cloudflare Workers Deploy Guide](https://github.com/LienThuan04/Waka-TRACE/blob/main/docs/DEPLOY-CLOUDFLARE.md)
 - [GitHub Actions CI Workflow](https://github.com/LienThuan04/Waka-TRACE/blob/main/.github/workflows/ci.yml) (`quality`, `build` for Vercel & Cloudflare Workers, and `audit`)
 
-**Part of the Live Presence Trio:**
-- [Spotify-SPARK](https://github.com/LienThuan04/Spotify-SPARK) — Spotify currently-playing SVG & live cards
-- [Discord-PULSE](https://github.com/LienThuan04/Discord-Github-Profile) — Discord presence, activities & profile cosmetics cards
-- **Waka-TRACE** (`LienThuan04/Waka-TRACE`) — Coding telemetry cards for WakaTime & Wakapi
-
 [↑ Back to contents](#contents)
 
 ## Feedback and ideas
