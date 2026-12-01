@@ -1,0 +1,62 @@
+{
+  "data": {
+    "username": "wakapi-dev",
+    "range": "last_7_days",
+    "total_seconds": 32400,
+    "daily_average": 4628,
+    "human_readable_total": "9 hrs",
+    "human_readable_daily_average": "1 hr 17 mins",
+    "status": "ok",
+    "is_up_to_date": true,
+    "is_coding_activity_visible": true,
+    "extra_wakapi_meta": {
+      "instance": "wakapi.dev"
+    },
+    "languages": [
+      {
+        "name": "Go",
+        "total_seconds": 21600,
+        "percent": 66.7,
+        "text": "6 hrs",
+        "digital": "6:00"
+      },
+      {
+        "name": "TypeScript",
+        "total_seconds": 10800,
+        "percent": 33.3,
+        "text": "3 hrs",
+        "digital": "3:00"
+      }
+    ],
+    "editors": [
+      {
+        "name": "Neovim",
+        "total_seconds": 32400,
+        "percent": 100.0,
+        "text": "9 hrs",
+        "digital": "9:00"
+      }
+    ],
+    "operating_systems": [
+      {
+        "name": "Linux",
+        "total_seconds": 32400,
+        "percent": 100.0,
+        "text": "9 hrs",
+        "digital": "9:00"
+      }
+    ],
+    "projects": [
+      {
+        "name": "wakapi-card",
+        "total_seconds": 32400,
+        "percent": 100.0,
+        "text": "9 hrs",
+        "digital": "9:00",
+        "pagination": {
+          "page": 1
+        }
+      }
+    ]
+  }
+}

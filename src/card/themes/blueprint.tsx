@@ -1,0 +1,344 @@
+import type { CardProps, CardSize, ThemeDefinition } from "@/card/types";
+import { IdeMark } from "@/card/parts/ide-icons";
+import {
+  LANGUAGE_CHART_CSS,
+  LanguageChart,
+  measureLanguageChart,
+} from "@/card/parts/language-chart";
+import {
+  measureProjectsGrid,
+  PROJECTS_GRID_CSS,
+  ProjectsGrid,
+} from "@/card/parts/projects-grid";
+import { measureStatusNotice, StatusNotice } from "@/card/parts/status-card";
+import {
+  type EditorialPalette,
+  resolveCardBackground,
+  resolveEffectiveMode,
+  safeId,
+  truncateText,
+} from "@/card/parts/theme-kit";
+import { cardStyle } from "@/card/styles";
+import { StyleLayers } from "@/card/styles/layers";
+import { OPTION_NAMES, type WakaCardOptions } from "@/lib/options";
+import { FONT_STACKS } from "@/lib/style-options";
+import type { WakaCardData, WakaErrorInfo } from "@/lib/waka/types";
+import { getCommonSections } from "./editorial";
+
+const OUTER_PAD_Y = 44; // 19px*2 + 2px border + 4px cushion
+const HEADER_HEIGHT = 38;
+const SECTION_GAP = 14;
+const KPI_ROW_HEIGHT = 56;
+const SECTION_TITLE_HEIGHT = 20;
+const FOOTER_HEIGHT = 28;
+
+function getBlueprintPalette(options: WakaCardOptions): EditorialPalette {
+  const effective = resolveEffectiveMode(options.mode, options.bg, options.gradient);
+  const surface = resolveCardBackground(
+    options.bg ?? (effective === "light" ? "#f4f7fc" : "#0b1736"),
+    options.bg,
+    options.gradient,
+    options.gradient_angle,
+  );
+  if (effective === "light") {
+    return {
+      surface,
+      surfaceSoft: options.bg ? "rgba(255, 255, 255, 0.8)" : "#ffffff",
+      ink: "#0f2347",
+      inkMute: "#425a84",
+      inkFaint: "#677da3",
+      hairline: "rgba(37, 99, 235, 0.22)",
+      accent: options.accent ?? "#2563eb",
+      pillBg: "#0f2347",
+      pillText: "#ffffff",
+      barTrack: "rgba(37, 99, 235, 0.14)",
+    };
+  }
+  return {
+    surface,
+    surfaceSoft: "rgba(56, 189, 248, 0.08)",
+    ink: "#eef6ff",
+    inkMute: "#9ec2ea",
+    inkFaint: "#719fd0",
+    hairline: "rgba(56, 189, 248, 0.24)",
+    accent: options.accent ?? "#38bdf8",
+    pillBg: "rgba(56, 189, 248, 0.18)",
+    pillText: "#eef6ff",
+    barTrack: "rgba(56, 189, 248, 0.16)",
+  };
+}
+
+export function blueprintMeasure(
+  data: WakaCardData,
+  options: WakaCardOptions,
+  error?: WakaErrorInfo,
+): CardSize {
+  const width = Math.max(320, Math.min(900, options.width));
+  const sec = getCommonSections(data, options, error);
+  const blocks: number[] = [];
+
+  if (sec.showHeader) blocks.push(HEADER_HEIGHT);
+  if (error) {
+    blocks.push(measureStatusNotice(error, width, 72));
+  } else {
+    if (sec.kpiCount > 0) blocks.push(KPI_ROW_HEIGHT);
+    if (sec.showLangs) {
+      blocks.push(
+        SECTION_TITLE_HEIGHT + measureLanguageChart(data.languages, options.chart_style),
+      );
+    }
+    if (sec.showProjects) {
+      blocks.push(
+        SECTION_TITLE_HEIGHT + measureProjectsGrid(data.projects.length, width),
+      );
+    }
+  }
+  if (sec.showFooter) blocks.push(FOOTER_HEIGHT);
+
+  const totalBlocks = blocks.reduce((acc, h) => acc + h, 0);
+  const gaps = Math.max(0, blocks.length - 1) * SECTION_GAP;
+  return { width, height: OUTER_PAD_Y + totalBlocks + gaps };
+}
+
+export function BlueprintCard({ data, options: rawOptions, error }: CardProps) {
+  const palette = getBlueprintPalette(rawOptions);
+  const styled = cardStyle(rawOptions, blueprintTheme.supportedParams, palette);
+  const options = styled.options;
+  const size = blueprintMeasure(data, options, error);
+  const sec = getCommonSections(data, options, error);
+  const effectiveMode = resolveEffectiveMode(options.mode, options.bg, options.gradient);
+  const isDark = effectiveMode === "dark";
+
+  const showNativeBlueprint = options.pattern === "none" && options.bg !== "transparent";
+  const bpPatternId = safeId("wt-bp-native", `${data.username}-${effectiveMode}`);
+  const bpMaskId = safeId("wt-bp-mask", `${data.username}-${effectiveMode}`);
+  const bpMaskGradId = safeId("wt-bp-mgrad", `${data.username}-${effectiveMode}`);
+
+  const majorGrid = isDark ? "rgba(56, 189, 248, 0.12)" : "rgba(37, 99, 235, 0.11)";
+  const minorGrid = isDark ? "rgba(56, 189, 248, 0.045)" : "rgba(37, 99, 235, 0.045)";
+
+  const css = `
+${styled.css}
+.wt-blueprint { padding: 19px 21px; display: flex; flex-direction: column; }
+.wt-bp-inner { display: flex; flex-direction: column; gap: 14px; }
+.wt-bp-header { height: 38px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.wt-bp-kpis { display: grid; gap: 8px; }
+.wt-bp-kpi { height: 56px; padding: 9px 11px; border-radius: 6px; border: 1px solid transparent; min-width: 0; }
+.wt-kpi-label {
+  font-family: ${FONT_STACKS.mono};
+  font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.7px;
+  line-height: 13px; margin-bottom: 4px;
+}
+.wt-kpi-value {
+  font-family: ${FONT_STACKS.mono};
+  font-size: 13.5px; font-weight: 600; line-height: 18px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.wt-section-label {
+  font-family: ${FONT_STACKS.mono};
+  height: 14px; line-height: 14px; font-size: 10.5px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.7px; margin-bottom: 6px;
+}
+.wt-bp-footer {
+  font-family: ${FONT_STACKS.mono};
+  height: 28px; display: flex; align-items: center; justify-content: space-between;
+  font-size: 10.5px; line-height: 16px; padding-top: 10px; border-top: 1px dashed transparent;
+}
+.wt-status-box { padding: 12px 14px; border-radius: 6px; border: 1px solid transparent; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+.wt-status-title { font-size: 14px; font-weight: 600; line-height: 18px; }
+.wt-status-msg { font-size: 12px; line-height: 17px; }
+${LANGUAGE_CHART_CSS}
+${PROJECTS_GRID_CSS}
+`;
+
+  return (
+    <div
+      className={`${styled.rootClass} wt-blueprint`}
+      style={{
+        width: `${size.width}px`,
+        height: `${size.height}px`,
+        background: palette.surface,
+        color: palette.ink,
+        borderRadius: `${options.radius}px`,
+        border: styled.borderCss,
+      }}
+    >
+      <style>{css}</style>
+      {showNativeBlueprint && (
+        <div className="wt-style-bg" aria-hidden="true">
+          <svg width={size.width} height={size.height} viewBox={`0 0 ${size.width} ${size.height}`} fill="none">
+            <defs>
+              <pattern id={bpPatternId} width="40" height="40" patternUnits="userSpaceOnUse">
+                <path
+                  d="M 10 0 L 10 40 M 20 0 L 20 40 M 30 0 L 30 40 M 0 10 L 40 10 M 0 20 L 40 20 M 0 30 L 40 30"
+                  stroke={minorGrid}
+                  strokeWidth="0.7"
+                />
+                <path d="M 40 0 L 0 0 0 40" stroke={majorGrid} strokeWidth="1" />
+              </pattern>
+              <radialGradient id={bpMaskGradId} cx="50%" cy="46%" r="65%">
+                <stop offset="0%" stopColor="#ffffff" stopOpacity="1" />
+                <stop offset="70%" stopColor="#ffffff" stopOpacity="0.82" />
+                <stop offset="100%" stopColor="#ffffff" stopOpacity="0.2" />
+              </radialGradient>
+              <mask id={bpMaskId}>
+                <rect width={size.width} height={size.height} fill={`url(#${bpMaskGradId})`} />
+              </mask>
+            </defs>
+            <rect width={size.width} height={size.height} fill={`url(#${bpPatternId})`} mask={`url(#${bpMaskId})`} />
+            <path
+              d={`M 10 18 V 10 H 18 M ${size.width - 18} 10 H ${size.width - 10} V 18 M 10 ${size.height - 18} V ${size.height - 10} H 18 M ${size.width - 18} ${size.height - 10} H ${size.width - 10} V ${size.height - 18}`}
+              stroke={palette.accent}
+              strokeOpacity="0.45"
+              strokeWidth="1.2"
+            />
+          </svg>
+        </div>
+      )}
+      <StyleLayers
+        options={options}
+        palette={palette}
+        width={size.width}
+        height={size.height}
+        seed={`${data.username}-blueprint`}
+      />
+      <div className="wt-content-layer wt-bp-inner">
+        {sec.showHeader && (
+          <header className="wt-bp-header">
+            <div style={{ display: "flex", alignItems: "center", gap: "10px", minWidth: 0 }}>
+              <IdeMark
+                editorName={error ? undefined : data.editors[0]?.name}
+                color={palette.ink}
+                accent={palette.accent}
+                mode={effectiveMode}
+                seed={`${data.username}-blueprint`}
+              />
+              <div style={{ minWidth: 0 }}>
+                <div style={{ fontSize: "15px", fontWeight: 600, lineHeight: "18px", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                  {truncateText(options.title ?? "Coding Activity", 40)}
+                </div>
+                <div style={{ fontSize: "11px", lineHeight: "15px", color: palette.inkMute, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                  {truncateText(`${data.displayName} · ${data.source === "wakapi" ? "Wakapi" : "WakaTime"}`, 42)}
+                </div>
+              </div>
+            </div>
+            <span
+              style={{
+                flexShrink: 0,
+                padding: "4px 10px",
+                borderRadius: "6px",
+                backgroundColor: palette.pillBg,
+                color: palette.pillText,
+                border: `1px solid ${palette.hairline}`,
+                fontFamily: FONT_STACKS.mono,
+                fontSize: "10.5px",
+                fontWeight: 600,
+                lineHeight: "14px",
+              }}
+            >
+              {truncateText(data.rangeLabel, 22)}
+            </span>
+          </header>
+        )}
+
+        {error ? (
+          <StatusNotice error={error} palette={palette} width={size.width} horizontalInset={72} />
+        ) : (
+          <>
+            {sec.kpiCount > 0 && (
+              <div
+                className="wt-bp-kpis"
+                style={{ gridTemplateColumns: `repeat(${sec.kpiCount}, minmax(0, 1fr))` }}
+              >
+                {sec.showTotal && (
+                  <div
+                    className="wt-bp-kpi"
+                    style={{ backgroundColor: palette.surfaceSoft, borderColor: palette.hairline }}
+                  >
+                    <div className="wt-kpi-label" style={{ color: palette.inkMute }}>Total</div>
+                    <div className="wt-kpi-value" style={{ color: palette.ink }}>
+                      {truncateText(data.totalText, 18)}
+                    </div>
+                  </div>
+                )}
+                {sec.showDailyAvg && (
+                  <div
+                    className="wt-bp-kpi"
+                    style={{ backgroundColor: palette.surfaceSoft, borderColor: palette.hairline }}
+                  >
+                    <div className="wt-kpi-label" style={{ color: palette.inkMute }}>Daily Avg</div>
+                    <div className="wt-kpi-value" style={{ color: palette.ink }}>
+                      {truncateText(data.dailyAvgText, 18)}
+                    </div>
+                  </div>
+                )}
+                {sec.showBestDay && data.bestDay && (
+                  <div
+                    className="wt-bp-kpi"
+                    style={{ backgroundColor: palette.surfaceSoft, borderColor: palette.hairline }}
+                  >
+                    <div className="wt-kpi-label" style={{ color: palette.inkMute }}>Peak Day</div>
+                    <div className="wt-kpi-value" style={{ color: palette.accent }}>
+                      {truncateText(data.bestDay.text, 18)}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {sec.showLangs && (
+              <section>
+                <div className="wt-section-label" style={{ color: palette.inkFaint }}>
+                  {"// Language Matrix"}
+                </div>
+                <LanguageChart
+                  languages={data.languages}
+                  chartStyle={options.chart_style}
+                  langIcon={options.lang_icon}
+                  mode={effectiveMode}
+                  seed={`${data.username}-blueprint`}
+                  hidePercent={options.hide_percent}
+                  animated={options.animated}
+                  palette={palette}
+                />
+              </section>
+            )}
+
+            {sec.showProjects && (
+              <section>
+                <div className="wt-section-label" style={{ color: palette.inkFaint }}>
+                  {"// Repositories"}
+                </div>
+                <ProjectsGrid
+                  projects={data.projects}
+                  cardWidth={size.width}
+                  palette={palette}
+                  chipBg={palette.surfaceSoft}
+                />
+              </section>
+            )}
+          </>
+        )}
+
+        {sec.showFooter && (
+          <footer className="wt-bp-footer" style={{ borderTopColor: palette.hairline }}>
+            <span style={{ color: palette.inkMute, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+              {sec.footerItems.join("  ·  ")}
+            </span>
+            <span style={{ color: palette.accent, flexShrink: 0 }}>
+              {data.fromCache ? "CACHE · TRACE" : "Waka-TRACE"}
+            </span>
+          </footer>
+        )}
+      </div>
+    </div>
+  );
+}
+
+export const blueprintTheme: ThemeDefinition = {
+  name: "blueprint",
+  label: "Blueprint",
+  supportedParams: OPTION_NAMES,
+  measure: blueprintMeasure,
+  Component: BlueprintCard,
+};

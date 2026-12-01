@@ -1,0 +1,72 @@
+import { describe, expect, it } from "vitest";
+import activeFixture from "./fixtures/wakatime-active.json";
+import emptyFixture from "./fixtures/wakatime-empty.json";
+import { resolveLanguageColor } from "@/lib/waka/colors";
+import {
+  formatDuration,
+  formatHandleLabel,
+  normalizeStats,
+} from "@/lib/waka/normalize";
+
+describe("normalizeStats & helpers", () => {
+  it("resolves curated Linguist colors and deterministic fallbacks", () => {
+    expect(resolveLanguageColor("TypeScript")).toBe("#3178c6");
+    expect(resolveLanguageColor("Python")).toBe("#3572a5");
+    const customA = resolveLanguageColor("CustomLangXYZ");
+    const customB = resolveLanguageColor("CustomLangXYZ");
+    expect(customA).toBe(customB);
+    expect(customA).toMatch(/^#[0-9a-f]{6}$/);
+  });
+
+  it("formats handle labels preferring explicit displayName, then non-UUID username, then shortened UUID", () => {
+    const uuid = "66e506fe-4593-425e-9957-fefffdd20a83";
+    expect(formatHandleLabel(uuid, null, "LianHarman")).toBe("LianHarman");
+    expect(formatHandleLabel(uuid, "LianHarman", undefined)).toBe("LianHarman");
+    expect(formatHandleLabel(uuid, null, undefined)).toBe("66e506fe…");
+    expect(formatHandleLabel("wakapi-dev", null, undefined)).toBe("wakapi-dev");
+  });
+
+  it("normalizes active stats, filters Other when hideOther=true, and caps languages", () => {
+    const data = normalizeStats(activeFixture.data, {
+      username: "66e506fe-4593-425e-9957-fefffdd20a83",
+      displayName: "LianHarman",
+      source: "wakatime",
+      requestedRange: "auto",
+      maxLangs: 5,
+      maxProjects: 2,
+      hideOther: true,
+    });
+
+    expect(data.displayName).toBe("LianHarman");
+    expect(data.totalText).toBe("28 hrs 27 mins");
+    expect(data.languages.length).toBe(5);
+    expect(data.languages.some((l) => l.name === "Other")).toBe(false);
+    expect(data.languages[0]?.color).toBe("#3178c6");
+    expect(data.projects.length).toBe(2);
+    expect(data.bestDay?.text).toBe("6 hrs 42 mins");
+  });
+
+  it("handles real empty WakaTime all_time response with null username", () => {
+    const data = normalizeStats(emptyFixture.data, {
+      username: "66e506fe-4593-425e-9957-fefffdd20a83",
+      source: "wakatime",
+      requestedRange: "auto",
+      maxLangs: 5,
+      maxProjects: 3,
+      hideOther: false,
+    });
+
+    expect(data.totalSeconds).toBe(0);
+    expect(data.range).toBe("all_time");
+    expect(data.rangeLabel).toBe("All Time (since Dec 1 2026)");
+    expect(data.displayName).toBe("66e506fe…");
+    expect(data.languages).toEqual([]);
+  });
+
+  it("formats durations cleanly", () => {
+    expect(formatDuration(0)).toBe("0 mins");
+    expect(formatDuration(45)).toBe("45 secs");
+    expect(formatDuration(3660)).toBe("1 hr 1 min");
+    expect(formatDuration(7320)).toBe("2 hrs 2 mins");
+  });
+});

@@ -1,0 +1,72 @@
+# Waka-TRACE — Card Theme Contract
+
+The shared card tree renders both the GitHub README SVG snapshot (`/api/[username]`) and the live website card (`/live/[username]`). All theme components are **pure functions**: no React hooks, no network calls, no browser globals, and no implicit wall-clock reads.
+
+## Files and Types
+
+- `src/lib/waka/types.ts`: Raw WakaTime/Wakapi API response types and status enums (`ok` | `private` | `empty` | `compiling` | `not_found` | `error`).
+- `src/lib/waka/normalize.ts`: `normalizeStats(raw, options): WakaCardData`. Normalization is pure and deterministic.
+- `src/lib/waka/colors.ts`: Curated GitHub Linguist language palette and deterministic fallback color resolver.
+- `src/lib/options.ts`: `WakaCardOptions`, `OptionName`, `OPTION_NAMES`, `parseOptions(input): WakaCardOptions`. Query keys remain `snake_case`. Invalid values fall back independently without throwing.
+- `src/card/types.ts`: `CardProps`, `CardSize`, `CardError`, `ThemeDefinition`.
+- `src/card/theme-registry.ts`: `themes`, `THEME_NAMES`, `THEME_WIDTHS`, and `getTheme(name)` (falls back to `editorial`).
+- `src/card/parts/`: Shared header, summary metrics, language charts, editor/OS/project strips, and error/private/compiling fallbacks.
+- `src/card/themes/<name>.tsx`: Theme component, deterministic layout calculator, and `ThemeDefinition`. CSS is scoped under `.wt-<name>` with `wt-` prefixed keyframes.
+- `src/lib/svg/render.tsx`: Synchronous `renderSvg(data, options, error?)` wrapping `renderToStaticMarkup` (`react-dom/server.edge`) inside `<svg><foreignObject><div xmlns="http://www.w3.org/1999/xhtml">...`.
+
+```ts
+export interface CardProps {
+  data: WakaCardData;
+  options: WakaCardOptions;
+  error?: CardError;
+  target?: "svg" | "live";
+}
+
+export interface CardSize {
+  width: number;
+  height: number;
+}
+
+export interface ThemeDefinition {
+  name: string;
+  label: string;
+  supportedParams: readonly OptionName[];
+  measure(data: WakaCardData, options: WakaCardOptions, error?: CardError): CardSize;
+  Component: ComponentType<CardProps>;
+}
+```
+
+## Layout & Measurement Rules
+
+- `measure()` must return the exact outer border-box `width` and `height`.
+- Share section-height constants directly between `measure()` and `Component`.
+- Bound long labels (language names, project names, custom `title`) with ellipsis or explicit line clamps; never rely on DOM measurement, randomness, or `Date.now()`.
+- `mode=dark`, `mode=light`, empty/private/compiling states, and all `hide_*` toggles must use the exact same deterministic `measure()` math.
+- All icons, language bars, ring charts, and decorative textures must be **inline SVG or CSS only** — zero external `<img>` URLs or external font requests inside rendered cards.
+
+## Style Axes
+
+Four optional query parameters restyle any theme that opts in via `supportedParams`. Values live in `src/lib/style-options.ts` (first value is default); shared rendering lives in `src/card/styles/`.
+
+| Param | Values (Default First) | Rendered By |
+|---|---|---|
+| `chart_style` | `bar`, `stacked`, `blocks`, `pills`, `ring`, `dots` | Shared `LanguageChart` part |
+| `pattern` | `none`, `dots`, `grid`, `diagonal`, `aurora`, `waves` | `PatternLayer` inside `StyleLayers` |
+| `border` | `subtle`, `none`, `accent`, `gradient`, `glow` | Root class + `BorderFrame` inside `StyleLayers` |
+| `font` | `default`, `rounded`, `mono`, `serif`, `condensed` | Root font-family class using system font stacks |
+
+### Style Axis Rules
+
+1. **Never alter `measure()`.** Background patterns and border frames sit inside the existing box via absolute positioning (`isolation: isolate`, pattern at `z-index: -1`, border frame above content). `border=none` turns the border transparent while preserving border width.
+2. **Scoped & unique IDs.** Inline SVG `<pattern>` / `<linearGradient>` IDs (`wt-pt-*`, `wt-ring-*`) must incorporate the sanitized username + theme slug so multiple cards on the same page never collide.
+3. **Motion discipline.** Animations emit only when `animated=true`, always wrapped in `@media (prefers-reduced-motion: no-preference)`. Every animated state has a clean static frame when `animated=false`.
+4. **Emit only active rules.** Do not bloat SVG CSS with rules for unused style variants.
+5. **Explicit theme opt-in.** Themes start with `cardStyle(rawOptions, theme.supportedParams)` so undeclared axes reset to their defaults even when passed in a hand-crafted URL.
+
+## Add a Theme Checklist
+
+1. Create `src/card/themes/<name>.tsx` implementing `ThemeDefinition` and scoped CSS (`.wt-<name>`). Reuse `src/card/parts/` and `WakaCardData`; never parse raw WakaTime/Wakapi JSON in a theme.
+2. Share layout constants with deterministic `measure()`.
+3. Register the theme in `src/card/theme-registry.ts` and update `THEME_NAMES` / `THEME_WIDTHS` + `src/lib/options.ts`.
+4. Add fixture tests in `tests/` covering `dark` and `light` modes, narrow/wide widths, long language/project names, `hide_*` toggles, `empty`/`private`/`compiling`/`error` states, and exact `measure()` dimensions.
+5. Verify generated SVGs parse cleanly with `@xmldom/xmldom`, contain zero remote image/font URLs, and stay comfortably under 100 KB.

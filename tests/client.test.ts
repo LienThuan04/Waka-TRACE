@@ -1,0 +1,221 @@
+import { describe, expect, it } from "vitest";
+import activeFixture from "./fixtures/wakatime-active.json";
+import emptyFixture from "./fixtures/wakatime-empty.json";
+import wakapiFixture from "./fixtures/wakapi-active.json";
+import { fetchWakaStats, sanitizeUsername } from "@/lib/waka/client";
+
+function mockJsonResponse(status: number, body: unknown): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { "Content-Type": "application/json" },
+  });
+}
+
+describe("sanitizeUsername", () => {
+  it("strips leading @ and rejects invalid handles", () => {
+    expect(sanitizeUsername("@66e506fe-4593-425e-9957-fefffdd20a83")).toBe(
+      "66e506fe-4593-425e-9957-fefffdd20a83",
+    );
+    expect(sanitizeUsername("  LianHarman  ")).toBe("LianHarman");
+    expect(sanitizeUsername("../etc/passwd")).toBeNull();
+    expect(sanitizeUsername("")).toBeNull();
+  });
+});
+
+describe("fetchWakaStats", () => {
+  it("uses /users/{username}/stats when range=auto", async () => {
+    const requestedUrls: string[] = [];
+    const fetchMock: typeof fetch = async (input) => {
+      requestedUrls.push(String(input));
+      return mockJsonResponse(200, activeFixture);
+    };
+
+    const result = await fetchWakaStats("@66e506fe-4593-425e-9957-fefffdd20a83", {
+      source: "wakatime",
+      range: "auto",
+      displayName: "LianHarman",
+      maxLangs: 5,
+      maxProjects: 3,
+      hideOther: false,
+      fetchImpl: fetchMock,
+      env: {},
+    });
+
+    expect(requestedUrls[0]).toBe(
+      "https://wakatime.com/api/v1/users/66e506fe-4593-425e-9957-fefffdd20a83/stats",
+    );
+    expect(result.status).toBe("ok");
+    expect(result.complete).toBe(true);
+    expect(result.data.displayName).toBe("LianHarman");
+  });
+
+  it("falls back to /stats when explicit range returns HTTP 400 range mismatch", async () => {
+    const requestedUrls: string[] = [];
+    const fetchMock: typeof fetch = async (input) => {
+      const url = String(input);
+      requestedUrls.push(url);
+      if (url.endsWith("/stats/last_7_days")) {
+        return mockJsonResponse(400, {
+          error: "Time range not matching user's public stats range.",
+        });
+      }
+      return mockJsonResponse(200, activeFixture);
+    };
+
+    const result = await fetchWakaStats("66e506fe-4593-425e-9957-fefffdd20a83", {
+      source: "wakatime",
+      range: "last_7_days",
+      maxLangs: 5,
+      maxProjects: 3,
+      hideOther: false,
+      fetchImpl: fetchMock,
+      env: {},
+    });
+
+    expect(requestedUrls).toEqual([
+      "https://wakatime.com/api/v1/users/66e506fe-4593-425e-9957-fefffdd20a83/stats/last_7_days",
+      "https://wakatime.com/api/v1/users/66e506fe-4593-425e-9957-fefffdd20a83/stats",
+    ]);
+    expect(result.status).toBe("ok");
+  });
+
+  it("maps empty, private, compiling, not_found, and invalid usernames cleanly", async () => {
+    const emptyRes = await fetchWakaStats("66e506fe-4593-425e-9957-fefffdd20a83", {
+      source: "wakatime",
+      range: "auto",
+      maxLangs: 5,
+      maxProjects: 3,
+      hideOther: false,
+      fetchImpl: async () => mockJsonResponse(200, emptyFixture),
+      env: {},
+    });
+    expect(emptyRes.status).toBe("empty");
+    expect(emptyRes.complete).toBe(false);
+
+    const privateRes = await fetchWakaStats("user1", {
+      source: "wakatime",
+      range: "auto",
+      maxLangs: 5,
+      maxProjects: 3,
+      hideOther: false,
+      fetchImpl: async () => mockJsonResponse(403, { error: "Forbidden" }),
+      env: {},
+    });
+    expect(privateRes.status).toBe("private");
+
+    const compilingRes = await fetchWakaStats("user1", {
+      source: "wakatime",
+      range: "auto",
+      maxLangs: 5,
+      maxProjects: 3,
+      hideOther: false,
+      fetchImpl: async () => mockJsonResponse(202, { message: "Compiling" }),
+      env: {},
+    });
+    expect(compilingRes.status).toBe("compiling");
+
+    const notFoundRes = await fetchWakaStats("missing", {
+      source: "wakatime",
+      range: "auto",
+      maxLangs: 5,
+      maxProjects: 3,
+      hideOther: false,
+      fetchImpl: async () => mockJsonResponse(404, { error: "Not found." }),
+      env: {},
+    });
+    expect(notFoundRes.status).toBe("not_found");
+
+    const badUserRes = await fetchWakaStats("../bad", {
+      source: "wakatime",
+      range: "auto",
+      maxLangs: 5,
+      maxProjects: 3,
+      hideOther: false,
+      fetchImpl: async () => mockJsonResponse(200, activeFixture),
+      env: {},
+    });
+    expect(badUserRes.status).toBe("invalid_username");
+  });
+
+  it("supports Wakapi compatibility endpoint", async () => {
+    const requestedUrls: string[] = [];
+    const result = await fetchWakaStats("wakapi-dev", {
+      source: "wakapi",
+      range: "auto",
+      maxLangs: 5,
+      maxProjects: 3,
+      hideOther: false,
+      fetchImpl: async (input) => {
+        requestedUrls.push(String(input));
+        return mockJsonResponse(200, wakapiFixture);
+      },
+      env: { WAKAPI_API_URL: "https://wakapi.example.org" },
+    });
+
+    expect(requestedUrls[0]).toBe(
+      "https://wakapi.example.org/api/compat/wakatime/v1/users/wakapi-dev/stats/last_7_days",
+    );
+    expect(result.status).toBe("ok");
+    expect(result.data.languages[0]?.name).toBe("Go");
+  });
+
+  it("uses server-only WAKATIME_API_KEY for owner today stats and falls back to Upstash snapshot on 202", async () => {
+    const calls: Array<{ url: string; auth?: string }> = [];
+    const fetchOwner: typeof fetch = async (input, init) => {
+      const headers = init?.headers as Record<string, string> | undefined;
+      calls.push({ url: String(input), auth: headers?.Authorization });
+      return mockJsonResponse(200, {
+        data: {
+          grand_total: { total_seconds: 5400, text: "1 hr 30 mins" },
+          range: { text: "Today" },
+          languages: [{ name: "TypeScript", total_seconds: 5400, percent: 100 }],
+        },
+      });
+    };
+
+    const todayRes = await fetchWakaStats("66e506fe-4593-425e-9957-fefffdd20a83", {
+      source: "wakatime",
+      range: "today",
+      displayName: "LianHarman",
+      maxLangs: 5,
+      maxProjects: 3,
+      hideOther: false,
+      fetchImpl: fetchOwner,
+      env: {
+        WAKATIME_API_KEY: "waka_secret_test",
+        WAKATIME_OWNER_USERNAME: "66e506fe-4593-425e-9957-fefffdd20a83",
+      },
+    });
+
+    expect(calls[0]?.url).toBe("https://wakatime.com/api/v1/users/current/status_bar/today");
+    expect(calls[0]?.auth).toMatch(/^Basic /);
+    expect(todayRes.status).toBe("ok");
+    expect(todayRes.data.totalText).toBe("1 hr 30 mins");
+
+    const cachedPayload = JSON.stringify(todayRes.data);
+    const storeFallback = await fetchWakaStats("66e506fe-4593-425e-9957-fefffdd20a83", {
+      source: "wakatime",
+      range: "auto",
+      displayName: "LianHarman",
+      maxLangs: 5,
+      maxProjects: 3,
+      hideOther: false,
+      fetchImpl: async (input) => {
+        const url = String(input);
+        if (url.startsWith("https://upstash.example.com/get/")) {
+          return mockJsonResponse(200, { result: cachedPayload });
+        }
+        return mockJsonResponse(202, { message: "Compiling" });
+      },
+      env: {
+        KV_REST_API_URL: "https://upstash.example.com",
+        KV_REST_API_TOKEN: "token123",
+      },
+    });
+
+    expect(storeFallback.status).toBe("ok");
+    expect(storeFallback.fromStore).toBe(true);
+    expect(storeFallback.complete).toBe(false);
+    expect(storeFallback.data.fromCache).toBe(true);
+  });
+});

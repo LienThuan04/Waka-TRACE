@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" width="480" height="330" viewBox="0 0 480 330" role="img" aria-label="LianHarman&#x27;s coding activity"><foreignObject x="0" y="0" width="480" height="330"><div xmlns="http://www.w3.org/1999/xhtml"><div class="wt-root wt-font-default wt-border-subtle wt-terminal" style="width:480px;height:330px;background:#fafaf8;color:#292827;border-radius:16px;border:1px solid #e8e4dd"><style>
+.wt-root { position: relative; overflow: hidden; isolation: isolate; box-sizing: border-box; font-family: ui-monospace, "SFMono-Regular", "Cascadia Code", Menlo, Consolas, monospace; -webkit-font-smoothing: antialiased; }
+.wt-root *, .wt-root *::before, .wt-root *::after { box-sizing: border-box; }
+.wt-style-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.wt-style-border { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+.wt-content-layer { position: relative; z-index: 2; }
+
+@keyframes wtGrow {
+  from { transform: scaleX(0); transform-origin: left center; }
+  to { transform: scaleX(1); transform-origin: left center; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wt-bar-animated {
+    animation: wtGrow 550ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+.wt-terminal { padding: 17px 20px; display: flex; flex-direction: column; }
+.wt-term-inner { display: flex; flex-direction: column; gap: 12px; }
+.wt-term-top {
+  height: 28px; display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid transparent; padding-bottom: 8px;
+}
+.wt-term-dots { display: flex; align-items: center; gap: 6px; }
+.wt-term-dot { width: 9px; height: 9px; border-radius: 9999px; }
+.wt-term-cmd {
+  height: 22px; font-size: 12px; line-height: 22px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.wt-term-summary {
+  height: 24px; display: flex; align-items: center; gap: 14px; font-size: 12px; line-height: 24px;
+  white-space: nowrap; overflow: hidden;
+}
+.wt-section-label { height: 14px; line-height: 14px; font-size: 11px; font-weight: 600; letter-spacing: 0.4px; margin-bottom: 6px; }
+.wt-term-footer { height: 26px; display: flex; align-items: center; justify-content: space-between; font-size: 11px; line-height: 16px; border-top: 1px solid transparent; padding-top: 8px; }
+.wt-status-box { padding: 12px 14px; border-radius: 6px; border: 1px solid transparent; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+.wt-status-title { font-size: 13px; font-weight: 600; line-height: 18px; }
+.wt-status-msg { font-size: 11px; line-height: 17px; }
+
+.wt-lang-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.wt-lang-row {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+  height: 22px;
+}
+.wt-lang-segment-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 20px;
+  font-size: 12px;
+}
+.wt-lang-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 14px;
+  height: 14px;
+}
+.wt-lang-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.wt-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  flex-shrink: 0;
+}
+.wt-lang-name {
+  font-weight: 540;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wt-lang-value {
+  flex-shrink: 0;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.wt-bar-track {
+  width: 100%;
+  height: 4px;
+  border-radius: 9999px;
+  overflow: hidden;
+}
+.wt-bar-fill {
+  height: 100%;
+  border-radius: 9999px;
+}
+.wt-lang-stacked {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.wt-stacked-track {
+  display: flex;
+  width: 100%;
+  border-radius: 9999px;
+  overflow: hidden;
+  gap: 1px;
+}
+.wt-stacked-legend {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 12px;
+}
+.wt-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  height: 16px;
+  font-size: 11px;
+  line-height: 16px;
+}
+.wt-legend-name {
+  font-weight: 540;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wt-legend-val {
+  margin-left: auto;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+.wt-segments {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+}
+.wt-seg-block {
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+}
+.wt-seg-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+}
+.wt-pills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.wt-lang-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  font-size: 11px;
+  line-height: 14px;
+  min-width: 0;
+}
+.wt-ring-wrap {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.wt-ring-legend {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+
+.wt-projects-grid {
+  display: grid;
+  gap: 6px;
+}
+.wt-proj-chip {
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+  font-size: 11px;
+  line-height: 14px;
+}
+.wt-proj-name {
+  font-weight: 540;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.wt-proj-time {
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+</style><div class="wt-content-layer wt-term-inner"><div><div class="wt-term-top" style="border-bottom-color:#e8e4dd"><div class="wt-term-dots" aria-hidden="true"><span class="wt-term-dot" style="background-color:#ff5f56"></span><span class="wt-term-dot" style="background-color:#ffbd2e"></span><span class="wt-term-dot" style="background-color:#27c93f"></span></div><span style="font-size:11px;color:#64615e">waka-trace · Last 7 Days</span></div><div class="wt-term-cmd"><span style="color:#155555">$ </span><span style="color:#1b1938">waka-trace</span> <span style="color:#64615e">--user LianHarman --src wakatime</span></div></div><div class="wt-term-summary"><span><span style="color:#64615e">total=</span><strong style="color:#292827">28 hrs 27 mins</strong></span><span><span style="color:#64615e">avg=</span><strong style="color:#292827">4 hrs 3 mins</strong></span><span><span style="color:#64615e">peak=</span><strong style="color:#292827">6 hrs 42 mins</strong></span></div><section><div class="wt-section-label" style="color:#155555">// languages</div><div class="wt-lang-list"><div class="wt-lang-row"><div class="wt-lang-meta"><div class="wt-lang-label"><span class="wt-dot" style="background-color:#3178c6" aria-hidden="true"></span><span class="wt-lang-name" style="color:#292827">TypeScript</span></div><span class="wt-lang-value" style="color:#64615e">14 hrs 33 mins · 49.4%</span></div><div class="wt-bar-track" style="background-color:#e8e4dd"><div class="wt-bar-fill wt-bar-animated" style="width:49.4%;background-color:#3178c6"></div></div></div><div class="wt-lang-row"><div class="wt-lang-meta"><div class="wt-lang-label"><span class="wt-dot" style="background-color:#3572a5" aria-hidden="true"></span><span class="wt-lang-name" style="color:#292827">Python</span></div><span class="wt-lang-value" style="color:#64615e">6 hrs 41 mins · 22.7%</span></div><div class="wt-bar-track" style="background-color:#e8e4dd"><div class="wt-bar-fill wt-bar-animated" style="width:22.7%;background-color:#3572a5"></div></div></div><div class="wt-lang-row"><div class="wt-lang-meta"><div class="wt-lang-label"><span class="wt-dot" style="background-color:#663399" aria-hidden="true"></span><span class="wt-lang-name" style="color:#292827">CSS</span></div><span class="wt-lang-value" style="color:#64615e">4 hrs 6 mins · 14.0%</span></div><div class="wt-bar-track" style="background-color:#e8e4dd"><div class="wt-bar-fill wt-bar-animated" style="width:14%;background-color:#663399"></div></div></div><div class="wt-lang-row"><div class="wt-lang-meta"><div class="wt-lang-label"><span class="wt-dot" style="background-color:#292929" aria-hidden="true"></span><span class="wt-lang-name" style="color:#292827">JSON</span></div><span class="wt-lang-value" style="color:#64615e">1 hr 43 mins · 5.8%</span></div><div class="wt-bar-track" style="background-color:#e8e4dd"><div class="wt-bar-fill wt-bar-animated" style="width:5.8%;background-color:#292929"></div></div></div><div class="wt-lang-row"><div class="wt-lang-meta"><div class="wt-lang-label"><span class="wt-dot" style="background-color:#083fa1" aria-hidden="true"></span><span class="wt-lang-name" style="color:#292827">Markdown</span></div><span class="wt-lang-value" style="color:#64615e">1 hr 22 mins · 4.6%</span></div><div class="wt-bar-track" style="background-color:#e8e4dd"><div class="wt-bar-fill wt-bar-animated" style="width:4.6%;background-color:#083fa1"></div></div></div></div></section><footer class="wt-term-footer" style="border-top-color:#e8e4dd"><span style="color:#64615e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">IDE: VS Code, Cursor | OS: Windows</span><span style="color:#8a8682;flex-shrink:0">exit 0</span></footer></div></div></div></foreignObject></svg>

@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "waka-trace",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-10",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "waka-trace" }],
+  "observability": { "enabled": true },
+  "vars": {
+    "FEEDBACK_URL": "https://lian.harmanit.workers.dev",
+    "WAKATIME_API_URL": "https://wakatime.com/api/v1",
+    "WAKAPI_API_URL": "https://wakapi.dev"
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "data": {
+    "username": "LianHarman",
+    "user_id": "66e506fe-4593-425e-9957-fefffdd20a83",
+    "range": "last_7_days",
+    "human_readable_range": "last 7 days",
+    "total_seconds": 102420.5,
+    "total_seconds_including_other_language": 106020.5,
+    "daily_average": 14631.5,
+    "daily_average_including_other_language": 15145.7,
+    "human_readable_total": "28 hrs 27 mins",
+    "human_readable_total_including_other_language": "29 hrs 27 mins",
+    "human_readable_daily_average": "4 hrs 3 mins",
+    "human_readable_daily_average_including_other_language": "4 hrs 12 mins",
+    "is_up_to_date": true,
+    "is_including_today": false,
+    "is_coding_activity_visible": true,
+    "is_language_usage_visible": true,
+    "is_editor_usage_visible": true,
+    "is_category_usage_visible": true,
+    "is_os_usage_visible": true,
+    "best_day": {
+      "date": "2026-11-28",
+      "text": "6 hrs 42 mins",
+      "total_seconds": 24120
+    },
+    "languages": [
+      {
+        "name": "TypeScript",
+        "total_seconds": 52400,
+        "percent": 49.4,
+        "digital": "14:33",
+        "text": "14 hrs 33 mins"
+      },
+      {
+        "name": "Python",
+        "total_seconds": 24100,
+        "percent": 22.7,
+        "digital": "6:41",
+        "text": "6 hrs 41 mins"
+      },
+      {
+        "name": "CSS",
+        "total_seconds": 14800,
+        "percent": 14.0,
+        "digital": "4:06",
+        "text": "4 hrs 6 mins"
+      },
+      {
+        "name": "JSON",
+        "total_seconds": 6200,
+        "percent": 5.8,
+        "digital": "1:43",
+        "text": "1 hr 43 mins"
+      },
+      {
+        "name": "Markdown",
+        "total_seconds": 4920.5,
+        "percent": 4.6,
+        "digital": "1:22",
+        "text": "1 hr 22 mins"
+      },
+      {
+        "name": "Other",
+        "total_seconds": 3600,
+        "percent": 3.5,
+        "digital": "1:00",
+        "text": "1 hr"
+      }
+    ],
+    "editors": [
+      {
+        "name": "VS Code",
+        "total_seconds": 86000,
+        "percent": 81.1,
+        "digital": "23:53",
+        "text": "23 hrs 53 mins"
+      },
+      {
+        "name": "Cursor",
+        "total_seconds": 20020.5,
+        "percent": 18.9,
+        "digital": "5:33",
+        "text": "5 hrs 33 mins"
+      }
+    ],
+    "operating_systems": [
+      {
+        "name": "Windows",
+        "total_seconds": 106020.5,
+        "percent": 100.0,
+        "digital": "29:27",
+        "text": "29 hrs 27 mins"
+      }
+    ],
+    "categories": [
+      {
+        "name": "Coding",
+        "total_seconds": 98000,
+        "percent": 92.4,
+        "digital": "27:13",
+        "text": "27 hrs 13 mins"
+      },
+      {
+        "name": "Debugging",
+        "total_seconds": 8020.5,
+        "percent": 7.6,
+        "digital": "2:13",
+        "text": "2 hrs 13 mins"
+      }
+    ],
+    "projects": [
+      {
+        "name": "Waka-TRACE",
+        "total_seconds": 48200,
+        "percent": 45.5,
+        "digital": "13:23",
+        "text": "13 hrs 23 mins"
+      },
+      {
+        "name": "Discord-PULSE",
+        "total_seconds": 36400,
+        "percent": 34.3,
+        "digital": "10:06",
+        "text": "10 hrs 6 mins"
+      },
+      {
+        "name": "Spotify-SPARK",
+        "total_seconds": 21420.5,
+        "percent": 20.2,
+        "digital": "5:57",
+        "text": "5 hrs 57 mins"
+      }
+    ],
+    "ai_models": []
+  }
+}

@@ -1,0 +1,315 @@
+import { DOMParser } from "@xmldom/xmldom";
+import { describe, expect, it } from "vitest";
+import activeFixture from "./fixtures/wakatime-active.json";
+import { getTheme, THEME_NAMES } from "@/card/theme-registry";
+import type { CardError } from "@/card/types";
+import { parseOptions } from "@/lib/options";
+import { renderSvg } from "@/lib/svg/render";
+import { createFallbackCardData, normalizeStats } from "@/lib/waka/normalize";
+
+function assertValidSvg(svg: string, width: number, height: number): void {
+  expect(svg.startsWith('<?xml version="1.0" encoding="UTF-8"?>')).toBe(true);
+  const withoutXmlns = svg
+    .replaceAll('xmlns="http://www.w3.org/2000/svg"', "")
+    .replaceAll('xmlns="http://www.w3.org/1999/xhtml"', "");
+  expect(withoutXmlns).not.toMatch(/https?:\/\//i);
+  expect(Buffer.byteLength(svg, "utf8")).toBeLessThan(60_000);
+
+  const errors: string[] = [];
+  const doc = new DOMParser({
+    onError: (_lvl, msg) => errors.push(msg),
+  }).parseFromString(svg, "image/svg+xml");
+
+  expect(errors).toEqual([]);
+  expect(doc.documentElement?.tagName).toBe("svg");
+  expect(doc.documentElement?.getAttribute("width")).toBe(String(width));
+  expect(doc.documentElement?.getAttribute("height")).toBe(String(height));
+}
+
+describe("all 8 themes matrix", () => {
+  const activeData = normalizeStats(activeFixture.data, {
+    username: "66e506fe-4593-425e-9957-fefffdd20a83",
+    displayName: "LianHarman",
+    source: "wakatime",
+    requestedRange: "auto",
+    maxLangs: 5,
+    maxProjects: 3,
+    hideOther: false,
+  });
+
+  const longData = normalizeStats(
+    {
+      ...activeFixture.data,
+      languages: [
+        { name: "VeryLongCustomLanguageNameForOverflowTesting", total_seconds: 50000, percent: 60 },
+        { name: "AnotherExtremelyLongLanguageIdentifier", total_seconds: 30000, percent: 40 },
+      ],
+      projects: [
+        { name: "super-long-enterprise-monorepo-project-name", total_seconds: 50000, percent: 100 },
+      ],
+    },
+    {
+      username: "very-long-developer-handle-for-truncation-checks",
+      displayName: "LianHarmanWithAnExtraordinaryLongDisplayName",
+      source: "wakatime",
+      requestedRange: "all_time",
+      maxLangs: 5,
+      maxProjects: 3,
+      hideOther: false,
+    },
+  );
+
+  const fallbackData = createFallbackCardData(
+    "66e506fe-4593-425e-9957-fefffdd20a83",
+    "LianHarman",
+    "wakatime",
+    "auto",
+  );
+
+  const errorStates: CardError[] = [
+    { status: "empty", title: "No public coding activity yet", message: "Keep coding in your IDE." },
+    { status: "private", title: "Profile stats are private", message: "Enable public stats." },
+    { status: "compiling", title: "Compiling coding stats", message: "Refresh shortly." },
+    { status: "not_found", title: "WakaTime user not found", message: "No matching profile." },
+  ];
+
+  for (const themeName of THEME_NAMES) {
+    describe(`theme=${themeName}`, () => {
+      for (const mode of ["dark", "light"] as const) {
+        it(`renders valid XML in ${mode} mode with active data & hide toggles`, () => {
+          const def = getTheme(themeName);
+          const opts = parseOptions(
+            new URLSearchParams({
+              theme: themeName,
+              mode,
+              display_name: "LianHarman",
+              hide_projects: "false",
+            }),
+          );
+          const size = def.measure(activeData, opts);
+          const svg = renderSvg(activeData, opts);
+          assertValidSvg(svg, size.width, size.height);
+
+          const hiddenOpts = parseOptions(
+            new URLSearchParams({
+              theme: themeName,
+              mode,
+              hide_total: "true",
+              hide_daily_avg: "true",
+              hide_best_day: "true",
+              hide_langs: "true",
+              hide_editors: "true",
+              hide_os: "true",
+              hide_header: "true",
+            }),
+          );
+          const hiddenSize = def.measure(activeData, hiddenOpts);
+          const hiddenSvg = renderSvg(activeData, hiddenOpts);
+          assertValidSvg(hiddenSvg, hiddenSize.width, hiddenSize.height);
+        });
+      }
+
+      it("handles long labels and all fallback/error states cleanly", () => {
+        const def = getTheme(themeName);
+        const longOpts = parseOptions(
+          new URLSearchParams({
+            theme: themeName,
+            title: "A Very Long Custom Card Title That Should Truncate Safely Without Overflow",
+            hide_projects: "false",
+          }),
+        );
+        const longSize = def.measure(longData, longOpts);
+        assertValidSvg(renderSvg(longData, longOpts), longSize.width, longSize.height);
+
+        for (const err of errorStates) {
+          const opts = parseOptions(new URLSearchParams({ theme: themeName }));
+          const errSize = def.measure(fallbackData, opts, err);
+          const errSvg = renderSvg(fallbackData, opts, err);
+          assertValidSvg(errSvg, errSize.width, errSize.height);
+        }
+      });
+    });
+  }
+
+  it("switches wave body text to dark ink (#1b1938) on bright language colors like JavaScript", () => {
+    const jsData = normalizeStats(
+      {
+        ...activeFixture.data,
+        languages: [{ name: "JavaScript", total_seconds: 36000, percent: 100 }],
+      },
+      {
+        username: "jsdev",
+        displayName: "JS Dev",
+        source: "wakatime",
+        requestedRange: "auto",
+        maxLangs: 5,
+        maxProjects: 3,
+        hideOther: false,
+      },
+    );
+    const opts = parseOptions(new URLSearchParams({ theme: "wave", mode: "dark" }));
+    const svg = renderSvg(jsData, opts);
+    expect(svg).toContain("background-color:#f1e05a;color:#1b1938");
+  });
+
+  it("never duplicates Waka-TRACE in error footers and grows measure() cleanly for wrapped errors, projects, and 8-lang ring charts", () => {
+    const longError: CardError = {
+      status: "empty",
+      title: "No public coding activity yet",
+      message:
+        "Public stats aggregate completed days in your configured range. Keep coding in your IDE — cards update once WakaTime publishes the window.",
+    };
+
+    for (const themeName of THEME_NAMES) {
+      const def = getTheme(themeName);
+      const opts300 = parseOptions(new URLSearchParams({ theme: themeName, width: "300" }));
+      const opts600 = parseOptions(new URLSearchParams({ theme: themeName, width: "600" }));
+      const svg = renderSvg(fallbackData, opts300, longError);
+      const wakaTraceMatches = svg.match(/>Waka-TRACE</g) ?? [];
+      expect(wakaTraceMatches.length).toBeLessThanOrEqual(1);
+
+      if (themeName !== "compact" && themeName !== "badge") {
+        expect(def.measure(fallbackData, opts300, longError).height).toBeGreaterThanOrEqual(
+          def.measure(fallbackData, opts600, longError).height,
+        );
+      }
+    }
+
+    const manyProjectsData = normalizeStats(
+      {
+        ...activeFixture.data,
+        languages: Array.from({ length: 8 }, (_, idx) => ({
+          name: `Lang${idx + 1}`,
+          total_seconds: (10 - idx) * 1000,
+          percent: 12.5,
+        })),
+        projects: Array.from({ length: 5 }, (_, idx) => ({
+          name: `proj-${idx + 1}`,
+          total_seconds: 1000,
+          percent: 20,
+        })),
+      },
+      {
+        username: "dev",
+        source: "wakatime",
+        requestedRange: "auto",
+        maxLangs: 8,
+        maxProjects: 5,
+        hideOther: false,
+      },
+    );
+
+    const editorialDef = getTheme("editorial");
+    const oneProjectOpts = parseOptions(
+      new URLSearchParams({ theme: "editorial", hide_projects: "false", max_projects: "1" }),
+    );
+    const fiveProjectsOpts = parseOptions(
+      new URLSearchParams({ theme: "editorial", hide_projects: "false", max_projects: "5" }),
+    );
+    expect(
+      editorialDef.measure(
+        { ...manyProjectsData, projects: manyProjectsData.projects.slice(0, 5) },
+        fiveProjectsOpts,
+      ).height,
+    ).toBeGreaterThan(
+      editorialDef.measure(
+        { ...manyProjectsData, projects: manyProjectsData.projects.slice(0, 1) },
+        oneProjectOpts,
+      ).height,
+    );
+
+    const ringOpts = parseOptions(
+      new URLSearchParams({ theme: "editorial", chart_style: "ring", max_langs: "8" }),
+    );
+    const ringSize = editorialDef.measure(manyProjectsData, ringOpts);
+    assertValidSvg(renderSvg(manyProjectsData, ringOpts), ringSize.width, ringSize.height);
+    expect(ringSize.height).toBeGreaterThanOrEqual(340);
+  });
+
+  it("auto-switches text contrast when light bg is paired with mode=dark or dark bg with mode=light", () => {
+    for (const themeName of THEME_NAMES) {
+      if (themeName === "badge") continue;
+      const lightBgInDarkMode = renderSvg(
+        activeData,
+        parseOptions(new URLSearchParams({ theme: themeName, mode: "dark", bg: "f6f8fa" })),
+      );
+      expect(lightBgInDarkMode).toMatch(/color:#(?:292827|1b1938|1e1b2e|0f2347)/i);
+
+      const darkBgInLightMode = renderSvg(
+        activeData,
+        parseOptions(new URLSearchParams({ theme: themeName, mode: "light", bg: "161b22" })),
+      );
+      expect(darkBgInLightMode).toMatch(/color:#(?:ffffff|f0f6fc|eef6ff)/i);
+    }
+  });
+
+  it("renders width=840 and bg=gradient with automatic WCAG contrast for light gradients", () => {
+    const wideOpts = parseOptions(new URLSearchParams({ theme: "editorial", width: "840" }));
+    const wideSize = getTheme("editorial").measure(activeData, wideOpts);
+    assertValidSvg(renderSvg(activeData, wideOpts), 840, wideSize.height);
+
+    const lightGradSvg = renderSvg(
+      activeData,
+      parseOptions(
+        new URLSearchParams({
+          theme: "editorial",
+          mode: "dark",
+          bg: "gradient",
+          gradient: "fef08a-bae6fd",
+          gradient_angle: "45",
+        }),
+      ),
+    );
+    expect(lightGradSvg).toContain("linear-gradient(45deg, #fef08a, #bae6fd)");
+    expect(lightGradSvg).toContain("color:#292827");
+  });
+
+  it("renders the active IDE header mark on active cards and falls back to TraceMark on errors", () => {
+    const activeSvg = renderSvg(
+      activeData,
+      parseOptions(new URLSearchParams({ theme: "editorial", mode: "dark" })),
+    );
+    expect(activeSvg).toContain('data-ide="vscode"');
+
+    const errorSvg = renderSvg(
+      fallbackData,
+      parseOptions(new URLSearchParams({ theme: "editorial", mode: "dark" })),
+      errorStates[0],
+    );
+    expect(errorSvg).not.toContain("data-ide=");
+  });
+
+  it("renders SVG language icons with dot fallback for unmapped languages when lang_icon=svg", () => {
+    const mixedData = normalizeStats(
+      {
+        ...activeFixture.data,
+        languages: [
+          { name: "TypeScript", total_seconds: 50000, percent: 70 },
+          { name: "Other", total_seconds: 20000, percent: 30 },
+        ],
+      },
+      {
+        username: "66e506fe-4593-425e-9957-fefffdd20a83",
+        displayName: "LianHarman",
+        source: "wakatime",
+        requestedRange: "auto",
+        maxLangs: 5,
+        maxProjects: 3,
+        hideOther: false,
+      },
+    );
+
+    for (const themeName of THEME_NAMES) {
+      const opts = parseOptions(
+        new URLSearchParams({ theme: themeName, lang_icon: "svg", max_langs: "5" }),
+      );
+      const size = getTheme(themeName).measure(mixedData, opts);
+      const svg = renderSvg(mixedData, opts);
+      assertValidSvg(svg, size.width, size.height);
+      expect(svg).toContain('data-lang-icon="typescript"');
+      if (themeName !== "badge" && themeName !== "compact") {
+        expect(svg).toContain('class="wt-dot"');
+      }
+    }
+  });
+});
