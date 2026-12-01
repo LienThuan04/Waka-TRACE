@@ -1,4 +1,5 @@
 import type { CardProps, CardSize, ThemeDefinition } from "@/card/types";
+import { IdeMark } from "@/card/parts/ide-icons";
 import {
   LANGUAGE_CHART_CSS,
   LanguageChart,
@@ -124,6 +125,8 @@ ${styled.css}
 }
 .wt-term-dots { display: flex; align-items: center; gap: 6px; }
 .wt-term-dot { width: 9px; height: 9px; border-radius: 9999px; }
+.wt-term-title { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 11px; }
+.wt-term-title-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .wt-term-cmd {
   height: 22px; font-size: 12px; line-height: 22px;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
@@ -170,8 +173,18 @@ ${PROJECTS_GRID_CSS}
                 <span className="wt-term-dot" style={{ backgroundColor: "#ffbd2e" }} />
                 <span className="wt-term-dot" style={{ backgroundColor: "#27c93f" }} />
               </div>
-              <span style={{ fontSize: "11px", color: palette.inkMute }}>
-                {truncateText(options.title ?? "waka-trace", 24)} · {truncateText(data.rangeLabel, 18)}
+              <span className="wt-term-title" style={{ color: palette.inkMute }}>
+                <IdeMark
+                  editorName={data.editors[0]?.name}
+                  color={palette.ink}
+                  accent={palette.accent}
+                  mode={effectiveMode}
+                  size={15}
+                  seed={`${data.username}-terminal`}
+                />
+                <span className="wt-term-title-text">
+                  {truncateText(options.title ?? "waka-trace", 24)} · {truncateText(data.rangeLabel, 18)}
+                </span>
               </span>
             </div>
             <div className="wt-term-cmd">

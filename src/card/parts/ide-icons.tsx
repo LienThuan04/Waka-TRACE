@@ -285,7 +285,7 @@ export function IdeMark({
   const iconId = resolveEditorIconId(editorName);
 
   if (iconId === "trace") {
-    return <TraceMark color={color} accent={accent} />;
+    return <TraceMark color={color} accent={accent} size={size} />;
   }
 
   if (iconId === "generic") {

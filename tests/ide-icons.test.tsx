@@ -1,7 +1,11 @@
 import { DOMParser } from "@xmldom/xmldom";
 import { renderToStaticMarkup } from "react-dom/server.edge";
 import { describe, expect, it } from "vitest";
+import { THEME_NAMES } from "@/card/theme-registry";
 import { IdeMark, resolveEditorIconId } from "@/card/parts/ide-icons";
+import { DEMO_CARD_DATA } from "@/lib/demo-data";
+import { parseOptions } from "@/lib/options";
+import { renderSvg } from "@/lib/svg/render";
 
 const MAPPED_IDE_CASES: Array<[string, string]> = [
   ["VSCodium", "vscodium"],
@@ -120,5 +124,17 @@ describe("ide-icons (thesvg)", () => {
     );
     expect(golandDark).toContain('fill="#ffffff"');
     expect(golandDark).not.toContain('fill="#000000"');
+  });
+
+  it("renders an active IDE icon with valid SVG namespace in every theme (including terminal)", () => {
+    for (const theme of THEME_NAMES) {
+      const svg = renderSvg(DEMO_CARD_DATA, parseOptions({ theme }));
+      expect(svg).toContain("data-ide=");
+      const tags = svg.match(/<svg\b[^>]*>/g) ?? [];
+      expect(tags.length).toBeGreaterThanOrEqual(2);
+      for (const tag of tags) {
+        expect(tag).toContain('xmlns="http://www.w3.org/2000/svg"');
+      }
+    }
   });
 });

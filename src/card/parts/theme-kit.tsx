@@ -106,11 +106,19 @@ export function truncateText(text: string, maxChars: number): string {
 }
 
 /** Inline cosmic flame + code-trace emblem (zero external assets). */
-export function TraceMark({ color, accent }: { color: string; accent: string }) {
+export function TraceMark({
+  color,
+  accent,
+  size = 20,
+}: {
+  color: string;
+  accent: string;
+  size?: number;
+}) {
   return (
     <svg
-      width="20"
-      height="20"
+      width={size}
+      height={size}
       viewBox="0 0 24 24"
       fill="none"
       aria-hidden="true"
