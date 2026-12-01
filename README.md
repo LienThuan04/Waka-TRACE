@@ -30,7 +30,7 @@ Show coding time, daily average, best day, top languages with GitHub Linguist co
 
 ## Theme gallery
 
-Every theme supports `dark` and `light` modes, deterministic height measurement (`measure()`), automatic WCAG text polarity switching when pairing custom dark/light backgrounds or gradients, and inline active IDE header marks (`IdeMark`). See the [dark/light & style wiki](https://github.com/LienThuan04/Waka-TRACE/wiki#dark-and-light-previews) and the [offline example gallery](public/examples/index.html).
+Every theme supports `dark` and `light` modes, deterministic height measurement (`measure()`), automatic WCAG text polarity switching when pairing custom dark/light backgrounds or gradients, and inline active IDE header marks (`IdeMark`). See the [dark & light previews](https://github.com/LienThuan04/Waka-TRACE/wiki#dark-and-light-previews), the [style axes, patterns & SVG icons guide](https://github.com/LienThuan04/Waka-TRACE/wiki#style-axes-patterns-and-icons), and the [offline example gallery](public/examples/index.html).
 
 | Theme | Preview |
 |---|---|
@@ -48,7 +48,7 @@ Every theme supports `dark` and `light` modes, deterministic height measurement 
 
 ## Options
 
-All 34 snake_case parameters work on `/api/{username}` and `/live/{username}` where the selected theme supports them (`badge` and `compact` support focused subsets). Studio hides unsupported controls per theme and omits defaults from generated snippets. Unknown keys are ignored, invalid values fall back independently, and numeric options are rounded and clamped.
+All 34 snake_case parameters work on `/api/{username}` and `/live/{username}` where the selected theme supports them (`badge` and `compact` support focused subsets). Studio hides unsupported controls per theme and omits defaults from generated snippets. Unknown keys are ignored, invalid values fall back independently, and numeric options are rounded and clamped. See the [full Wiki reference](https://github.com/LienThuan04/Waka-TRACE/wiki) for [Card Studio tips](https://github.com/LienThuan04/Waka-TRACE/wiki#card-studio), [Caching & GitHub Camo](https://github.com/LienThuan04/Waka-TRACE/wiki#caching-and-github-camo), and [Troubleshooting](https://github.com/LienThuan04/Waka-TRACE/wiki#troubleshooting).
 
 <details>
 <summary>Every parameter, accepted value and default</summary>

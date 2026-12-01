@@ -22,6 +22,8 @@ Cập nhật: 2026-12-01 · **Nâng cấp 14 Pattern kiểu `patterncraft.fun`, 
 - **CI/CD & Quy chuẩn Repo Sản phẩm (`.github/`):**
   - Thêm [ci.yml](../.github/workflows/ci.yml) với 3 job song song (`quality`: kiểm tra `.env` / lộ `waka_` API key, `pnpm lint`, `pnpm typecheck`, `pnpm test`, `python3 scripts/check-doc-links.py`; `build`: `pnpm build` Vercel + `pnpm exec opennextjs-cloudflare build` Cloudflare Workers; `audit`: `pnpm audit --prod --audit-level=high`).
   - Thêm [dependabot.yml](../.github/dependabot.yml), [PULL_REQUEST_TEMPLATE.md](../.github/PULL_REQUEST_TEMPLATE.md), [bug_report.yml](../.github/ISSUE_TEMPLATE/bug_report.yml), [theme_request.yml](../.github/ISSUE_TEMPLATE/theme_request.yml), và gắn badge CI/MIT lên [README.md](../README.md).
+- **Nâng cấp tài liệu Wiki (`wiki/Home.md`):**
+  - Viết lại toàn bộ [wiki/Home.md](../wiki/Home.md) theo chuẩn single-page đầy đủ tương đồng `Discord-PULSE` và `Spotify-SPARK` (15 mục lục có neo `[↑ Back to contents](#contents)`, ảnh preview trực quan 10 theme Sáng/Tối + Notice states + 6 `chart_style` + `lang_icon=svg` + 14 PatternCraft `pattern` + 6 `border` + 5 `font`, danh sách 31 IDE & 57 ngôn ngữ `thesvg`, hướng dẫn `Public API vs. server-only owner API key`, header cache Camo/Redis chính xác, Troubleshooting & Development), đồng thời đồng bộ sang bản clone scratch của `Waka-TRACE.wiki`.
 
 ## Trạng thái xác minh hiện tại
 
@@ -29,7 +31,7 @@ Cập nhật: 2026-12-01 · **Nâng cấp 14 Pattern kiểu `patterncraft.fun`, 
 - `pnpm.cmd --dir d:\Coding\profileLienThuan04\Waka-TRACE lint`: exit 0 (0 lỗi, 0 cảnh báo).
 - `pnpm.cmd --dir d:\Coding\profileLienThuan04\Waka-TRACE typecheck`: exit 0 (0 lỗi).
 - `pnpm.cmd --dir d:\Coding\profileLienThuan04\Waka-TRACE test --maxWorkers=1`: **14/14 files, 81/81 tests pass**.
-- `python d:\Coding\profileLienThuan04\Waka-TRACE\scripts\check-doc-links.py`: **Checked 46 local paths/anchors; 0/6 remote pages; 0 deployment placeholders; 0 errors**.
+- `python d:\Coding\profileLienThuan04\Waka-TRACE\scripts\check-doc-links.py`: **Checked 111 local paths/anchors; 0/12 remote pages; 0 deployment placeholders; 0 errors**.
 - `pnpm.cmd --dir d:\Coding\profileLienThuan04\Waka-TRACE build`: exit 0 (`/` Dynamic, `/_not-found` Static, `/api/[username]` Dynamic, `/api/[username]/stats` Dynamic, `/icon.svg` Static, `/live/[username]` Dynamic).
 
 ## Bước tiếp theo
