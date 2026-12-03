@@ -108,7 +108,8 @@ export function NeonCard({ data, options: rawOptions, error }: CardProps) {
   const sec = getCommonSections(data, options, error);
   const effectiveMode = resolveEffectiveMode(options.mode, options.bg, options.gradient);
   const isDark = effectiveMode === "dark";
-  const showNeonAura = !GRADIENT_PATTERNS.includes(options.pattern);
+  const showNeonAura =
+    options.bg !== "transparent" && !GRADIENT_PATTERNS.includes(options.pattern);
   const secondaryGlow = isDark ? "#c9b4fa" : "#06b6d4";
 
   const css = `
@@ -253,7 +254,7 @@ ${PROJECTS_GRID_CSS}
                       textOverflow: "ellipsis",
                     }}
                   >
-                    {truncateText(options.title ?? "Coding Activity", 42)}
+                    {truncateText(options.title ?? "Coding Activity", 60)}
                   </div>
                   <div
                     style={{

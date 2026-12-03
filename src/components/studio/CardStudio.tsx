@@ -4,9 +4,8 @@ import { useMemo, useState } from "react";
 import { getTheme, THEME_NAMES, THEME_WIDTHS } from "@/card/theme-registry";
 import { useWakaStats } from "@/hooks/useWakaStats";
 import { DEMO_CARD_DATA } from "@/lib/demo-data";
-import { buildEmbed, parseCardOptions, serializeOptions, withOption } from "@/lib/embed";
+import { buildEmbed, parseCardOptions, withOption } from "@/lib/embed";
 import {
-  DEFAULT_OPTIONS,
   getAvailableRanges,
   SOURCE_CHOICES,
   type OptionName,
@@ -205,14 +204,22 @@ export function CardStudio({
 
   const selectTheme = (themeName: string) => {
     setCopied(false);
-    const bounds = THEME_WIDTHS[themeName as keyof typeof THEME_WIDTHS];
+    const normalizedTheme = getTheme(themeName).name;
+    const bounds = THEME_WIDTHS[normalizedTheme as keyof typeof THEME_WIDTHS];
     setOptions((prev) => {
-      const nextRaw: WakaCardOptions = {
+      const prevBounds = THEME_WIDTHS[prev.theme as keyof typeof THEME_WIDTHS];
+      let nextWidth = prev.width;
+      if (normalizedTheme !== "badge" && bounds) {
+        const wasThemeDefault = !prevBounds || prev.width === prevBounds.default;
+        nextWidth = wasThemeDefault
+          ? bounds.default
+          : Math.min(bounds.max, Math.max(bounds.min, prev.width));
+      }
+      return {
         ...prev,
-        theme: themeName,
-        width: bounds?.default ?? DEFAULT_OPTIONS.width,
+        theme: normalizedTheme,
+        width: nextWidth,
       };
-      return parseCardOptions(serializeOptions(nextRaw));
     });
   };
 
@@ -371,23 +378,25 @@ export function CardStudio({
                     />
                   </div>
 
-                  <div className={styles.field}>
-                    <label htmlFor="wt-title" className={styles.label}>
-                      <span>Card title</span>
-                      <span className={styles.labelMute}>Optional</span>
-                    </label>
-                    <input
-                      id="wt-title"
-                      type="text"
-                      className={styles.textInput}
-                      value={titleDraft}
-                      onChange={(e) => {
-                        setTitleDraft(e.target.value);
-                        setOpt("title", e.target.value);
-                      }}
-                      placeholder="Coding Activity"
-                    />
-                  </div>
+                  {supported.has("title") && (
+                    <div className={styles.field}>
+                      <label htmlFor="wt-title" className={styles.label}>
+                        <span>Card title</span>
+                        <span className={styles.labelMute}>Optional</span>
+                      </label>
+                      <input
+                        id="wt-title"
+                        type="text"
+                        className={styles.textInput}
+                        value={titleDraft}
+                        onChange={(e) => {
+                          setTitleDraft(e.target.value);
+                          setOpt("title", e.target.value);
+                        }}
+                        placeholder="Coding Activity"
+                      />
+                    </div>
+                  )}
 
                   <div className={styles.field}>
                     <label htmlFor="wt-source" className={styles.label}>

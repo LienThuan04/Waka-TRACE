@@ -8,8 +8,8 @@
       "mode": "dark",
       "width": 362,
       "height": 32,
-      "bytes": 5871,
-      "sha256": "dc87b5ce4a92790eb1ebbf1f8ee0bb5b410ca2a566226f18b5385d62c1c22864"
+      "bytes": 5971,
+      "sha256": "07455c47e8f30e5a7994d5dcf24fda00ae8e8fe46d0ff7be911e07f0d1e0697d"
     },
     {
       "relPath": "badge-light.svg",
@@ -18,8 +18,8 @@
       "mode": "light",
       "width": 362,
       "height": 32,
-      "bytes": 5879,
-      "sha256": "9710f8380b719522208b36fa746c451158c06a04783e6f61c73e94e3ba8470eb"
+      "bytes": 5979,
+      "sha256": "d7e23ac4e471630e979c65ece10818851fbde151b2afc1c9714cbc2b43377a3a"
     },
     {
       "relPath": "bento-dark.svg",

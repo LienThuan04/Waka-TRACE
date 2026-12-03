@@ -106,7 +106,7 @@ ${styled.css}
                 seed={`${data.username}-compact`}
               />
               <span style={{ fontSize: "14px", fontWeight: 600, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-                {truncateText(options.title ?? data.displayName, 24)}
+                {truncateText(options.title ?? data.displayName, 60)}
               </span>
               {!error && !options.hide_total && (
                 <span style={{ fontSize: "12px", color: palette.inkMute, whiteSpace: "nowrap" }}>
@@ -173,7 +173,9 @@ ${styled.css}
           </div>
         ) : (
           <div style={{ fontSize: "12px", color: palette.inkMute }}>
-            {truncateText(data.totalText, 24)} · Waka-TRACE
+            {!options.hide_total
+              ? `${truncateText(data.totalText, 24)} · Waka-TRACE`
+              : `${truncateText(data.displayName, 24)} · Waka-TRACE`}
           </div>
         )}
       </div>

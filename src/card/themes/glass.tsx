@@ -117,7 +117,8 @@ export function GlassCard({ data, options: rawOptions, error }: CardProps) {
   const sec = getCommonSections(data, options, error);
   const effectiveMode = resolveEffectiveMode(options.mode, options.bg, options.gradient);
   const isDark = effectiveMode === "dark";
-  const showGlassOrbs = !GRADIENT_PATTERNS.includes(options.pattern);
+  const showGlassOrbs =
+    options.bg !== "transparent" && !GRADIENT_PATTERNS.includes(options.pattern);
   const useSplit = !error && size.width >= 420 && sec.kpiCount > 0 && sec.showLangs;
 
   const defaultGlassBackdrop = isDark
@@ -260,7 +261,7 @@ ${PROJECTS_GRID_CSS}
                     textOverflow: "ellipsis",
                   }}
                 >
-                  {truncateText(options.title ?? "Coding Activity", 42)}
+                  {truncateText(options.title ?? "Coding Activity", 60)}
                 </div>
                 <div
                   style={{

@@ -291,7 +291,7 @@ ${PROJECTS_GRID_CSS}
                       textOverflow: "ellipsis",
                     }}
                   >
-                    {truncateText(options.title ?? "Coding Activity", 42)}
+                    {truncateText(options.title ?? "Coding Activity", 60)}
                   </div>
                   <div
                     style={{

@@ -8,6 +8,7 @@ import {
   truncateText,
 } from "@/card/parts/theme-kit";
 import { cardStyle } from "@/card/styles";
+import { StyleLayers } from "@/card/styles/layers";
 import type { OptionName, WakaCardOptions } from "@/lib/options";
 import { FONT_STACKS } from "@/lib/style-options";
 import { isLightHex } from "@/lib/waka/colors";
@@ -81,14 +82,17 @@ export function BadgeCard({ data, options: rawOptions, error }: CardProps) {
   );
 
   const rightBg =
-    effectiveMode === "dark" ? "#155555" : options.accent ?? "#1b1938";
+    options.accent ?? (effectiveMode === "dark" ? "#155555" : "#1b1938");
   const rightInk = isLightHex(rightBg) ? "#1b1938" : "#ffffff";
 
   const css = `
 ${styled.css}
 .wt-badge {
-  display: flex; align-items: stretch; overflow: hidden;
+  overflow: hidden;
   font-size: 12px; line-height: 30px;
+}
+.wt-badge-inner {
+  display: flex; align-items: stretch; width: 100%; height: 100%;
 }
 .wt-badge-left {
   display: flex; align-items: center; gap: 6px; padding: 0 10px;
@@ -113,33 +117,43 @@ ${styled.css}
       }}
     >
       <style>{css}</style>
-      <div className="wt-badge-left">
-        <IdeMark
-          editorName={error ? undefined : data.editors[0]?.name}
-          color={palette.ink}
-          accent={palette.accent}
-          mode={effectiveMode}
-          seed={`${data.username}-badge`}
-        />
-        <span style={{ fontWeight: 540 }}>{parts.left}</span>
-      </div>
-      <div
-        className="wt-badge-right"
-        style={{ backgroundColor: rightBg, color: rightInk }}
-      >
-        {parts.dotColor && (
-          <LanguageMarker
-            name={parts.topLangName ?? ""}
-            color={parts.dotColor}
-            langIcon={options.lang_icon}
-            mode={isLightHex(rightBg) ? "light" : "dark"}
-            contrastColor={rightInk}
-            size={12}
-            dotSize={8}
+      <StyleLayers
+        options={{ ...options, pattern: "none", radius }}
+        palette={palette}
+        width={size.width}
+        height={size.height}
+        seed={`${data.username}-badge`}
+      />
+      <div className="wt-content-layer wt-badge-inner">
+        <div className="wt-badge-left">
+          <IdeMark
+            editorName={error ? undefined : data.editors[0]?.name}
+            color={palette.ink}
+            accent={palette.accent}
+            mode={effectiveMode}
+            size={15}
             seed={`${data.username}-badge`}
           />
-        )}
-        <span>{parts.right}</span>
+          <span style={{ fontWeight: 540 }}>{parts.left}</span>
+        </div>
+        <div
+          className="wt-badge-right"
+          style={{ backgroundColor: rightBg, color: rightInk }}
+        >
+          {parts.dotColor && (
+            <LanguageMarker
+              name={parts.topLangName ?? ""}
+              color={parts.dotColor}
+              langIcon={options.lang_icon}
+              mode={isLightHex(rightBg) ? "light" : "dark"}
+              contrastColor={rightInk}
+              size={12}
+              dotSize={8}
+              seed={`${data.username}-badge`}
+            />
+          )}
+          <span>{parts.right}</span>
+        </div>
       </div>
     </div>
   );

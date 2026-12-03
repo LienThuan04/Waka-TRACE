@@ -20,6 +20,7 @@ import {
 import { cardStyle } from "@/card/styles";
 import { StyleLayers } from "@/card/styles/layers";
 import { OPTION_NAMES, type WakaCardOptions } from "@/lib/options";
+import { isLightHex } from "@/lib/waka/colors";
 import type { WakaCardData, WakaErrorInfo } from "@/lib/waka/types";
 import { getCommonSections } from "./editorial";
 
@@ -128,10 +129,12 @@ export function BentoCard({ data, options: rawOptions, error }: CardProps) {
   const headerTileBg = "#1b1938";
   const headerInk = "#ffffff";
   const headerMute = "rgba(255, 255, 255, 0.72)";
-  const headerAccent = "#c9b4fa";
+  const headerAccent = options.accent ?? "#c9b4fa";
+  const heroPillBg = options.accent ?? "#155555";
+  const heroPillInk = isLightHex(heroPillBg) ? "#1b1938" : "#ffffff";
 
   const topLang = data.languages[0];
-  const titleText = truncateText(options.title ?? "Coding Activity", 42);
+  const titleText = truncateText(options.title ?? "Coding Activity", 60);
   const subtitleText = truncateText(
     `${data.displayName} · ${data.source === "wakapi" ? "Wakapi" : "WakaTime"}`,
     44,
@@ -303,8 +306,8 @@ ${PROJECTS_GRID_CSS}
                       flexShrink: 0,
                       padding: "4px 9px",
                       borderRadius: "9999px",
-                      backgroundColor: "#155555",
-                      color: "#ffffff",
+                      backgroundColor: heroPillBg,
+                      color: heroPillInk,
                       fontSize: "10.5px",
                       fontWeight: 540,
                       lineHeight: "13px",
@@ -450,7 +453,7 @@ ${PROJECTS_GRID_CSS}
                         textOverflow: "ellipsis",
                       }}
                     >
-                      {truncateText(options.title ?? "Coding Activity", 36)}
+                      {titleText}
                     </div>
                     <div
                       style={{
@@ -471,8 +474,8 @@ ${PROJECTS_GRID_CSS}
                     flexShrink: 0,
                     padding: "4px 10px",
                     borderRadius: "9999px",
-                    backgroundColor: "#155555",
-                    color: "#ffffff",
+                    backgroundColor: heroPillBg,
+                    color: heroPillInk,
                     fontSize: "11px",
                     fontWeight: 540,
                     lineHeight: "14px",

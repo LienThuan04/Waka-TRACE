@@ -174,7 +174,7 @@ export function EditorialCard({ data, options: rawOptions, error }: CardProps) {
     styleCss: styled.css,
   });
 
-  const titleText = truncateText(options.title ?? "Coding Activity", 42);
+  const titleText = truncateText(options.title ?? "Coding Activity", 60);
   const subtitleText = truncateText(
     `${data.displayName} · ${data.source === "wakapi" ? "Wakapi" : "WakaTime"}`,
     44,

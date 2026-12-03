@@ -27,13 +27,19 @@ Cập nhật: 2026-12-01 · **Nâng cấp 14 Pattern kiểu `patterncraft.fun`, 
 - **Tái thiết kế kiến trúc 5 theme (`bento`, `glass`, `neon`, `mesh`, `blueprint`) — 2026-12-03:**
   - Tách biệt rõ bố cục giữa các theme thay vì dùng chung một form: `bento` (asymmetric hero `1.55fr 1fr` + sub-tiles + split footer pills), `glass` (split-pane frosted sidebar 3 số liệu bên cạnh Languages + icon well kính nổi), `neon` (HUD telemetry console với top beam gradient, corner reticles, eyebrow LIVE TELEMETRY & vertical accent readout), `mesh` (hero `32px` Total Coded đặt trực tiếp trên 4-corner mesh wash + 1 sheet nổi gộp Languages/Projects), `blueprint` (title-block kỹ thuật 2 tầng `DWG WT-01`, bảng số liệu liền mạch 1px `01 TOTAL / 02 DAILY AVG / 03 PEAK DAY`, khung `[FIG. 01]` & stamp `REV 1.0`).
   - Cập nhật `THEME_BLURBS` trong [CardStudio.tsx](../src/components/studio/CardStudio.tsx), bảng gallery trong [README.md](../README.md) & [wiki/Home.md](../wiki/Home.md), bổ sung regression test trong [themes.test.tsx](../tests/themes.test.tsx) và sinh lại 56 SVG mẫu.
+- **Rà soát & chuẩn hóa options cho toàn bộ 10 theme — 2026-12-03:**
+  - [badge.tsx](../src/card/themes/badge.tsx): gắn `<StyleLayers />` (hỗ trợ `border=gradient` / `border=glow`), bật `accent` trong dark mode kèm tương phản chữ tự động, chỉnh `IdeMark` `size={15}`.
+  - [compact.tsx](../src/card/themes/compact.tsx): tôn trọng `hide_total` khi `hide_langs=true`.
+  - [glass.tsx](../src/card/themes/glass.tsx) & [neon.tsx](../src/card/themes/neon.tsx): tắt glow/orb mặc định khi `bg=transparent`.
+  - [bento.tsx](../src/card/themes/bento.tsx) & [wave.tsx](../src/card/themes/wave.tsx): áp dụng `accent` cho range pill của Bento, dùng `effectiveMode` trong fallback Wave, đồng bộ giới hạn tiêu đề `60` ký tự cho tất cả theme có header title.
+  - [CardStudio.tsx](../src/components/studio/CardStudio.tsx): ẩn ô `Card title` khi chọn `badge` và giữ nguyên cấu hình `chart_style` / `pattern` / `hide_*` khi chuyển qua lại giữa các theme.
 
 ## Trạng thái xác minh hiện tại
 
 - `pnpm.cmd --dir d:\Coding\profileLienThuan04\Waka-TRACE examples`: exit 0, sinh **56 SVG offline** vào `public/examples/`.
 - `pnpm.cmd --dir d:\Coding\profileLienThuan04\Waka-TRACE lint`: exit 0 (0 lỗi, 0 cảnh báo).
 - `pnpm.cmd --dir d:\Coding\profileLienThuan04\Waka-TRACE typecheck`: exit 0 (0 lỗi).
-- `pnpm.cmd --dir d:\Coding\profileLienThuan04\Waka-TRACE test --maxWorkers=1`: **15/15 files, 85/85 tests pass**.
+- `pnpm.cmd --dir d:\Coding\profileLienThuan04\Waka-TRACE test --maxWorkers=1`: **15/15 files, 88/88 tests pass**.
 - `python d:\Coding\profileLienThuan04\Waka-TRACE\scripts\check-doc-links.py`: **Checked 110 local paths/anchors; 0/10 remote pages; 0 deployment placeholders; 0 errors**.
 - `pnpm.cmd --dir d:\Coding\profileLienThuan04\Waka-TRACE build`: exit 0 (`/` Dynamic, `/_not-found` Static, `/api/[username]` Dynamic, `/api/[username]/stats` Dynamic, `/icon.svg` Static, `/live/[username]` Dynamic).
 

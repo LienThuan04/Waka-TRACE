@@ -67,10 +67,14 @@ function getWaveHeaderPalette(options: WakaCardOptions): EditorialPalette {
   };
 }
 
-function getWaveColor(data: WakaCardData, options: WakaCardOptions): string {
+function getWaveColor(
+  data: WakaCardData,
+  options: WakaCardOptions,
+  effectiveMode: "dark" | "light",
+): string {
   if (options.accent) return options.accent;
   if (data.languages[0]?.color) return data.languages[0].color;
-  return options.mode === "dark" ? "#1b1938" : "#155555";
+  return effectiveMode === "dark" ? "#1b1938" : "#155555";
 }
 
 function getWaveBodyPalette(waveColor: string): EditorialPalette {
@@ -156,7 +160,7 @@ export function WaveCard({ data, options: rawOptions, error }: CardProps) {
   const sec = getCommonSections(data, options, error);
 
   const effectiveMode = resolveEffectiveMode(options.mode, options.bg, options.gradient);
-  const waveColor = getWaveColor(data, options);
+  const waveColor = getWaveColor(data, options, effectiveMode);
   const bodyPalette = getWaveBodyPalette(waveColor);
   const headerHeight = resolveWaveHeaderHeight(sec.showHeader, sec.kpiCount > 0, error);
 
@@ -234,7 +238,7 @@ ${
                 />
                 <div style={{ minWidth: 0 }}>
                   <div style={{ fontSize: "15px", fontWeight: 600, lineHeight: "18px", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-                    {truncateText(options.title ?? "Coding Activity", 38)}
+                    {truncateText(options.title ?? "Coding Activity", 60)}
                   </div>
                   <div style={{ fontSize: "11px", lineHeight: "15px", color: headerPalette.inkMute, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
                     {truncateText(`${data.displayName} · ${data.source === "wakapi" ? "Wakapi" : "WakaTime"}`, 40)}

@@ -284,7 +284,7 @@ ${PROJECTS_GRID_CSS}
               <div className="wt-mesh-hero" style={{ height: `${heroHeight}px` }}>
                 {(sec.showHeader || sec.showTotal) && (
                   <div className="wt-mesh-eyebrow" style={{ color: palette.inkMute }}>
-                    {truncateText(options.title ?? "Coding Activity", 48)}
+                    {truncateText(options.title ?? "Coding Activity", 60)}
                   </div>
                 )}
                 {sec.showTotal && (

@@ -347,4 +347,55 @@ describe("all 8 themes matrix", () => {
       expect(svg).toContain(markerClass);
     }
   });
+
+  it("supports gradient/glow borders and dark-mode custom accent contrast on badge", () => {
+    const gradBadge = renderSvg(
+      activeData,
+      parseOptions(new URLSearchParams({ theme: "badge", border: "gradient" })),
+    );
+    expect(gradBadge).toContain("wt-style-border");
+    expect(gradBadge).toContain("<linearGradient");
+
+    const glowBadge = renderSvg(
+      activeData,
+      parseOptions(new URLSearchParams({ theme: "badge", border: "glow" })),
+    );
+    expect(glowBadge).toContain("wt-border-glow-ring");
+
+    const lightAccentBadge = renderSvg(
+      activeData,
+      parseOptions(new URLSearchParams({ theme: "badge", mode: "dark", accent: "fef08a" })),
+    );
+    expect(lightAccentBadge).toContain("background-color:#fef08a;color:#1b1938");
+  });
+
+  it("respects hide_total when hide_langs=true on compact, and omits ambient orbs when bg=transparent on glass/neon", () => {
+    const compactHidden = renderSvg(
+      activeData,
+      parseOptions(new URLSearchParams({ theme: "compact", hide_langs: "true", hide_total: "true" })),
+    );
+    expect(compactHidden).not.toContain(activeData.totalText);
+
+    for (const themeName of ["glass", "neon"] as const) {
+      const transparentSvg = renderSvg(
+        activeData,
+        parseOptions(new URLSearchParams({ theme: themeName, bg: "transparent" })),
+      );
+      expect(transparentSvg).not.toContain('class="wt-glass-orb"');
+      expect(transparentSvg).not.toContain('class="wt-neon-aura"');
+    }
+  });
+
+  it("renders full 52-char custom titles cleanly across all title-supporting themes at wide widths", () => {
+    const longTitle = "Today programming activity across multiple active workspaces";
+    const clipped52 = longTitle.slice(0, 52);
+    for (const themeName of THEME_NAMES) {
+      if (themeName === "badge") continue;
+      const svg = renderSvg(
+        activeData,
+        parseOptions(new URLSearchParams({ theme: themeName, width: "840", title: clipped52 })),
+      );
+      expect(svg).toContain(clipped52);
+    }
+  });
 });
