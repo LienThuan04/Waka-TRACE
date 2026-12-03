@@ -62,15 +62,15 @@ All 10 built-in themes implement [`docs/THEME-CONTRACT.md`](https://github.com/L
 | Theme | Aesthetic / Use case | Width range & default | Sample dark size |
 |---|---|---|---|
 | `editorial` | Signature deep indigo & warm alabaster paper surface with crisp hierarchy | `300–900` (default `460`) | `460×364` (`460×456` with projects) |
-| `bento` | Modular multi-tile dashboard grid separating metrics, languages, and telemetry | `320–900` (default `480`) | `480×396` |
+| `bento` | Asymmetric bento dashboard featuring a dark indigo hero tile + stacked sub-tiles + split footer pills | `320–900` (default `480`) | `480×388` |
 | `terminal` | Monospace command-line telemetry frame with traffic-light prompt chrome | `320–900` (default `480`; defaults to `mono` font) | `480×330` |
-| `glass` | Frosted translucent layered panels over a subtle multi-stop ambient wash | `300–900` (default `460`) | `460×380` |
+| `glass` | VisionOS frosted split-pane sidebar (`Total` / `Avg` / `Best` beside languages) & specular icon well | `300–900` (default `460`) | `460×314` |
 | `wave` | Liquid curved banner colored by your #1 language with automatic ink contrast | `300–900` (default `460`) | `460×360` |
 | `compact` | Slim `100px` README strip highlighting primary language, total time, and bar | `300–900` (default `460`) | `460×100` (`88` high on error notice) |
-| `neon` | High-contrast luminescent frame and glowing metric highlights | `300–900` (default `460`) | `460×364` |
+| `neon` | Cyberpunk HUD console with top gradient beam, corner reticles, and vertical-bar readout strip | `300–900` (default `460`) | `460×392` |
 | `badge` | Compact `32px` shields-style pill showing handle, total time, and top language | `180–520` auto-sized; ignores `width`; fixed `32` high | `362×32` |
-| `mesh` | Multi-corner studio gradient mesh wash with luminous typography and balanced tiles | `300–900` (default `460`) | `460×362` |
-| `blueprint` | Precision technical drafting sheet with twin crosshair grid lines and coordinate metadata | `320–900` (default `480`) | `480×362` |
+| `mesh` | Hero-first studio poster with `32px` total typography directly on 4-corner mesh & floating sheet | `300–900` (default `460`) | `460×404` |
+| `blueprint` | Authentic CAD engineering spec sheet (`DWG WT-01` title block, joined spec table, `[FIG. 01]` frame) | `320–900` (default `480`) | `480×402` |
 
 ### Dark and light previews
 

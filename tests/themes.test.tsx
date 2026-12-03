@@ -329,4 +329,22 @@ describe("all 8 themes matrix", () => {
     expect(svg).toMatch(/Today(?:&#x27;|&apos;|')s programming activity/);
     expect(svg).not.toContain("programming act…");
   });
+
+  it("renders distinct architectural structures for bento, glass, neon, mesh, and blueprint", () => {
+    const expectations: Array<[string, string]> = [
+      ["bento", "wt-bento-hero"],
+      ["glass", "wt-glass-split"],
+      ["neon", "wt-neon-hud"],
+      ["mesh", "wt-mesh-hero"],
+      ["blueprint", "wt-bp-titleblock"],
+    ];
+
+    for (const [themeName, markerClass] of expectations) {
+      const opts = parseOptions(new URLSearchParams({ theme: themeName }));
+      const size = getTheme(themeName).measure(activeData, opts);
+      const svg = renderSvg(activeData, opts);
+      assertValidSvg(svg, size.width, size.height);
+      expect(svg).toContain(markerClass);
+    }
+  });
 });

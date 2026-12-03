@@ -25,19 +25,20 @@ import { buildLinearGradient } from "@/lib/waka/colors";
 import type { WakaCardData, WakaErrorInfo } from "@/lib/waka/types";
 import { getCommonSections } from "./editorial";
 
-const OUTER_PAD_Y = 44; // 19px*2 + 2px border + 4px cushion
-const HEADER_HEIGHT = 38;
+const OUTER_PAD_Y = 46; // 20px*2 + 2px border + 4px cushion
+const TOP_META_HEIGHT = 26;
 const SECTION_GAP = 14;
-const KPI_ROW_HEIGHT = 56;
 const SECTION_TITLE_HEIGHT = 20;
-const FOOTER_HEIGHT = 28;
+const SHEET_PAD_Y = 28; // 13px*2 + 2px border
+const SHEET_INTERNAL_DIVIDER = 25; // 12px gap + 1px line + 12px gap
+const FOOTER_HEIGHT = 22;
 
 function getMeshPalette(options: WakaCardOptions): EditorialPalette {
   const effective = resolveEffectiveMode(options.mode, options.bg, options.gradient);
   if (effective === "light") {
     return {
       surface: options.bg ?? "#faf8ff",
-      surfaceSoft: "rgba(255, 255, 255, 0.72)",
+      surfaceSoft: "rgba(255, 255, 255, 0.78)",
       ink: "#1e1b2e",
       inkMute: "#55506d",
       inkFaint: "#7d7796",
@@ -50,16 +51,31 @@ function getMeshPalette(options: WakaCardOptions): EditorialPalette {
   }
   return {
     surface: options.bg ?? "#0e0c1f",
-    surfaceSoft: "rgba(255, 255, 255, 0.08)",
+    surfaceSoft: "rgba(255, 255, 255, 0.09)",
     ink: "#ffffff",
-    inkMute: "rgba(255, 255, 255, 0.78)",
-    inkFaint: "rgba(255, 255, 255, 0.56)",
+    inkMute: "rgba(255, 255, 255, 0.80)",
+    inkFaint: "rgba(255, 255, 255, 0.58)",
     hairline: "rgba(255, 255, 255, 0.18)",
     accent: options.accent ?? "#c9b4fa",
     pillBg: "rgba(21, 85, 85, 0.92)",
     pillText: "#ffffff",
     barTrack: "rgba(255, 255, 255, 0.16)",
   };
+}
+
+function measureHeroHeight(
+  showHeader: boolean,
+  showTotal: boolean,
+  hasSubStats: boolean,
+): number {
+  if (showTotal) {
+    // Eyebrow (18) + Hero total (36) + optional inline stats (20) + 6px vertical gaps
+    return 18 + 6 + 36 + (hasSubStats ? 6 + 20 : 0);
+  }
+  if (hasSubStats) {
+    return (showHeader ? 18 + 6 : 0) + 22;
+  }
+  return showHeader ? 24 : 0;
 }
 
 export function meshMeasure(
@@ -71,22 +87,27 @@ export function meshMeasure(
   const sec = getCommonSections(data, options, error);
   const blocks: number[] = [];
 
-  if (sec.showHeader) blocks.push(HEADER_HEIGHT);
+  if (sec.showHeader) blocks.push(TOP_META_HEIGHT);
+
   if (error) {
     blocks.push(measureStatusNotice(error, width, 72));
   } else {
-    if (sec.kpiCount > 0) blocks.push(KPI_ROW_HEIGHT);
-    if (sec.showLangs) {
-      blocks.push(
-        SECTION_TITLE_HEIGHT + measureLanguageChart(data.languages, options.chart_style),
-      );
-    }
-    if (sec.showProjects) {
-      blocks.push(
-        SECTION_TITLE_HEIGHT + measureProjectsGrid(data.projects.length, width),
-      );
+    const hasSubStats = sec.showDailyAvg || (sec.showBestDay && Boolean(data.bestDay));
+    const heroHeight = measureHeroHeight(sec.showHeader, sec.showTotal, hasSubStats);
+    if (heroHeight > 0) blocks.push(heroHeight);
+
+    if (sec.showLangs || sec.showProjects) {
+      const langH = sec.showLangs
+        ? SECTION_TITLE_HEIGHT + measureLanguageChart(data.languages, options.chart_style)
+        : 0;
+      const projH = sec.showProjects
+        ? SECTION_TITLE_HEIGHT + measureProjectsGrid(data.projects.length, width)
+        : 0;
+      const divider = sec.showLangs && sec.showProjects ? SHEET_INTERNAL_DIVIDER : 0;
+      blocks.push(SHEET_PAD_Y + langH + divider + projH);
     }
   }
+
   if (sec.showFooter) blocks.push(FOOTER_HEIGHT);
 
   const totalBlocks = blocks.reduce((acc, h) => acc + h, 0);
@@ -104,9 +125,9 @@ export function MeshCard({ data, options: rawOptions, error }: CardProps) {
   const isDark = effectiveMode === "dark";
 
   const meshStops = resolveGradientStops(options, palette);
-  const m0 = hexToRgba(meshStops[0] ?? "#c9b4fa", isDark ? 0.38 : 0.42);
-  const m1 = hexToRgba(meshStops[1] ?? "#3f2b96", isDark ? 0.34 : 0.28);
-  const m2 = hexToRgba(meshStops[meshStops.length - 1] ?? "#155555", isDark ? 0.42 : 0.24);
+  const m0 = hexToRgba(meshStops[0] ?? "#c9b4fa", isDark ? 0.42 : 0.44);
+  const m1 = hexToRgba(meshStops[1] ?? "#3f2b96", isDark ? 0.36 : 0.30);
+  const m2 = hexToRgba(meshStops[meshStops.length - 1] ?? "#155555", isDark ? 0.44 : 0.26);
 
   const defaultMeshBackdrop = isDark
     ? "linear-gradient(135deg, #0e0c1f 0%, #1b1938 56%, #0e3030 100%)"
@@ -131,9 +152,12 @@ export function MeshCard({ data, options: rawOptions, error }: CardProps) {
   const showAmbientMesh =
     options.bg !== "transparent" && !GRADIENT_PATTERNS.includes(options.pattern);
 
+  const hasSubStats = sec.showDailyAvg || (sec.showBestDay && Boolean(data.bestDay));
+  const heroHeight = !error ? measureHeroHeight(sec.showHeader, sec.showTotal, hasSubStats) : 0;
+
   const css = `
 ${styled.css}
-.wt-mesh { padding: 19px 21px; display: flex; flex-direction: column; }
+.wt-mesh { padding: 20px 22px; display: flex; flex-direction: column; }
 .wt-mesh-canvas {
   position: absolute; inset: 0; z-index: 0; pointer-events: none;
   background:
@@ -142,17 +166,41 @@ ${styled.css}
     radial-gradient(circle at 82% 88%, ${m2}, transparent 54%);
 }
 .wt-mesh-inner { display: flex; flex-direction: column; gap: 14px; }
-.wt-mesh-header { height: 38px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.wt-mesh-kpis { display: grid; gap: 8px; }
-.wt-mesh-kpi {
-  height: 56px; padding: 9px 11px; border-radius: 10px; border: 1px solid transparent;
-  backdrop-filter: blur(10px); min-width: 0;
+.wt-mesh-top { height: ${TOP_META_HEIGHT}px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.wt-mesh-user-pill {
+  display: inline-flex; align-items: center; gap: 7px; height: 26px; padding: 0 10px 0 7px;
+  border-radius: 9999px; border: 1px solid transparent; min-width: 0; max-width: 68%;
+  font-size: 11px; line-height: 14px;
 }
-.wt-kpi-label { font-size: 11px; font-weight: 500; line-height: 13px; margin-bottom: 4px; }
-.wt-kpi-value { font-size: 14px; font-weight: 600; line-height: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.wt-section-label { height: 14px; line-height: 14px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 6px; }
-.wt-mesh-footer { height: 28px; display: flex; align-items: center; justify-content: space-between; font-size: 11px; line-height: 16px; padding-top: 10px; border-top: 1px solid transparent; }
-.wt-status-box { padding: 12px 14px; border-radius: 10px; border: 1px solid transparent; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+.wt-mesh-hero {
+  display: flex; flex-direction: column; justify-content: center; gap: 6px;
+}
+.wt-mesh-eyebrow {
+  height: 18px; line-height: 18px; font-size: 11px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.9px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.wt-mesh-hero-total {
+  height: 36px; line-height: 36px; font-size: 32px; font-weight: 700; letter-spacing: -0.8px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums;
+}
+.wt-mesh-subline {
+  height: 20px; line-height: 20px; font-size: 12px; display: flex; align-items: center; gap: 14px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums;
+}
+.wt-mesh-sheet {
+  padding: 13px 15px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  backdrop-filter: blur(12px);
+}
+.wt-mesh-divider { height: 1px; margin: 12px 0; }
+.wt-section-label { height: 14px; line-height: 14px; font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.7px; margin-bottom: 6px; }
+.wt-mesh-footer {
+  height: ${FOOTER_HEIGHT}px; display: flex; align-items: center; justify-content: space-between;
+  font-size: 11px; line-height: 16px;
+}
+.wt-status-box { padding: 12px 14px; border-radius: 12px; border: 1px solid transparent; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
 .wt-status-title { font-size: 14px; font-weight: 600; line-height: 18px; }
 .wt-status-msg { font-size: 12px; line-height: 17px; }
 ${LANGUAGE_CHART_CSS}
@@ -182,23 +230,33 @@ ${PROJECTS_GRID_CSS}
       />
       <div className="wt-content-layer wt-mesh-inner">
         {sec.showHeader && (
-          <header className="wt-mesh-header">
-            <div style={{ display: "flex", alignItems: "center", gap: "10px", minWidth: 0 }}>
+          <header className="wt-mesh-top">
+            <div
+              className="wt-mesh-user-pill"
+              style={{ backgroundColor: palette.surfaceSoft, borderColor: palette.hairline }}
+            >
               <IdeMark
                 editorName={error ? undefined : data.editors[0]?.name}
                 color={palette.ink}
                 accent={palette.accent}
                 mode={effectiveMode}
+                size={15}
                 seed={`${data.username}-mesh`}
               />
-              <div style={{ minWidth: 0 }}>
-                <div style={{ fontSize: "15px", fontWeight: 600, lineHeight: "18px", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-                  {truncateText(options.title ?? "Coding Activity", 40)}
-                </div>
-                <div style={{ fontSize: "11px", lineHeight: "15px", color: palette.inkMute, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-                  {truncateText(`${data.displayName} · ${data.source === "wakapi" ? "Wakapi" : "WakaTime"}`, 42)}
-                </div>
-              </div>
+              <span
+                style={{
+                  color: palette.ink,
+                  fontWeight: 540,
+                  whiteSpace: "nowrap",
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                }}
+              >
+                {truncateText(
+                  `${data.displayName} · ${data.source === "wakapi" ? "Wakapi" : "WakaTime"}`,
+                  34,
+                )}
+              </span>
             </div>
             <span
               style={{
@@ -222,84 +280,92 @@ ${PROJECTS_GRID_CSS}
           <StatusNotice error={error} palette={palette} width={size.width} horizontalInset={72} />
         ) : (
           <>
-            {sec.kpiCount > 0 && (
-              <div
-                className="wt-mesh-kpis"
-                style={{ gridTemplateColumns: `repeat(${sec.kpiCount}, minmax(0, 1fr))` }}
-              >
+            {heroHeight > 0 && (
+              <div className="wt-mesh-hero" style={{ height: `${heroHeight}px` }}>
+                {(sec.showHeader || sec.showTotal) && (
+                  <div className="wt-mesh-eyebrow" style={{ color: palette.inkMute }}>
+                    {truncateText(options.title ?? "Coding Activity", 48)}
+                  </div>
+                )}
                 {sec.showTotal && (
-                  <div
-                    className="wt-mesh-kpi"
-                    style={{ backgroundColor: palette.surfaceSoft, borderColor: palette.hairline }}
-                  >
-                    <div className="wt-kpi-label" style={{ color: palette.inkMute }}>Total Time</div>
-                    <div className="wt-kpi-value" style={{ color: palette.ink }}>
-                      {truncateText(data.totalText, 18)}
-                    </div>
+                  <div className="wt-mesh-hero-total" style={{ color: palette.ink }}>
+                    {truncateText(data.totalText, 22)}
                   </div>
                 )}
-                {sec.showDailyAvg && (
-                  <div
-                    className="wt-mesh-kpi"
-                    style={{ backgroundColor: palette.surfaceSoft, borderColor: palette.hairline }}
-                  >
-                    <div className="wt-kpi-label" style={{ color: palette.inkMute }}>Daily Avg</div>
-                    <div className="wt-kpi-value" style={{ color: palette.ink }}>
-                      {truncateText(data.dailyAvgText, 18)}
-                    </div>
-                  </div>
-                )}
-                {sec.showBestDay && data.bestDay && (
-                  <div
-                    className="wt-mesh-kpi"
-                    style={{ backgroundColor: palette.surfaceSoft, borderColor: palette.hairline }}
-                  >
-                    <div className="wt-kpi-label" style={{ color: palette.inkMute }}>Best Day</div>
-                    <div className="wt-kpi-value" style={{ color: palette.ink }}>
-                      {truncateText(data.bestDay.text, 18)}
-                    </div>
+                {hasSubStats && (
+                  <div className="wt-mesh-subline" style={{ color: palette.inkMute }}>
+                    {sec.showDailyAvg && (
+                      <span>
+                        Daily Avg{" "}
+                        <strong style={{ color: palette.ink }}>{truncateText(data.dailyAvgText, 16)}</strong>
+                      </span>
+                    )}
+                    {sec.showBestDay && data.bestDay && (
+                      <span>
+                        Best Day{" "}
+                        <strong style={{ color: palette.ink }}>{truncateText(data.bestDay.text, 16)}</strong>
+                      </span>
+                    )}
                   </div>
                 )}
               </div>
             )}
 
-            {sec.showLangs && (
-              <section>
-                <div className="wt-section-label" style={{ color: palette.inkFaint }}>
-                  Top Languages
-                </div>
-                <LanguageChart
-                  languages={data.languages}
-                  chartStyle={options.chart_style}
-                  langIcon={options.lang_icon}
-                  mode={effectiveMode}
-                  seed={`${data.username}-mesh`}
-                  hidePercent={options.hide_percent}
-                  animated={options.animated}
-                  palette={palette}
-                />
-              </section>
-            )}
+            {(sec.showLangs || sec.showProjects) && (
+              <div
+                className="wt-mesh-sheet"
+                style={{ backgroundColor: palette.surfaceSoft, borderColor: palette.hairline }}
+              >
+                {sec.showLangs && (
+                  <section>
+                    <div className="wt-section-label" style={{ color: palette.inkFaint }}>
+                      Top Languages
+                    </div>
+                    <LanguageChart
+                      languages={data.languages}
+                      chartStyle={options.chart_style}
+                      langIcon={options.lang_icon}
+                      mode={effectiveMode}
+                      seed={`${data.username}-mesh`}
+                      hidePercent={options.hide_percent}
+                      animated={options.animated}
+                      palette={palette}
+                    />
+                  </section>
+                )}
 
-            {sec.showProjects && (
-              <section>
-                <div className="wt-section-label" style={{ color: palette.inkFaint }}>
-                  Projects
-                </div>
-                <ProjectsGrid
-                  projects={data.projects}
-                  cardWidth={size.width}
-                  palette={palette}
-                  chipBg={palette.surfaceSoft}
-                />
-              </section>
+                {sec.showLangs && sec.showProjects && (
+                  <div className="wt-mesh-divider" style={{ backgroundColor: palette.hairline }} />
+                )}
+
+                {sec.showProjects && (
+                  <section>
+                    <div className="wt-section-label" style={{ color: palette.inkFaint }}>
+                      Projects
+                    </div>
+                    <ProjectsGrid
+                      projects={data.projects}
+                      cardWidth={size.width - 10}
+                      palette={palette}
+                      chipBg={isDark ? "rgba(255,255,255,0.06)" : "rgba(255,255,255,0.9)"}
+                    />
+                  </section>
+                )}
+              </div>
             )}
           </>
         )}
 
         {sec.showFooter && (
-          <footer className="wt-mesh-footer" style={{ borderTopColor: palette.hairline }}>
-            <span style={{ color: palette.inkMute, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+          <footer className="wt-mesh-footer">
+            <span
+              style={{
+                color: palette.inkMute,
+                whiteSpace: "nowrap",
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+              }}
+            >
               {sec.footerItems.join("  ·  ")}
             </span>
             <span style={{ color: palette.inkFaint, flexShrink: 0 }}>

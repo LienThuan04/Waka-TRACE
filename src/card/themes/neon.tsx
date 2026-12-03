@@ -1,4 +1,5 @@
 import type { CardProps, CardSize, ThemeDefinition } from "@/card/types";
+import { IdeMark } from "@/card/parts/ide-icons";
 import {
   LANGUAGE_CHART_CSS,
   LanguageChart,
@@ -10,7 +11,6 @@ import {
   ProjectsGrid,
 } from "@/card/parts/projects-grid";
 import { measureStatusNotice, StatusNotice } from "@/card/parts/status-card";
-import { IdeMark } from "@/card/parts/ide-icons";
 import {
   type EditorialPalette,
   resolveCardBackground,
@@ -20,14 +20,15 @@ import {
 import { cardStyle } from "@/card/styles";
 import { StyleLayers } from "@/card/styles/layers";
 import { OPTION_NAMES, type WakaCardOptions } from "@/lib/options";
-import { GRADIENT_PATTERNS } from "@/lib/style-options";
+import { FONT_STACKS, GRADIENT_PATTERNS } from "@/lib/style-options";
 import type { WakaCardData, WakaErrorInfo } from "@/lib/waka/types";
 import { getCommonSections } from "./editorial";
 
 const OUTER_PAD_Y = 46; // 20px*2 + 2px border + 4px cushion
-const HEADER_HEIGHT = 38;
+const HEADER_HEIGHT = 48;
 const SECTION_GAP = 14;
-const KPI_ROW_HEIGHT = 56;
+const KPI_STRIP_HEIGHT = 48;
+const PANEL_PAD_Y = 26; // 11px*2 + 2px border + 2px cushion
 const SECTION_TITLE_HEIGHT = 20;
 const FOOTER_HEIGHT = 28;
 
@@ -80,15 +81,15 @@ export function neonMeasure(
   if (error) {
     blocks.push(measureStatusNotice(error, width, 72));
   } else {
-    if (sec.kpiCount > 0) blocks.push(KPI_ROW_HEIGHT);
+    if (sec.kpiCount > 0) blocks.push(KPI_STRIP_HEIGHT);
     if (sec.showLangs) {
       blocks.push(
-        SECTION_TITLE_HEIGHT + measureLanguageChart(data.languages, options.chart_style),
+        PANEL_PAD_Y + SECTION_TITLE_HEIGHT + measureLanguageChart(data.languages, options.chart_style),
       );
     }
     if (sec.showProjects) {
       blocks.push(
-        SECTION_TITLE_HEIGHT + measureProjectsGrid(data.projects.length, width),
+        PANEL_PAD_Y + SECTION_TITLE_HEIGHT + measureProjectsGrid(data.projects.length, width),
       );
     }
   }
@@ -108,26 +109,76 @@ export function NeonCard({ data, options: rawOptions, error }: CardProps) {
   const effectiveMode = resolveEffectiveMode(options.mode, options.bg, options.gradient);
   const isDark = effectiveMode === "dark";
   const showNeonAura = !GRADIENT_PATTERNS.includes(options.pattern);
+  const secondaryGlow = isDark ? "#c9b4fa" : "#06b6d4";
 
   const css = `
 ${styled.css}
 .wt-neon { padding: 20px 22px; display: flex; flex-direction: column; }
+.wt-neon-beam {
+  position: absolute; top: 0; left: 0; right: 0; height: 3px; z-index: 2; pointer-events: none;
+  background: linear-gradient(90deg, ${palette.accent}, ${secondaryGlow}, ${palette.accent});
+}
+.wt-neon-hud-corners {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+}
 .wt-neon-aura {
   position: absolute; inset: 0; z-index: 0; pointer-events: none;
   background: ${
     isDark
-      ? "radial-gradient(circle at 12% 10%, rgba(201, 180, 250, 0.2), transparent 46%), radial-gradient(circle at 88% 92%, rgba(45, 212, 191, 0.18), transparent 46%)"
-      : "radial-gradient(circle at 12% 10%, rgba(201, 180, 250, 0.3), transparent 46%)"
+      ? "radial-gradient(circle at 12% 10%, rgba(201, 180, 250, 0.22), transparent 46%), radial-gradient(circle at 88% 92%, rgba(45, 212, 191, 0.2), transparent 46%)"
+      : "radial-gradient(circle at 12% 10%, rgba(201, 180, 250, 0.32), transparent 46%)"
   };
 }
 .wt-neon-inner { display: flex; flex-direction: column; gap: 14px; }
-.wt-neon-header { height: 38px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.wt-kpi-grid { display: grid; gap: 8px; }
-.wt-kpi-tile { height: 56px; padding: 9px 11px; border-radius: 8px; border: 1px solid transparent; min-width: 0; }
-.wt-kpi-label { font-size: 11px; font-weight: 500; line-height: 13px; margin-bottom: 4px; }
-.wt-kpi-value { font-size: 14px; font-weight: 600; line-height: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.wt-section-label { height: 14px; line-height: 14px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 6px; }
-.wt-neon-footer { height: 28px; display: flex; align-items: center; justify-content: space-between; font-size: 11px; line-height: 16px; padding-top: 10px; border-top: 1px solid transparent; }
+.wt-neon-header { height: ${HEADER_HEIGHT}px; display: flex; flex-direction: column; justify-content: space-between; }
+.wt-neon-eyebrow {
+  font-family: ${FONT_STACKS.mono};
+  font-size: 9.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;
+  line-height: 12px; display: flex; align-items: center; gap: 6px;
+}
+.wt-neon-dot { width: 6px; height: 6px; border-radius: 9999px; flex-shrink: 0; }
+.wt-neon-head-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; height: 32px; }
+.wt-neon-readout {
+  height: ${KPI_STRIP_HEIGHT}px;
+  display: grid;
+  gap: 12px;
+  align-items: center;
+}
+.wt-neon-stat {
+  border-left: 2px solid transparent;
+  padding-left: 10px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 40px;
+}
+.wt-neon-stat-label {
+  font-family: ${FONT_STACKS.mono};
+  font-size: 9.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.7px;
+  line-height: 12px; margin-bottom: 4px;
+}
+.wt-neon-hero-val {
+  font-size: 17px; font-weight: 700; line-height: 20px; letter-spacing: -0.2px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums;
+}
+.wt-neon-stat-val {
+  font-size: 14px; font-weight: 600; line-height: 18px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums;
+}
+.wt-neon-panel {
+  padding: 11px 13px; border-radius: 8px; border: 1px solid transparent;
+}
+.wt-section-label {
+  font-family: ${FONT_STACKS.mono};
+  height: 14px; line-height: 14px; font-size: 10.5px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.7px; margin-bottom: 6px;
+}
+.wt-neon-footer {
+  height: 28px; display: flex; align-items: center; justify-content: space-between;
+  font-family: ${FONT_STACKS.mono};
+  font-size: 10.5px; line-height: 16px; padding-top: 10px; border-top: 1px solid transparent;
+}
 .wt-status-box { padding: 12px 14px; border-radius: 8px; border: 1px solid transparent; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
 .wt-status-title { font-size: 14px; font-weight: 600; line-height: 18px; }
 .wt-status-msg { font-size: 12px; line-height: 17px; }
@@ -135,12 +186,15 @@ ${LANGUAGE_CHART_CSS}
 ${PROJECTS_GRID_CSS}
 `;
 
+  const w = size.width;
+  const h = size.height;
+
   return (
     <div
-      className={`${styled.rootClass} wt-neon`}
+      className={`${styled.rootClass} wt-neon wt-neon-hud`}
       style={{
-        width: `${size.width}px`,
-        height: `${size.height}px`,
+        width: `${w}px`,
+        height: `${h}px`,
         background: palette.surface,
         color: palette.ink,
         borderRadius: `${options.radius}px`,
@@ -148,90 +202,128 @@ ${PROJECTS_GRID_CSS}
       }}
     >
       <style>{css}</style>
+      <div className="wt-neon-beam" aria-hidden="true" />
+      <svg
+        className="wt-neon-hud-corners"
+        width={w}
+        height={h}
+        viewBox={`0 0 ${w} ${h}`}
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d={`M 8 18 V 8 H 18 M ${w - 18} 8 H ${w - 8} V 18 M 8 ${h - 18} V ${h - 8} H 18 M ${w - 18} ${h - 8} H ${w - 8} V ${h - 18}`}
+          stroke={palette.accent}
+          strokeOpacity="0.6"
+          strokeWidth="1.4"
+        />
+      </svg>
       {showNeonAura && <div className="wt-neon-aura" aria-hidden="true" />}
       <StyleLayers
         options={options}
         palette={palette}
-        width={size.width}
-        height={size.height}
+        width={w}
+        height={h}
         seed={`${data.username}-neon`}
       />
       <div className="wt-content-layer wt-neon-inner">
         {sec.showHeader && (
           <header className="wt-neon-header">
-            <div style={{ display: "flex", alignItems: "center", gap: "10px", minWidth: 0 }}>
-              <IdeMark
-                editorName={error ? undefined : data.editors[0]?.name}
-                color={palette.ink}
-                accent={palette.accent}
-                mode={effectiveMode}
-                seed={`${data.username}-neon`}
-              />
-              <div style={{ minWidth: 0 }}>
-                <div style={{ fontSize: "16px", fontWeight: 600, lineHeight: "18px", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-                  {truncateText(options.title ?? "Coding Activity", 38)}
-                </div>
-                <div style={{ fontSize: "11px", lineHeight: "15px", color: palette.inkMute, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-                  {truncateText(`${data.displayName} · ${data.source === "wakapi" ? "Wakapi" : "WakaTime"}`, 40)}
+            <div className="wt-neon-eyebrow" style={{ color: palette.accent }}>
+              <span className="wt-neon-dot" style={{ backgroundColor: palette.accent }} />
+              <span>{error ? "Status Notice" : `Live Telemetry · ${data.source.toUpperCase()}`}</span>
+            </div>
+            <div className="wt-neon-head-row">
+              <div style={{ display: "flex", alignItems: "center", gap: "10px", minWidth: 0 }}>
+                <IdeMark
+                  editorName={error ? undefined : data.editors[0]?.name}
+                  color={palette.ink}
+                  accent={palette.accent}
+                  mode={effectiveMode}
+                  seed={`${data.username}-neon`}
+                />
+                <div style={{ minWidth: 0 }}>
+                  <div
+                    style={{
+                      fontSize: "15.5px",
+                      fontWeight: 600,
+                      lineHeight: "18px",
+                      whiteSpace: "nowrap",
+                      overflow: "hidden",
+                      textOverflow: "ellipsis",
+                    }}
+                  >
+                    {truncateText(options.title ?? "Coding Activity", 42)}
+                  </div>
+                  <div
+                    style={{
+                      fontSize: "11px",
+                      lineHeight: "14px",
+                      color: palette.inkMute,
+                      whiteSpace: "nowrap",
+                      overflow: "hidden",
+                      textOverflow: "ellipsis",
+                    }}
+                  >
+                    {truncateText(`@${data.displayName}`, 40)}
+                  </div>
                 </div>
               </div>
+              <span
+                style={{
+                  flexShrink: 0,
+                  padding: "4px 9px",
+                  borderRadius: "6px",
+                  backgroundColor: palette.pillBg,
+                  color: palette.pillText,
+                  border: `1px solid ${palette.accent}`,
+                  fontFamily: FONT_STACKS.mono,
+                  fontSize: "10.5px",
+                  fontWeight: 600,
+                  lineHeight: "13px",
+                }}
+              >
+                {truncateText(data.rangeLabel, 22)}
+              </span>
             </div>
-            <span
-              style={{
-                flexShrink: 0,
-                padding: "4px 10px",
-                borderRadius: "9999px",
-                backgroundColor: palette.pillBg,
-                color: palette.pillText,
-                border: `1px solid ${palette.accent}`,
-                fontSize: "11px",
-                fontWeight: 540,
-                lineHeight: "14px",
-              }}
-            >
-              {truncateText(data.rangeLabel, 22)}
-            </span>
           </header>
         )}
 
         {error ? (
-          <StatusNotice error={error} palette={palette} width={size.width} horizontalInset={72} />
+          <StatusNotice error={error} palette={palette} width={w} horizontalInset={72} />
         ) : (
           <>
             {sec.kpiCount > 0 && (
               <div
-                className="wt-kpi-grid"
+                className="wt-neon-readout"
                 style={{ gridTemplateColumns: `repeat(${sec.kpiCount}, minmax(0, 1fr))` }}
               >
                 {sec.showTotal && (
-                  <div
-                    className="wt-kpi-tile"
-                    style={{ backgroundColor: palette.surfaceSoft, borderColor: palette.hairline }}
-                  >
-                    <div className="wt-kpi-label" style={{ color: palette.inkMute }}>Total Time</div>
-                    <div className="wt-kpi-value" style={{ color: palette.accent }}>
+                  <div className="wt-neon-stat" style={{ borderLeftColor: palette.accent }}>
+                    <div className="wt-neon-stat-label" style={{ color: palette.inkFaint }}>
+                      Total Time
+                    </div>
+                    <div className="wt-neon-hero-val" style={{ color: palette.accent }}>
                       {truncateText(data.totalText, 18)}
                     </div>
                   </div>
                 )}
                 {sec.showDailyAvg && (
-                  <div
-                    className="wt-kpi-tile"
-                    style={{ backgroundColor: palette.surfaceSoft, borderColor: palette.hairline }}
-                  >
-                    <div className="wt-kpi-label" style={{ color: palette.inkMute }}>Daily Avg</div>
-                    <div className="wt-kpi-value" style={{ color: palette.ink }}>
+                  <div className="wt-neon-stat" style={{ borderLeftColor: secondaryGlow }}>
+                    <div className="wt-neon-stat-label" style={{ color: palette.inkFaint }}>
+                      Daily Avg
+                    </div>
+                    <div className="wt-neon-stat-val" style={{ color: palette.ink }}>
                       {truncateText(data.dailyAvgText, 18)}
                     </div>
                   </div>
                 )}
                 {sec.showBestDay && data.bestDay && (
-                  <div
-                    className="wt-kpi-tile"
-                    style={{ backgroundColor: palette.surfaceSoft, borderColor: palette.hairline }}
-                  >
-                    <div className="wt-kpi-label" style={{ color: palette.inkMute }}>Best Day</div>
-                    <div className="wt-kpi-value" style={{ color: palette.ink }}>
+                  <div className="wt-neon-stat" style={{ borderLeftColor: palette.hairline }}>
+                    <div className="wt-neon-stat-label" style={{ color: palette.inkFaint }}>
+                      Peak Day
+                    </div>
+                    <div className="wt-neon-stat-val" style={{ color: palette.ink }}>
                       {truncateText(data.bestDay.text, 18)}
                     </div>
                   </div>
@@ -240,9 +332,12 @@ ${PROJECTS_GRID_CSS}
             )}
 
             {sec.showLangs && (
-              <section>
-                <div className="wt-section-label" style={{ color: palette.inkFaint }}>
-                  Top Languages
+              <section
+                className="wt-neon-panel"
+                style={{ backgroundColor: palette.surfaceSoft, borderColor: palette.hairline }}
+              >
+                <div className="wt-section-label" style={{ color: palette.accent }}>
+                  {"[01 // TOP LANGUAGES]"}
                 </div>
                 <LanguageChart
                   languages={data.languages}
@@ -258,13 +353,16 @@ ${PROJECTS_GRID_CSS}
             )}
 
             {sec.showProjects && (
-              <section>
-                <div className="wt-section-label" style={{ color: palette.inkFaint }}>
-                  Projects
+              <section
+                className="wt-neon-panel"
+                style={{ backgroundColor: palette.surfaceSoft, borderColor: palette.hairline }}
+              >
+                <div className="wt-section-label" style={{ color: palette.accent }}>
+                  {"[02 // ACTIVE PROJECTS]"}
                 </div>
                 <ProjectsGrid
                   projects={data.projects}
-                  cardWidth={size.width}
+                  cardWidth={w}
                   palette={palette}
                 />
               </section>
@@ -274,8 +372,15 @@ ${PROJECTS_GRID_CSS}
 
         {sec.showFooter && (
           <footer className="wt-neon-footer" style={{ borderTopColor: palette.hairline }}>
-            <span style={{ color: palette.inkMute, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-              {sec.footerItems.join("  ·  ")}
+            <span
+              style={{
+                color: palette.inkMute,
+                whiteSpace: "nowrap",
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+              }}
+            >
+              {error ? sec.footerItems.join("  ·  ") : `SYS // ${sec.footerItems.join(" · ")}`}
             </span>
             <span style={{ color: palette.accent, flexShrink: 0 }}>
               {data.fromCache ? "Cached · Waka-TRACE" : "Waka-TRACE"}

@@ -38,15 +38,15 @@ export interface CardStudioProps {
 
 const THEME_BLURBS: Readonly<Record<string, string>> = {
   editorial: "Signature Indigo & Warm White",
-  bento: "Modular multi-tile grid",
+  bento: "Asymmetric bento hero & stack",
   terminal: "Monospace CLI stats",
-  glass: "Frosted atmospheric panels",
+  glass: "Frosted split-pane sidebar",
   wave: "Liquid color wave card",
   compact: "Slim 100px README strip",
-  neon: "Glowing high-contrast frame",
+  neon: "Luminous cyberpunk HUD console",
   badge: "Compact 32px shields pill",
-  mesh: "Atmospheric studio mesh wash",
-  blueprint: "Drafting grid & telemetry",
+  mesh: "Hero typography over mesh wash",
+  blueprint: "CAD title-block & spec sheet",
 };
 
 const ACCENT_SWATCHES: readonly ColorSwatch[] = [

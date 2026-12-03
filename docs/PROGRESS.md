@@ -24,14 +24,17 @@ Cập nhật: 2026-12-01 · **Nâng cấp 14 Pattern kiểu `patterncraft.fun`, 
   - Thêm [dependabot.yml](../.github/dependabot.yml), [PULL_REQUEST_TEMPLATE.md](../.github/PULL_REQUEST_TEMPLATE.md), [bug_report.yml](../.github/ISSUE_TEMPLATE/bug_report.yml), [theme_request.yml](../.github/ISSUE_TEMPLATE/theme_request.yml), và gắn badge CI/MIT lên [README.md](../README.md).
 - **Nâng cấp tài liệu Wiki (`wiki/Home.md`):**
   - Viết lại toàn bộ [wiki/Home.md](../wiki/Home.md) theo chuẩn single-page đầy đủ tương đồng `Discord-PULSE` và `Spotify-SPARK` (15 mục lục có neo `[↑ Back to contents](#contents)`, ảnh preview trực quan 10 theme Sáng/Tối + Notice states + 6 `chart_style` + `lang_icon=svg` + 14 PatternCraft `pattern` + 6 `border` + 5 `font`, danh sách 31 IDE & 57 ngôn ngữ `thesvg`, hướng dẫn `Public API vs. server-only owner API key`, header cache Camo/Redis chính xác, Troubleshooting & Development), đồng thời đồng bộ sang bản clone scratch của `Waka-TRACE.wiki`.
+- **Tái thiết kế kiến trúc 5 theme (`bento`, `glass`, `neon`, `mesh`, `blueprint`) — 2026-12-03:**
+  - Tách biệt rõ bố cục giữa các theme thay vì dùng chung một form: `bento` (asymmetric hero `1.55fr 1fr` + sub-tiles + split footer pills), `glass` (split-pane frosted sidebar 3 số liệu bên cạnh Languages + icon well kính nổi), `neon` (HUD telemetry console với top beam gradient, corner reticles, eyebrow LIVE TELEMETRY & vertical accent readout), `mesh` (hero `32px` Total Coded đặt trực tiếp trên 4-corner mesh wash + 1 sheet nổi gộp Languages/Projects), `blueprint` (title-block kỹ thuật 2 tầng `DWG WT-01`, bảng số liệu liền mạch 1px `01 TOTAL / 02 DAILY AVG / 03 PEAK DAY`, khung `[FIG. 01]` & stamp `REV 1.0`).
+  - Cập nhật `THEME_BLURBS` trong [CardStudio.tsx](../src/components/studio/CardStudio.tsx), bảng gallery trong [README.md](../README.md) & [wiki/Home.md](../wiki/Home.md), bổ sung regression test trong [themes.test.tsx](../tests/themes.test.tsx) và sinh lại 56 SVG mẫu.
 
 ## Trạng thái xác minh hiện tại
 
 - `pnpm.cmd --dir d:\Coding\profileLienThuan04\Waka-TRACE examples`: exit 0, sinh **56 SVG offline** vào `public/examples/`.
 - `pnpm.cmd --dir d:\Coding\profileLienThuan04\Waka-TRACE lint`: exit 0 (0 lỗi, 0 cảnh báo).
 - `pnpm.cmd --dir d:\Coding\profileLienThuan04\Waka-TRACE typecheck`: exit 0 (0 lỗi).
-- `pnpm.cmd --dir d:\Coding\profileLienThuan04\Waka-TRACE test --maxWorkers=1`: **14/14 files, 81/81 tests pass**.
-- `python d:\Coding\profileLienThuan04\Waka-TRACE\scripts\check-doc-links.py`: **Checked 111 local paths/anchors; 0/12 remote pages; 0 deployment placeholders; 0 errors**.
+- `pnpm.cmd --dir d:\Coding\profileLienThuan04\Waka-TRACE test --maxWorkers=1`: **15/15 files, 85/85 tests pass**.
+- `python d:\Coding\profileLienThuan04\Waka-TRACE\scripts\check-doc-links.py`: **Checked 110 local paths/anchors; 0/10 remote pages; 0 deployment placeholders; 0 errors**.
 - `pnpm.cmd --dir d:\Coding\profileLienThuan04\Waka-TRACE build`: exit 0 (`/` Dynamic, `/_not-found` Static, `/api/[username]` Dynamic, `/api/[username]/stats` Dynamic, `/icon.svg` Static, `/live/[username]` Dynamic).
 
 ## Bước tiếp theo

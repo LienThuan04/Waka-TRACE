@@ -35,15 +35,15 @@ Every theme supports `dark` and `light` modes, deterministic height measurement 
 | Theme | Preview |
 |---|---|
 | `editorial` · signature indigo & warm white | <img src="public/examples/editorial-dark.svg" width="380" alt="Editorial theme" /> |
-| `bento` · modular multi-tile grid | <img src="public/examples/bento-dark.svg" width="380" alt="Bento theme" /> |
+| `bento` · asymmetric hero & stacked tiles | <img src="public/examples/bento-dark.svg" width="380" alt="Bento theme" /> |
 | `terminal` · monospace CLI telemetry | <img src="public/examples/terminal-dark.svg" width="380" alt="Terminal theme" /> |
-| `glass` · frosted atmospheric panels | <img src="public/examples/glass-dark.svg" width="380" alt="Glass theme" /> |
+| `glass` · frosted split-pane sidebar | <img src="public/examples/glass-dark.svg" width="380" alt="Glass theme" /> |
 | `wave` · liquid top-language color wave | <img src="public/examples/wave-dark.svg" width="380" alt="Wave theme" /> |
 | `compact` · slim 100px README strip | <img src="public/examples/compact-dark.svg" width="380" alt="Compact theme" /> |
-| `neon` · glowing high-contrast frame | <img src="public/examples/neon-dark.svg" width="380" alt="Neon theme" /> |
+| `neon` · luminous cyberpunk HUD console | <img src="public/examples/neon-dark.svg" width="380" alt="Neon theme" /> |
 | `badge` · compact 32px shields pill | <img src="public/examples/badge-dark.svg" width="280" alt="Badge theme" /> |
-| `mesh` · atmospheric studio mesh wash | <img src="public/examples/mesh-dark.svg" width="380" alt="Mesh theme" /> |
-| `blueprint` · drafting grid & telemetry | <img src="public/examples/blueprint-dark.svg" width="380" alt="Blueprint theme" /> |
+| `mesh` · hero typography over mesh wash | <img src="public/examples/mesh-dark.svg" width="380" alt="Mesh theme" /> |
+| `blueprint` · CAD title-block & spec sheet | <img src="public/examples/blueprint-dark.svg" width="380" alt="Blueprint theme" /> |
 | **Coming soon** · more themes in development | Have an idea? [Suggest a theme or feature](https://github.com/LienThuan04) |
 
 ## Options

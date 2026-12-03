@@ -27,9 +27,9 @@
       "theme": "bento",
       "mode": "dark",
       "width": 480,
-      "height": 396,
-      "bytes": 13837,
-      "sha256": "41cc17db83e4f23e7532e10319a889fa9b8fd69461823c38d741dc9ab7eeb12c"
+      "height": 388,
+      "bytes": 15842,
+      "sha256": "5cc1ce9bd1694fb94602ed2c9a0f5c4bae0724d666d73c331fd2058e8d8a6ce5"
     },
     {
       "relPath": "bento-light.svg",
@@ -37,9 +37,9 @@
       "theme": "bento",
       "mode": "light",
       "width": 480,
-      "height": 396,
-      "bytes": 13747,
-      "sha256": "97d38c89f264de312bb688edb043e8e493d27c421747e3f27726bbafac984a89"
+      "height": 388,
+      "bytes": 15752,
+      "sha256": "f234cbc3bf60373c4f2b7e86d918ef0fb6c4f3d4d552bed0a6e321d0b7b5433f"
     },
     {
       "relPath": "blueprint-dark.svg",
@@ -47,9 +47,9 @@
       "theme": "blueprint",
       "mode": "dark",
       "width": 480,
-      "height": 362,
-      "bytes": 15487,
-      "sha256": "972ee61f9263844cfb08475ae7a16f89bbb265377801ee068d9cb4cc42a4700c"
+      "height": 402,
+      "bytes": 17285,
+      "sha256": "d435f3d554cd2f01636d9567a08fd06bf3e50c07d64186ebe8c8451099173d3c"
     },
     {
       "relPath": "blueprint-light.svg",
@@ -57,9 +57,9 @@
       "theme": "blueprint",
       "mode": "light",
       "width": 480,
-      "height": 362,
-      "bytes": 15414,
-      "sha256": "d9f237a18a9064177427a6fd0674f26ce07103bece245e67873fa456fea71295"
+      "height": 402,
+      "bytes": 17225,
+      "sha256": "3cfa18c6113f72f7f2e4cdb1b8282378043da42c6bbcd9a63119de8feef275eb"
     },
     {
       "relPath": "compact-dark.svg",
@@ -137,9 +137,9 @@
       "theme": "glass",
       "mode": "dark",
       "width": 460,
-      "height": 380,
-      "bytes": 14536,
-      "sha256": "1869b7be908eb8a168746342dae6ed937da8a0a0479394840a8f042d17283bb7"
+      "height": 314,
+      "bytes": 16118,
+      "sha256": "288534984d603c87decaa6f5b704f048d107dda3914a4ed5299336ad9c78995d"
     },
     {
       "relPath": "glass-light.svg",
@@ -147,9 +147,9 @@
       "theme": "glass",
       "mode": "light",
       "width": 460,
-      "height": 380,
-      "bytes": 14286,
-      "sha256": "3b28e86783db5eef5b7d4c968052b0016869a56bee99e13ca4d562085285d32d"
+      "height": 314,
+      "bytes": 15865,
+      "sha256": "7e755b033d09f9de6c27c62884594941e6e465ad7051cbef9fc32752f3b53bf6"
     },
     {
       "relPath": "mesh-dark.svg",
@@ -157,9 +157,9 @@
       "theme": "mesh",
       "mode": "dark",
       "width": 460,
-      "height": 362,
-      "bytes": 14412,
-      "sha256": "1a620bcc41b325cb925f42bdd5c89cf255d67b21f3c98a68b6125be6f2f28001"
+      "height": 404,
+      "bytes": 14568,
+      "sha256": "1753012fc1e5f3e3927e106f30665974029b10d32c89efe8969bac829ec552df"
     },
     {
       "relPath": "mesh-light.svg",
@@ -167,9 +167,9 @@
       "theme": "mesh",
       "mode": "light",
       "width": 460,
-      "height": 362,
-      "bytes": 14154,
-      "sha256": "63912baedb224a7b457ddb57e220c02268551efbeb11b32808a67eb82912849e"
+      "height": 404,
+      "bytes": 14352,
+      "sha256": "b2eed6a8e9508082dd996a7dd1c8a58f8b671f4b99ff4857a49dcbcda54ca47c"
     },
     {
       "relPath": "neon-dark.svg",
@@ -177,9 +177,9 @@
       "theme": "neon",
       "mode": "dark",
       "width": 460,
-      "height": 364,
-      "bytes": 14010,
-      "sha256": "3eae6722f945aecef6ce31f172ebb52aa9d0c67d8da99071948a0412f3a79f89"
+      "height": 392,
+      "bytes": 16208,
+      "sha256": "b32f1725dabbc57697bebaad50902bae76a4477265c08ac130351b7ab91d6caf"
     },
     {
       "relPath": "neon-light.svg",
@@ -187,9 +187,9 @@
       "theme": "neon",
       "mode": "light",
       "width": 460,
-      "height": 364,
-      "bytes": 13669,
-      "sha256": "14d91f5146e7317890f3dd9508eb5c81a5855587d0c8bf0570bf04987065f696"
+      "height": 392,
+      "bytes": 15922,
+      "sha256": "a9afbd85c0d45a1201732998fd89cd64d1ba5e8345b5bf578e6c1b93a7b57347"
     },
     {
       "relPath": "styles/border-accent.svg",

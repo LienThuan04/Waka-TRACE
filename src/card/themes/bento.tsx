@@ -1,4 +1,5 @@
 import type { CardProps, CardSize, ThemeDefinition } from "@/card/types";
+import { IdeMark } from "@/card/parts/ide-icons";
 import {
   LANGUAGE_CHART_CSS,
   LanguageChart,
@@ -10,7 +11,6 @@ import {
   ProjectsGrid,
 } from "@/card/parts/projects-grid";
 import { measureStatusNotice, StatusNotice } from "@/card/parts/status-card";
-import { IdeMark } from "@/card/parts/ide-icons";
 import {
   type EditorialPalette,
   resolveCardBackground,
@@ -25,11 +25,13 @@ import { getCommonSections } from "./editorial";
 
 const OUTER_PAD_Y = 38; // 16px*2 + 2px border + 4px cushion
 const TILE_GAP = 10;
+const HERO_STACK_HEIGHT = 118;
+const HERO_BANNER_HEIGHT = 92;
 const HEADER_TILE_HEIGHT = 58;
 const KPI_ROW_HEIGHT = 56;
 const TILE_PAD_Y = 26; // 11px*2 + 2px border + 2px cushion
 const SECTION_TITLE_HEIGHT = 20;
-const FOOTER_TILE_HEIGHT = 34;
+const FOOTER_TILE_HEIGHT = 32;
 
 function getBentoPalette(options: WakaCardOptions): EditorialPalette {
   const effective = resolveEffectiveMode(options.mode, options.bg, options.gradient);
@@ -42,7 +44,7 @@ function getBentoPalette(options: WakaCardOptions): EditorialPalette {
   if (effective === "light") {
     return {
       surface,
-      surfaceSoft: options.bg ? "rgba(255, 255, 255, 0.86)" : "#ffffff",
+      surfaceSoft: options.bg ? "rgba(255, 255, 255, 0.88)" : "#ffffff",
       ink: "#292827",
       inkMute: "#64615e",
       inkFaint: "#8a8682",
@@ -55,7 +57,7 @@ function getBentoPalette(options: WakaCardOptions): EditorialPalette {
   }
   return {
     surface,
-    surfaceSoft: options.bg ? "rgba(13, 17, 23, 0.72)" : "#0d1117",
+    surfaceSoft: options.bg ? "rgba(13, 17, 23, 0.74)" : "#0d1117",
     ink: "#f0f6fc",
     inkMute: "#a2aab3",
     inkFaint: "#8a929b",
@@ -76,11 +78,23 @@ export function bentoMeasure(
   const sec = getCommonSections(data, options, error);
   const blocks: number[] = [];
 
-  if (sec.showHeader) blocks.push(HEADER_TILE_HEIGHT);
-  if (error) {
-    blocks.push(measureStatusNotice(error, width, 64));
+  const useAsymmetricHero = width >= 420 && !error && sec.showHeader && sec.kpiCount > 0;
+  if (useAsymmetricHero) {
+    if (sec.showDailyAvg || sec.showBestDay) {
+      blocks.push(HERO_STACK_HEIGHT);
+    } else {
+      blocks.push(HERO_BANNER_HEIGHT);
+    }
   } else {
-    if (sec.kpiCount > 0) blocks.push(KPI_ROW_HEIGHT);
+    if (sec.showHeader) blocks.push(HEADER_TILE_HEIGHT);
+    if (error) {
+      blocks.push(measureStatusNotice(error, width, 64));
+    } else if (sec.kpiCount > 0) {
+      blocks.push(KPI_ROW_HEIGHT);
+    }
+  }
+
+  if (!error) {
     if (sec.showLangs) {
       blocks.push(
         TILE_PAD_Y + SECTION_TITLE_HEIGHT + measureLanguageChart(data.languages, options.chart_style),
@@ -107,29 +121,89 @@ export function BentoCard({ data, options: rawOptions, error }: CardProps) {
   const size = bentoMeasure(data, options, error);
   const sec = getCommonSections(data, options, error);
 
+  const useAsymmetricHero = size.width >= 420 && !error && sec.showHeader && sec.kpiCount > 0;
+  const hasRightStack = sec.showDailyAvg || sec.showBestDay;
+  const rightTileCount = Number(sec.showDailyAvg) + Number(sec.showBestDay);
+
   const headerTileBg = "#1b1938";
   const headerInk = "#ffffff";
   const headerMute = "rgba(255, 255, 255, 0.72)";
+  const headerAccent = "#c9b4fa";
+
+  const topLang = data.languages[0];
+  const titleText = truncateText(options.title ?? "Coding Activity", 42);
+  const subtitleText = truncateText(
+    `${data.displayName} · ${data.source === "wakapi" ? "Wakapi" : "WakaTime"}`,
+    44,
+  );
+  const rangeLabel = truncateText(data.rangeLabel, 22);
 
   const css = `
 ${styled.css}
 .wt-bento { padding: 16px; display: flex; flex-direction: column; }
 .wt-bento-grid { display: flex; flex-direction: column; gap: 10px; }
+.wt-bento-hero {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 10px;
+  height: ${HERO_STACK_HEIGHT}px;
+}
+.wt-bento-hero-tile {
+  padding: 13px 15px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  border: 1px solid rgba(201, 180, 250, 0.22);
+}
+.wt-bento-hero-banner {
+  height: ${HERO_BANNER_HEIGHT}px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  border: 1px solid rgba(201, 180, 250, 0.22);
+}
+.wt-bento-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.wt-bento-subtile {
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
 .wt-bento-header {
   height: 58px; padding: 10px 14px; border-radius: 10px;
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
 }
 .wt-bento-tile {
-  padding: 11px 13px; border-radius: 10px; border: 1px solid transparent;
+  padding: 11px 13px; border-radius: 11px; border: 1px solid transparent;
 }
 .wt-bento-kpis { display: grid; gap: 8px; }
 .wt-bento-kpi { height: 56px; padding: 9px 11px; border-radius: 10px; border: 1px solid transparent; min-width: 0; }
-.wt-kpi-label { font-size: 11px; font-weight: 500; line-height: 13px; margin-bottom: 4px; }
-.wt-kpi-value { font-size: 14px; font-weight: 600; line-height: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.wt-section-label { height: 14px; line-height: 14px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 6px; }
-.wt-bento-footer {
-  height: 34px; padding: 0 12px; border-radius: 8px; border: 1px solid transparent;
-  display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11px; line-height: 16px;
+.wt-kpi-label { font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.45px; line-height: 13px; margin-bottom: 3px; }
+.wt-kpi-value { font-size: 14px; font-weight: 600; line-height: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.wt-bento-hero-total { font-size: 24px; font-weight: 700; line-height: 28px; letter-spacing: -0.4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.wt-bento-tile-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 14px; margin-bottom: 6px; }
+.wt-section-label { line-height: 14px; font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.6px; }
+.wt-bento-footer-row { display: flex; align-items: center; gap: 8px; height: ${FOOTER_TILE_HEIGHT}px; }
+.wt-bento-footer-pill {
+  flex: 1; min-width: 0; height: 100%; padding: 0 12px; border-radius: 9px; border: 1px solid transparent;
+  display: flex; align-items: center; font-size: 11px; line-height: 16px;
+}
+.wt-bento-brand-pill {
+  flex-shrink: 0; height: 100%; padding: 0 11px; border-radius: 9px; border: 1px solid transparent;
+  display: flex; align-items: center; font-size: 11px; font-weight: 600;
 }
 .wt-status-box { padding: 12px 14px; border-radius: 10px; border: 1px solid transparent; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
 .wt-status-title { font-size: 14px; font-weight: 600; line-height: 18px; }
@@ -159,71 +233,101 @@ ${PROJECTS_GRID_CSS}
         seed={`${data.username}-bento`}
       />
       <div className="wt-content-layer wt-bento-grid">
-        {sec.showHeader && (
-          <header
-            className="wt-bento-header"
-            style={{ backgroundColor: headerTileBg, color: headerInk }}
-          >
-            <div style={{ display: "flex", alignItems: "center", gap: "10px", minWidth: 0 }}>
-              <IdeMark
-                editorName={error ? undefined : data.editors[0]?.name}
-                color={headerInk}
-                accent="#c9b4fa"
-                mode="dark"
-                seed={`${data.username}-bento`}
-              />
-              <div style={{ minWidth: 0 }}>
-                <div style={{ fontSize: "15px", fontWeight: 600, lineHeight: "18px", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-                  {truncateText(options.title ?? "Coding Activity", 36)}
-                </div>
-                <div style={{ fontSize: "11px", lineHeight: "15px", color: headerMute, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-                  {truncateText(`${data.displayName} · ${data.source === "wakapi" ? "Wakapi" : "WakaTime"}`, 40)}
-                </div>
-              </div>
-            </div>
-            <span
-              style={{
-                flexShrink: 0,
-                padding: "4px 10px",
-                borderRadius: "9999px",
-                backgroundColor: "#155555",
-                color: "#ffffff",
-                fontSize: "11px",
-                fontWeight: 540,
-                lineHeight: "14px",
-              }}
-            >
-              {truncateText(data.rangeLabel, 22)}
-            </span>
-          </header>
-        )}
-
-        {error ? (
-          <StatusNotice error={error} palette={palette} width={size.width} horizontalInset={64} />
-        ) : (
-          <>
-            {sec.kpiCount > 0 && (
-              <div
-                className="wt-bento-kpis"
-                style={{ gridTemplateColumns: `repeat(${sec.kpiCount}, minmax(0, 1fr))` }}
+        {useAsymmetricHero ? (
+          hasRightStack ? (
+            <div className="wt-bento-hero">
+              <header
+                className="wt-bento-hero-tile"
+                style={{ backgroundColor: headerTileBg, color: headerInk }}
               >
-                {sec.showTotal && (
-                  <div
-                    className="wt-bento-kpi"
-                    style={{ backgroundColor: palette.surfaceSoft, borderColor: palette.hairline }}
-                  >
-                    <div className="wt-kpi-label" style={{ color: palette.inkMute }}>Total Time</div>
-                    <div className="wt-kpi-value" style={{ color: palette.ink }}>
-                      {truncateText(data.totalText, 18)}
+                <div style={{ display: "flex", alignItems: "center", gap: "10px", minWidth: 0 }}>
+                  <IdeMark
+                    editorName={data.editors[0]?.name}
+                    color={headerInk}
+                    accent={headerAccent}
+                    mode="dark"
+                    size={22}
+                    seed={`${data.username}-bento`}
+                  />
+                  <div style={{ minWidth: 0, flex: 1 }}>
+                    <div
+                      style={{
+                        fontSize: "14px",
+                        fontWeight: 600,
+                        lineHeight: "17px",
+                        whiteSpace: "nowrap",
+                        overflow: "hidden",
+                        textOverflow: "ellipsis",
+                      }}
+                    >
+                      {titleText}
+                    </div>
+                    <div
+                      style={{
+                        fontSize: "11px",
+                        lineHeight: "14px",
+                        color: headerMute,
+                        whiteSpace: "nowrap",
+                        overflow: "hidden",
+                        textOverflow: "ellipsis",
+                      }}
+                    >
+                      {subtitleText}
                     </div>
                   </div>
-                )}
+                </div>
+
+                <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: "8px", minWidth: 0 }}>
+                  <div style={{ minWidth: 0 }}>
+                    <div
+                      style={{
+                        fontSize: "10px",
+                        textTransform: "uppercase",
+                        letterSpacing: "0.6px",
+                        color: headerMute,
+                        marginBottom: "2px",
+                      }}
+                    >
+                      {sec.showTotal ? "Total Coded" : topLang ? "Top Language" : "Activity"}
+                    </div>
+                    <div className="wt-bento-hero-total" style={{ color: headerInk }}>
+                      {sec.showTotal
+                        ? truncateText(data.totalText, 16)
+                        : topLang
+                          ? truncateText(topLang.name, 14)
+                          : "Active"}
+                    </div>
+                  </div>
+                  <span
+                    style={{
+                      flexShrink: 0,
+                      padding: "4px 9px",
+                      borderRadius: "9999px",
+                      backgroundColor: "#155555",
+                      color: "#ffffff",
+                      fontSize: "10.5px",
+                      fontWeight: 540,
+                      lineHeight: "13px",
+                    }}
+                  >
+                    {truncateText(data.rangeLabel, 18)}
+                  </span>
+                </div>
+              </header>
+
+              <div className="wt-bento-stack">
                 {sec.showDailyAvg && (
                   <div
-                    className="wt-bento-kpi"
-                    style={{ backgroundColor: palette.surfaceSoft, borderColor: palette.hairline }}
+                    className="wt-bento-subtile"
+                    style={{
+                      height: rightTileCount === 1 ? `${HERO_STACK_HEIGHT}px` : "55px",
+                      backgroundColor: palette.surfaceSoft,
+                      borderColor: palette.hairline,
+                    }}
                   >
-                    <div className="wt-kpi-label" style={{ color: palette.inkMute }}>Daily Avg</div>
+                    <div className="wt-kpi-label" style={{ color: palette.inkMute }}>
+                      Daily Avg
+                    </div>
                     <div className="wt-kpi-value" style={{ color: palette.ink }}>
                       {truncateText(data.dailyAvgText, 18)}
                     </div>
@@ -231,69 +335,285 @@ ${PROJECTS_GRID_CSS}
                 )}
                 {sec.showBestDay && data.bestDay && (
                   <div
-                    className="wt-bento-kpi"
-                    style={{ backgroundColor: palette.surfaceSoft, borderColor: palette.hairline }}
+                    className="wt-bento-subtile"
+                    style={{
+                      height: rightTileCount === 1 ? `${HERO_STACK_HEIGHT}px` : "55px",
+                      backgroundColor: palette.surfaceSoft,
+                      borderColor: palette.hairline,
+                    }}
                   >
-                    <div className="wt-kpi-label" style={{ color: palette.inkMute }}>Best Day</div>
-                    <div className="wt-kpi-value" style={{ color: palette.ink }}>
+                    <div
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                        gap: "6px",
+                      }}
+                    >
+                      <span className="wt-kpi-label" style={{ color: palette.inkMute }}>
+                        Best Day
+                      </span>
+                      {data.bestDay.date && (
+                        <span style={{ fontSize: "10px", color: palette.inkFaint }}>
+                          {data.bestDay.date}
+                        </span>
+                      )}
+                    </div>
+                    <div className="wt-kpi-value" style={{ color: palette.accent }}>
                       {truncateText(data.bestDay.text, 18)}
                     </div>
                   </div>
                 )}
               </div>
-            )}
-
-            {sec.showLangs && (
-              <section
-                className="wt-bento-tile"
-                style={{ backgroundColor: palette.surfaceSoft, borderColor: palette.hairline }}
-              >
-                <div className="wt-section-label" style={{ color: palette.inkFaint }}>
-                  Top Languages
-                </div>
-                <LanguageChart
-                  languages={data.languages}
-                  chartStyle={options.chart_style}
-                  langIcon={options.lang_icon}
-                  mode={effectiveMode}
+            </div>
+          ) : (
+            <header
+              className="wt-bento-hero-banner"
+              style={{ backgroundColor: headerTileBg, color: headerInk }}
+            >
+              <div style={{ display: "flex", alignItems: "center", gap: "11px", minWidth: 0, flex: 1 }}>
+                <IdeMark
+                  editorName={data.editors[0]?.name}
+                  color={headerInk}
+                  accent={headerAccent}
+                  mode="dark"
+                  size={24}
                   seed={`${data.username}-bento`}
-                  hidePercent={options.hide_percent}
-                  animated={options.animated}
-                  palette={palette}
                 />
-              </section>
+                <div style={{ minWidth: 0 }}>
+                  <div
+                    style={{
+                      fontSize: "15px",
+                      fontWeight: 600,
+                      lineHeight: "18px",
+                      whiteSpace: "nowrap",
+                      overflow: "hidden",
+                      textOverflow: "ellipsis",
+                    }}
+                  >
+                    {titleText}
+                  </div>
+                  <div
+                    style={{
+                      fontSize: "11px",
+                      lineHeight: "15px",
+                      color: headerMute,
+                      whiteSpace: "nowrap",
+                      overflow: "hidden",
+                      textOverflow: "ellipsis",
+                    }}
+                  >
+                    {subtitleText} · {rangeLabel}
+                  </div>
+                </div>
+              </div>
+              <div style={{ textAlign: "right", flexShrink: 0 }}>
+                <div
+                  style={{
+                    fontSize: "10px",
+                    textTransform: "uppercase",
+                    letterSpacing: "0.6px",
+                    color: headerMute,
+                  }}
+                >
+                  Total Coded
+                </div>
+                <div className="wt-bento-hero-total" style={{ color: headerInk }}>
+                  {truncateText(data.totalText, 16)}
+                </div>
+              </div>
+            </header>
+          )
+        ) : (
+          <>
+            {sec.showHeader && (
+              <header
+                className="wt-bento-header"
+                style={{ backgroundColor: headerTileBg, color: headerInk }}
+              >
+                <div style={{ display: "flex", alignItems: "center", gap: "10px", minWidth: 0 }}>
+                  <IdeMark
+                    editorName={error ? undefined : data.editors[0]?.name}
+                    color={headerInk}
+                    accent={headerAccent}
+                    mode="dark"
+                    seed={`${data.username}-bento`}
+                  />
+                  <div style={{ minWidth: 0 }}>
+                    <div
+                      style={{
+                        fontSize: "15px",
+                        fontWeight: 600,
+                        lineHeight: "18px",
+                        whiteSpace: "nowrap",
+                        overflow: "hidden",
+                        textOverflow: "ellipsis",
+                      }}
+                    >
+                      {truncateText(options.title ?? "Coding Activity", 36)}
+                    </div>
+                    <div
+                      style={{
+                        fontSize: "11px",
+                        lineHeight: "15px",
+                        color: headerMute,
+                        whiteSpace: "nowrap",
+                        overflow: "hidden",
+                        textOverflow: "ellipsis",
+                      }}
+                    >
+                      {subtitleText}
+                    </div>
+                  </div>
+                </div>
+                <span
+                  style={{
+                    flexShrink: 0,
+                    padding: "4px 10px",
+                    borderRadius: "9999px",
+                    backgroundColor: "#155555",
+                    color: "#ffffff",
+                    fontSize: "11px",
+                    fontWeight: 540,
+                    lineHeight: "14px",
+                  }}
+                >
+                  {rangeLabel}
+                </span>
+              </header>
             )}
 
-            {sec.showProjects && (
-              <section
-                className="wt-bento-tile"
-                style={{ backgroundColor: palette.surfaceSoft, borderColor: palette.hairline }}
-              >
-                <div className="wt-section-label" style={{ color: palette.inkFaint }}>
-                  Projects
+            {error ? (
+              <StatusNotice error={error} palette={palette} width={size.width} horizontalInset={64} />
+            ) : (
+              sec.kpiCount > 0 && (
+                <div
+                  className="wt-bento-kpis"
+                  style={{ gridTemplateColumns: `repeat(${sec.kpiCount}, minmax(0, 1fr))` }}
+                >
+                  {sec.showTotal && (
+                    <div
+                      className="wt-bento-kpi"
+                      style={{ backgroundColor: palette.surfaceSoft, borderColor: palette.hairline }}
+                    >
+                      <div className="wt-kpi-label" style={{ color: palette.inkMute }}>
+                        Total Time
+                      </div>
+                      <div className="wt-kpi-value" style={{ color: palette.ink }}>
+                        {truncateText(data.totalText, 18)}
+                      </div>
+                    </div>
+                  )}
+                  {sec.showDailyAvg && (
+                    <div
+                      className="wt-bento-kpi"
+                      style={{ backgroundColor: palette.surfaceSoft, borderColor: palette.hairline }}
+                    >
+                      <div className="wt-kpi-label" style={{ color: palette.inkMute }}>
+                        Daily Avg
+                      </div>
+                      <div className="wt-kpi-value" style={{ color: palette.ink }}>
+                        {truncateText(data.dailyAvgText, 18)}
+                      </div>
+                    </div>
+                  )}
+                  {sec.showBestDay && data.bestDay && (
+                    <div
+                      className="wt-bento-kpi"
+                      style={{ backgroundColor: palette.surfaceSoft, borderColor: palette.hairline }}
+                    >
+                      <div className="wt-kpi-label" style={{ color: palette.inkMute }}>
+                        Best Day
+                      </div>
+                      <div className="wt-kpi-value" style={{ color: palette.ink }}>
+                        {truncateText(data.bestDay.text, 18)}
+                      </div>
+                    </div>
+                  )}
                 </div>
-                <ProjectsGrid
-                  projects={data.projects}
-                  cardWidth={size.width}
-                  palette={palette}
-                  chipBg={palette.surface}
-                />
-              </section>
+              )
             )}
           </>
         )}
 
-        {sec.showFooter && (
-          <footer
-            className="wt-bento-footer"
+        {!error && sec.showLangs && (
+          <section
+            className="wt-bento-tile"
             style={{ backgroundColor: palette.surfaceSoft, borderColor: palette.hairline }}
           >
-            <span style={{ color: palette.inkMute, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-              {sec.footerItems.join("  ·  ")}
-            </span>
-            <span style={{ color: palette.inkFaint, flexShrink: 0 }}>
+            <div className="wt-bento-tile-head">
+              <span className="wt-section-label" style={{ color: palette.inkFaint }}>
+                Top Languages
+              </span>
+              {topLang && (
+                <span style={{ fontSize: "10.5px", fontWeight: 540, color: palette.inkMute }}>
+                  {truncateText(topLang.name, 14)}
+                  {!options.hide_percent ? ` · ${topLang.percent.toFixed(0)}%` : ""}
+                </span>
+              )}
+            </div>
+            <LanguageChart
+              languages={data.languages}
+              chartStyle={options.chart_style}
+              langIcon={options.lang_icon}
+              mode={effectiveMode}
+              seed={`${data.username}-bento`}
+              hidePercent={options.hide_percent}
+              animated={options.animated}
+              palette={palette}
+            />
+          </section>
+        )}
+
+        {!error && sec.showProjects && (
+          <section
+            className="wt-bento-tile"
+            style={{ backgroundColor: palette.surfaceSoft, borderColor: palette.hairline }}
+          >
+            <div className="wt-bento-tile-head">
+              <span className="wt-section-label" style={{ color: palette.inkFaint }}>
+                Projects
+              </span>
+              <span style={{ fontSize: "10.5px", color: palette.inkFaint }}>
+                {data.projects.length} active
+              </span>
+            </div>
+            <ProjectsGrid
+              projects={data.projects}
+              cardWidth={size.width}
+              palette={palette}
+              chipBg={palette.surface}
+            />
+          </section>
+        )}
+
+        {sec.showFooter && (
+          <footer className="wt-bento-footer-row">
+            <div
+              className="wt-bento-footer-pill"
+              style={{ backgroundColor: palette.surfaceSoft, borderColor: palette.hairline }}
+            >
+              <span
+                style={{
+                  color: palette.inkMute,
+                  whiteSpace: "nowrap",
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                }}
+              >
+                {sec.footerItems.join("  ·  ")}
+              </span>
+            </div>
+            <div
+              className="wt-bento-brand-pill"
+              style={{
+                backgroundColor: palette.surfaceSoft,
+                borderColor: palette.hairline,
+                color: palette.inkFaint,
+              }}
+            >
               {data.fromCache ? "Cached · Waka-TRACE" : "Waka-TRACE"}
-            </span>
+            </div>
           </footer>
         )}
       </div>
