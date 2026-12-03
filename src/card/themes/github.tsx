@@ -292,6 +292,7 @@ ${PROJECTS_GRID_CSS}
         color: palette.ink,
         borderRadius: `${options.radius}px`,
         border: styled.borderCss,
+        fontFamily: styled.fontStack,
       }}
     >
       <style>{css}</style>

@@ -17,11 +17,11 @@ import {
   resolveEffectiveMode,
   truncateText,
 } from "@/card/parts/theme-kit";
-import { cardStyle } from "@/card/styles";
+import { cardStyle, hexToRgba } from "@/card/styles";
 import { StyleLayers } from "@/card/styles/layers";
 import { OPTION_NAMES, type WakaCardOptions } from "@/lib/options";
 import { GRADIENT_PATTERNS } from "@/lib/style-options";
-import { buildLinearGradient } from "@/lib/waka/colors";
+import { buildLinearGradient, isLightHex } from "@/lib/waka/colors";
 import type { WakaCardData, WakaErrorInfo } from "@/lib/waka/types";
 import { getCommonSections } from "./editorial";
 
@@ -47,8 +47,8 @@ function getGlassPalette(options: WakaCardOptions): EditorialPalette {
       inkFaint: "#85818d",
       hairline: "rgba(27, 25, 56, 0.14)",
       accent: options.accent ?? "#1b1938",
-      pillBg: "rgba(27, 25, 56, 0.9)",
-      pillText: "#ffffff",
+      pillBg: options.accent ?? "rgba(27, 25, 56, 0.9)",
+      pillText: options.accent && isLightHex(options.accent) ? "#1b1938" : "#ffffff",
       barTrack: "rgba(27, 25, 56, 0.12)",
     };
   }
@@ -60,8 +60,8 @@ function getGlassPalette(options: WakaCardOptions): EditorialPalette {
     inkFaint: "rgba(255, 255, 255, 0.52)",
     hairline: "rgba(255, 255, 255, 0.18)",
     accent: options.accent ?? "#c9b4fa",
-    pillBg: "rgba(201, 180, 250, 0.22)",
-    pillText: "#ffffff",
+    pillBg: options.accent ?? "rgba(201, 180, 250, 0.22)",
+    pillText: options.accent && isLightHex(options.accent) ? "#1b1938" : "#ffffff",
     barTrack: "rgba(255, 255, 255, 0.16)",
   };
 }
@@ -149,6 +149,12 @@ export function GlassCard({ data, options: rawOptions, error }: CardProps) {
     ? "inset 0 1px 0 rgba(255, 255, 255, 0.28)"
     : "inset 0 1px 0 rgba(255, 255, 255, 0.96)";
 
+  const orbPrimary = options.accent
+    ? hexToRgba(palette.accent, isDark ? 0.34 : 0.38)
+    : isDark
+      ? "rgba(201, 180, 250, 0.30)"
+      : "rgba(201, 180, 250, 0.36)";
+
   const css = `
 ${styled.css}
 .wt-glass { padding: 18px 20px; display: flex; flex-direction: column; box-shadow: ${shellSpecularShadow}; }
@@ -156,8 +162,8 @@ ${styled.css}
   position: absolute; inset: 0; z-index: 0; pointer-events: none;
   background: ${
     isDark
-      ? "radial-gradient(circle at 14% 16%, rgba(201, 180, 250, 0.30), transparent 44%), radial-gradient(circle at 86% 84%, rgba(45, 212, 191, 0.22), transparent 46%)"
-      : "radial-gradient(circle at 14% 16%, rgba(201, 180, 250, 0.36), transparent 46%), radial-gradient(circle at 86% 84%, rgba(21, 85, 85, 0.15), transparent 46%)"
+      ? `radial-gradient(circle at 14% 16%, ${orbPrimary}, transparent 44%), radial-gradient(circle at 86% 84%, rgba(45, 212, 191, 0.22), transparent 46%)`
+      : `radial-gradient(circle at 14% 16%, ${orbPrimary}, transparent 46%), radial-gradient(circle at 86% 84%, rgba(21, 85, 85, 0.15), transparent 46%)`
   };
 }
 .wt-glass-inner { display: flex; flex-direction: column; gap: 12px; }
@@ -222,6 +228,7 @@ ${PROJECTS_GRID_CSS}
         color: palette.ink,
         borderRadius: `${options.radius}px`,
         border: styled.borderCss,
+        fontFamily: styled.fontStack,
       }}
     >
       <style>{css}</style>

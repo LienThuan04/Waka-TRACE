@@ -406,4 +406,66 @@ describe("all 8 themes matrix", () => {
       expect(svg).toContain(clipped52);
     }
   });
+
+  it("responds to width, font, accent, pattern, border, and chart_style mutations across all 18 themes", () => {
+    for (const themeName of THEME_NAMES) {
+      const def = getTheme(themeName);
+      if (themeName !== "badge") {
+        for (const w of [300, 360, 460, 480, 640, 840]) {
+          const opts = parseOptions(new URLSearchParams({ theme: themeName, width: String(w) }));
+          const size = def.measure(activeData, opts);
+          expect(size.width).toBe(w);
+          const svg = renderSvg(activeData, opts);
+          assertValidSvg(svg, w, size.height);
+        }
+      }
+
+      if (def.supportedParams.includes("font")) {
+        const serifSvg = renderSvg(
+          activeData,
+          parseOptions(new URLSearchParams({ theme: themeName, font: "serif" })),
+        );
+        expect(serifSvg).toContain("wt-font-serif");
+        expect(serifSvg).toContain("Georgia");
+      }
+
+      if (def.supportedParams.includes("accent")) {
+        const accentSvg = renderSvg(
+          activeData,
+          parseOptions(new URLSearchParams({ theme: themeName, accent: "ff6188" })),
+        );
+        expect(accentSvg.toLowerCase()).toContain("#ff6188");
+      }
+
+      if (def.supportedParams.includes("pattern")) {
+        const patSvg = renderSvg(
+          activeData,
+          parseOptions(new URLSearchParams({ theme: themeName, pattern: "circuit" })),
+        );
+        expect(patSvg).toContain("wt-style-bg");
+        expect(patSvg).toContain("wt-pt-circuit");
+      }
+
+      if (def.supportedParams.includes("border")) {
+        const borderSvg = renderSvg(
+          activeData,
+          parseOptions(new URLSearchParams({ theme: themeName, border: "dashed" })),
+        );
+        expect(borderSvg).toContain("dashed");
+      }
+
+      if (def.supportedParams.includes("chart_style")) {
+        for (const cs of ["bar", "ring", "stacked", "pills", "dots", "blocks"] as const) {
+          const chartOpts = parseOptions(
+            new URLSearchParams({ theme: themeName, chart_style: cs }),
+          );
+          const chartSize = def.measure(activeData, chartOpts);
+          const chartSvg = renderSvg(activeData, chartOpts);
+          assertValidSvg(chartSvg, chartSize.width, chartSize.height);
+        }
+      }
+    }
+  });
 });
+
+

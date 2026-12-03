@@ -108,6 +108,7 @@ export function cardStyle(
 
   const cssRules: string[] = [
     `.wt-root { position: relative; overflow: hidden; isolation: isolate; box-sizing: border-box; font-family: ${fontStack}; -webkit-font-smoothing: antialiased; }`,
+    `.wt-font-${options.font} { font-family: ${fontStack}; }`,
     `.wt-root *, .wt-root *::before, .wt-root *::after { box-sizing: border-box; }`,
     `.wt-style-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; }`,
     `.wt-style-border { position: absolute; inset: 0; z-index: 4; pointer-events: none; }`,

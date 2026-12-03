@@ -41,6 +41,19 @@ describe("embed builder", () => {
     const params = serializeOptions(withGrad);
     expect(params.get("bg")).toBe("gradient");
     expect(params.get("gradient")).toBe("ec4899-06b6d4");
+
+    const customized = withOption(
+      withOption(withOption(withGrad, "pattern", "circuit"), "font", "mono"),
+      "width",
+      "640",
+    );
+    const onBadge = withOption(withOption(customized, "theme", "badge"), "accent", "7aa2f7");
+    expect(onBadge.theme).toBe("badge");
+    expect(onBadge.accent).toBe("#7aa2f7");
+    expect(onBadge.pattern).toBe("circuit");
+    expect(onBadge.font).toBe("mono");
+    expect(onBadge.chart_style).toBe("ring");
+    expect(onBadge.width).toBe(640);
   });
 
   it("builds SVG, live, and stats URLs while stripping leading @ and validating inputs", () => {

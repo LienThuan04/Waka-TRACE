@@ -47,15 +47,25 @@ Cập nhật: 2026-12-03 · **Hoàn thiện 18 Themes (thêm GitHub & 7 theme VS
 - **Cập nhật đồng bộ toàn bộ tài liệu Markdown & Wiki — 2026-12-03:**
   - Cập nhật [README.md](../README.md), [wiki/Home.md](../wiki/Home.md), [docs/PROJECT.md](PROJECT.md), [docs/THEME-CONTRACT.md](THEME-CONTRACT.md), [docs/superpowers/specs/2026-12-01-waka-trace-design.md](superpowers/specs/2026-12-01-waka-trace-design.md) và [AGENTS.md](../AGENTS.md) để phản ánh đầy đủ 18 themes (kèm bảng ảnh preview Dark/Light cho `github`, `tokyo_night`, `dracula`, `catppuccin`, `nord`, `gruvbox`, `monokai`, `one_dark`), 14 PatternCraft patterns đã tinh chỉnh, quy tắc nền khung con bán trong suốt khi bật pattern, và bộ 72 SVG mẫu offline.
 
+- **Rà soát & Khắc phục toàn diện Tùy chọn (Width, Font, Accent, Sample Data, Theme Switching) trên toàn bộ 18 Themes & 34 Options — 2026-12-03:**
+  - **Sửa lỗi khóa chiều rộng thẻ (`width`) trong Card Studio**: Loại bỏ `max-width: 100%; height: auto` trên `.previewStage > *` trong [CardStudio.module.css](../src/components/studio/CardStudio.module.css) và `<img />` SVG preview trong [CardStudio.tsx](../src/components/studio/CardStudio.tsx) (vốn ép mọi thẻ >410px bị thu hẹp theo cột preview và cắt mất viền phải), đồng thời mở rộng cột preview lên `minmax(520px, 1.05fr)`.
+  - **Đồng bộ `width` (`300–900px`) & Nhập số mượt mà**: Chuẩn hóa `THEME_WIDTHS` trong [theme-registry.ts](../src/card/theme-registry.ts) và hàm `measure()` của cả 17 theme thẻ đầy đủ cho phép chỉnh tự do từ `300px` đến `900px` (thêm nút chọn nhanh `480px` bên cạnh `360px`/`460px`/`640px`/`840px`), và bổ sung `widthDraft` trong [CardStudio.tsx](../src/components/studio/CardStudio.tsx) để gõ số trực tiếp vào ô `Width in pixels` không bị clamp ngay ở chữ số đầu tiên.
+  - **Bảo toàn toàn bộ tùy chọn khi đổi theme (`withOption`)**: Tách `serializeOptionEntries()` trong [embed.ts](../src/lib/embed.ts) để `withOption()` luôn giữ nguyên mọi tùy chọn người dùng đã chỉnh ngay cả khi đang đứng ở theme có tập tham số hẹp (`badge`, `compact`), chỉ lọc theo `supportedParams` khi xuất URL nhúng công khai (`serializeOptions`).
+  - **Cách ly CSS Font (`.wt-font-*`) & Hỗ trợ đổi Font trên mọi theme**: Gắn inline `fontFamily: styled.fontStack` và class `.wt-font-${options.font}` trong [styles/index.ts](../src/card/styles/index.ts) để `<HeroCard />` trên banner không ghi đè font của `<PreviewCard />`, đồng thời cho phép `neon`, `blueprint` và 7 theme VS Code (`tokyo_night`, `dracula`, `catppuccin`, `nord`, `gruvbox`, `monokai`, `one_dark`) đổi sang `serif`, `rounded`, `condensed` trên toàn bộ token.
+  - **Hiển thị rõ `accent`, `title`, `hide_*` và dữ liệu `Sample Data` động**:
+    - Bổ sung `buildDemoCardData()` trong [demo-data.ts](../src/lib/demo-data.ts) để chế độ `Sample Data` phản hồi tức thì khi đổi `range` (`Last 7 Days`, `Last 30 Days`, `All Time`, ...), `hide_other` (cập nhật cả `Total Time` `29 hrs 27 mins` ↔ `28 hrs 27 mins` và `Daily Avg`), `max_langs`, `max_projects`, `source` và `display_name`.
+    - Cập nhật `editorial`, `bento`, `terminal`, `glass`, `wave`, `mesh` để màu `accent` tùy chỉnh hiển thị rõ trên huy hiệu `range` pill và quầng sáng nền ở cả 2 chế độ Dark/Light; cập nhật `compact` hiển thị cả `title · displayName` và tự co chiều cao (`100px` → `72px` → `54px`) khi ẩn `Header` hoặc `Languages`.
+
 ## Trạng thái xác minh hiện tại
 
 - `npm run examples`: exit 0, sinh **72 SVG offline** vào `public/examples/`.
 - `npm run lint`: exit 0 (0 lỗi, 0 cảnh báo).
 - `npm run typecheck`: exit 0 (0 lỗi).
-- `npx vitest run`: **15/15 files, 112/112 tests pass**.
+- `npx vitest run`: **15/15 files, 113/113 tests pass**.
 - `python3 scripts/check-doc-links.py`: **Checked 134 local paths/anchors; 0/10 remote pages; 0 deployment placeholders; 0 errors**.
 - `npm run build`: exit 0 (`/` Dynamic, `/_not-found` Static, `/api/[username]` Dynamic, `/api/[username]/stats` Dynamic, `/icon.svg` Static, `/live/[username]` Dynamic).
 
 ## Bước tiếp theo
 
 Chờ người dùng kiểm tra giao diện thực tế trên trình duyệt và chỉ định khi nào cần `git commit` / `git push` / deploy.
+

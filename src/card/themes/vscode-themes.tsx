@@ -369,6 +369,10 @@ function createVsCodeTheme(preset: VsCodePresetSpec): ThemeDefinition {
       50,
     );
     const rangeLabel = truncateText(data.rangeLabel, 24);
+    const codeFont =
+      options.font === "default"
+        ? 'ui-monospace, "SFMono-Regular", "Cascadia Code", Menlo, Consolas, monospace'
+        : styled.fontStack;
 
     const css = `
 ${styled.css}
@@ -430,7 +434,7 @@ ${PROJECTS_GRID_CSS}
   justify-content: space-between;
   gap: 8px;
   font-size: 10.5px;
-  font-family: ui-monospace, "SFMono-Regular", "Cascadia Code", Menlo, Consolas, monospace;
+  font-family: ${codeFont};
 }
 .wt-vsc-crumb-path {
   white-space: nowrap;
@@ -456,7 +460,7 @@ ${PROJECTS_GRID_CSS}
 .wt-vsc-kpi-token {
   font-size: 10px;
   font-weight: 600;
-  font-family: ui-monospace, "SFMono-Regular", "Cascadia Code", Menlo, Consolas, monospace;
+  font-family: ${codeFont};
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -495,7 +499,7 @@ ${PROJECTS_GRID_CSS}
   justify-content: space-between;
   gap: 10px;
   font-size: 10.5px;
-  font-family: ui-monospace, "SFMono-Regular", "Cascadia Code", Menlo, Consolas, monospace;
+  font-family: ${codeFont};
 }
 .wt-vsc-status-left {
   display: flex;
@@ -522,6 +526,7 @@ ${PROJECTS_GRID_CSS}
           color: palette.ink,
           borderRadius: `${options.radius}px`,
           border: styled.borderCss,
+          fontFamily: styled.fontStack,
         }}
       >
         <style>{css}</style>

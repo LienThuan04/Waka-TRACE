@@ -65,8 +65,8 @@ function getBentoPalette(options: WakaCardOptions): EditorialPalette {
     inkFaint: "#8a929b",
     hairline: options.bg ? "rgba(255, 255, 255, 0.16)" : "#30363d",
     accent: options.accent ?? "#c9b4fa",
-    pillBg: "#155555",
-    pillText: "#ffffff",
+    pillBg: options.accent ?? "#155555",
+    pillText: options.accent && isLightHex(options.accent) ? "#1b1938" : "#ffffff",
     barTrack: "rgba(255, 255, 255, 0.12)",
   };
 }
@@ -76,7 +76,7 @@ export function bentoMeasure(
   options: WakaCardOptions,
   error?: WakaErrorInfo,
 ): CardSize {
-  const width = Math.max(320, Math.min(900, options.width));
+  const width = Math.max(300, Math.min(900, options.width));
   const sec = getCommonSections(data, options, error);
   const blocks: number[] = [];
 
@@ -226,6 +226,7 @@ ${PROJECTS_GRID_CSS}
         color: palette.ink,
         borderRadius: `${options.radius}px`,
         border: styled.borderCss,
+        fontFamily: styled.fontStack,
       }}
     >
       <style>{css}</style>

@@ -18,14 +18,15 @@ export function parseCardOptions(input: QueryInput = {}): WakaCardOptions {
   return { ...options, theme: getTheme(options.theme).name };
 }
 
-/** Serialize only non-default options supported by the selected theme. */
-export function serializeOptions(options: WakaCardOptions): URLSearchParams {
+function serializeOptionEntries(
+  options: WakaCardOptions,
+  allowedKeys?: ReadonlySet<string>,
+): URLSearchParams {
   const params = new URLSearchParams();
   const theme = getTheme(options.theme);
-  const allowed = new Set<string>(["theme", ...theme.supportedParams]);
 
   for (const key of OPTION_NAMES) {
-    if (!allowed.has(key)) continue;
+    if (allowedKeys && !allowedKeys.has(key)) continue;
     const value = key === "theme" ? theme.name : options[key];
     const fallback = DEFAULT_OPTIONS[key];
     if (value === null || JSON.stringify(value) === JSON.stringify(fallback)) continue;
@@ -46,14 +47,25 @@ export function serializeOptions(options: WakaCardOptions): URLSearchParams {
   return params;
 }
 
-/** Round-trip a single option change through the URL serializer. */
+/** Serialize only non-default options supported by the selected theme. */
+export function serializeOptions(options: WakaCardOptions): URLSearchParams {
+  const theme = getTheme(options.theme);
+  const allowed = new Set<string>(["theme", ...theme.supportedParams]);
+  return serializeOptionEntries(options, allowed);
+}
+
+/** Round-trip a single option change through the URL parser while preserving all option state. */
 export function withOption(
   options: WakaCardOptions,
   name: OptionName,
   value: string,
 ): WakaCardOptions {
-  const query = serializeOptions(options);
-  query.set(name, value);
+  const query = serializeOptionEntries(options);
+  if (value === "") {
+    query.delete(name);
+  } else {
+    query.set(name, value);
+  }
   return parseCardOptions(query);
 }
 

@@ -73,7 +73,7 @@ export function terminalMeasure(
   options: WakaCardOptions,
   error?: WakaErrorInfo,
 ): CardSize {
-  const width = Math.max(320, Math.min(900, options.width));
+  const width = Math.max(300, Math.min(900, options.width));
   const sec = getCommonSections(data, options, error);
   const blocks: number[] = [];
 
@@ -113,7 +113,8 @@ export function TerminalCard({ data, options: rawOptions, error }: CardProps) {
   const sec = getCommonSections(data, options, error);
 
   const effectiveMode = resolveEffectiveMode(options.mode, options.bg, options.gradient);
-  const promptAccent = effectiveMode === "dark" ? "#2dd4bf" : "#155555";
+  const promptAccent =
+    options.accent ?? (effectiveMode === "dark" ? "#2dd4bf" : "#155555");
   const rangeMaxChars = Math.min(32, Math.max(16, Math.floor(size.width / 22)));
 
   const css = `
@@ -157,6 +158,7 @@ ${PROJECTS_GRID_CSS}
         color: palette.ink,
         borderRadius: `${options.radius}px`,
         border: styled.borderCss,
+        fontFamily: styled.fontStack,
       }}
     >
       <style>{css}</style>

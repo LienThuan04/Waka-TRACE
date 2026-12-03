@@ -34,12 +34,18 @@ const COMPACT_SUPPORTED: readonly OptionName[] = [
 ];
 
 export function compactMeasure(
-  _data: WakaCardData,
+  data: WakaCardData,
   options: WakaCardOptions,
   error?: WakaErrorInfo,
 ): CardSize {
   const width = Math.max(300, Math.min(900, options.width));
-  return { width, height: error ? 88 : 100 };
+  if (error) {
+    return { width, height: options.hide_header ? 60 : 88 };
+  }
+  const hasHeader = !options.hide_header;
+  const hasLangs = !options.hide_langs && data.languages.length > 0;
+  const height = hasHeader && hasLangs ? 100 : hasHeader || hasLangs ? 72 : 54;
+  return { width, height };
 }
 
 export function CompactCard({ data, options: rawOptions, error }: CardProps) {
@@ -71,6 +77,10 @@ ${styled.css}
 .wt-compact-langs { display: flex; flex-wrap: nowrap; align-items: center; gap: 10px; overflow: hidden; white-space: nowrap; font-size: 11px; line-height: 16px; }
 `;
 
+  const headingLabel = options.title
+    ? `${truncateText(options.title, 60)} · ${truncateText(data.displayName, 20)}`
+    : truncateText(data.displayName, 60);
+
   return (
     <div
       className={`${styled.rootClass} wt-compact`}
@@ -81,6 +91,7 @@ ${styled.css}
         color: palette.ink,
         borderRadius: `${options.radius}px`,
         border: styled.borderCss,
+        fontFamily: styled.fontStack,
       }}
     >
       <style>{css}</style>
@@ -106,7 +117,7 @@ ${styled.css}
                 seed={`${data.username}-compact`}
               />
               <span style={{ fontSize: "14px", fontWeight: 600, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-                {truncateText(options.title ?? data.displayName, 60)}
+                {headingLabel}
               </span>
               {!error && !options.hide_total && (
                 <span style={{ fontSize: "12px", color: palette.inkMute, whiteSpace: "nowrap" }}>

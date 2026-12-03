@@ -85,8 +85,8 @@ export function getEditorialPalette(
     inkFaint: "rgba(255, 255, 255, 0.52)",
     hairline: customBg ? "rgba(255, 255, 255, 0.18)" : "#3f3a52",
     accent: customAccent ?? "#c9b4fa",
-    pillBg: "#155555",
-    pillText: "#ffffff",
+    pillBg: customAccent ?? "#155555",
+    pillText: customAccent && isLightHex(customAccent) ? "#1b1938" : "#ffffff",
     barTrack: "rgba(255, 255, 255, 0.14)",
   };
 }

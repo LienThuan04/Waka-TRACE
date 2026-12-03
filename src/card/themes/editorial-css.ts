@@ -5,7 +5,11 @@ export function buildEditorialCss(options: {
   isDark: boolean;
   showGlow: boolean;
   styleCss: string;
+  glowRgba?: string;
 }): string {
+  const glowColor =
+    options.glowRgba ??
+    (options.isDark ? "rgba(201, 180, 250, 0.18)" : "rgba(201, 180, 250, 0.22)");
   return `
 ${options.styleCss}
 .wt-editorial {
@@ -22,8 +26,8 @@ ${
   pointer-events: none;
   background: ${
     options.isDark
-      ? "radial-gradient(circle at 92% 8%, rgba(201, 180, 250, 0.18), rgba(14, 48, 48, 0.14) 48%, transparent 72%)"
-      : "radial-gradient(circle at 92% 8%, rgba(201, 180, 250, 0.22), transparent 55%)"
+      ? `radial-gradient(circle at 92% 8%, ${glowColor}, rgba(14, 48, 48, 0.14) 48%, transparent 72%)`
+      : `radial-gradient(circle at 92% 8%, ${glowColor}, transparent 55%)`
   };
 }`
     : ""

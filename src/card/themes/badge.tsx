@@ -114,6 +114,7 @@ ${styled.css}
         color: palette.ink,
         borderRadius: `${radius}px`,
         border: styled.borderCss,
+        fontFamily: styled.fontStack,
       }}
     >
       <style>{css}</style>

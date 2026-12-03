@@ -74,7 +74,7 @@ export function blueprintMeasure(
   options: WakaCardOptions,
   error?: WakaErrorInfo,
 ): CardSize {
-  const width = Math.max(320, Math.min(900, options.width));
+  const width = Math.max(300, Math.min(900, options.width));
   const sec = getCommonSections(data, options, error);
   const blocks: number[] = [];
 
@@ -117,6 +117,7 @@ export function BlueprintCard({ data, options: rawOptions, error }: CardProps) {
 
   const majorGrid = isDark ? "rgba(56, 189, 248, 0.13)" : "rgba(37, 99, 235, 0.12)";
   const minorGrid = isDark ? "rgba(56, 189, 248, 0.05)" : "rgba(37, 99, 235, 0.045)";
+  const codeFont = options.font === "default" ? FONT_STACKS.mono : styled.fontStack;
 
   const css = `
 ${styled.css}
@@ -132,7 +133,7 @@ ${styled.css}
 .wt-bp-strip {
   height: 22px; padding: 0 9px; border-bottom: 1px solid transparent;
   display: flex; align-items: center; justify-content: space-between;
-  font-family: ${FONT_STACKS.mono}; font-size: 9.5px; font-weight: 600;
+  font-family: ${codeFont}; font-size: 9.5px; font-weight: 600;
   text-transform: uppercase; letter-spacing: 0.7px;
 }
 .wt-bp-head-main {
@@ -167,22 +168,22 @@ ${styled.css}
   height: 14px; margin-bottom: 6px;
 }
 .wt-kpi-label {
-  font-family: ${FONT_STACKS.mono};
+  font-family: ${codeFont};
   font-size: 9.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.7px;
   line-height: 12px; margin-bottom: 4px;
 }
 .wt-kpi-value {
-  font-family: ${FONT_STACKS.mono};
+  font-family: ${codeFont};
   font-size: 13.5px; font-weight: 600; line-height: 18px;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .wt-section-label {
-  font-family: ${FONT_STACKS.mono};
+  font-family: ${codeFont};
   line-height: 14px; font-size: 10px; font-weight: 600;
   text-transform: uppercase; letter-spacing: 0.7px;
 }
 .wt-bp-footer {
-  font-family: ${FONT_STACKS.mono};
+  font-family: ${codeFont};
   height: ${FOOTER_HEIGHT}px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
   font-size: 10px; line-height: 16px; padding-top: 8px; border-top: 1px dashed transparent;
 }
@@ -213,6 +214,7 @@ ${PROJECTS_GRID_CSS}
         color: palette.ink,
         borderRadius: `${options.radius}px`,
         border: styled.borderCss,
+        fontFamily: styled.fontStack,
       }}
     >
       <style>{css}</style>
@@ -295,7 +297,7 @@ ${PROJECTS_GRID_CSS}
                   </div>
                   <div
                     style={{
-                      fontFamily: FONT_STACKS.mono,
+                      fontFamily: codeFont,
                       fontSize: "10.5px",
                       lineHeight: "14px",
                       color: palette.inkMute,
@@ -314,7 +316,7 @@ ${PROJECTS_GRID_CSS}
                   padding: "2px 7px",
                   borderRadius: "2px",
                   border: `1px solid ${palette.hairline}`,
-                  fontFamily: FONT_STACKS.mono,
+                  fontFamily: codeFont,
                   fontSize: "10px",
                   color: palette.accent,
                 }}
@@ -369,7 +371,7 @@ ${PROJECTS_GRID_CSS}
                   </span>
                   <span
                     style={{
-                      fontFamily: FONT_STACKS.mono,
+                      fontFamily: codeFont,
                       fontSize: "9.5px",
                       color: palette.accent,
                     }}
@@ -401,7 +403,7 @@ ${PROJECTS_GRID_CSS}
                   </span>
                   <span
                     style={{
-                      fontFamily: FONT_STACKS.mono,
+                      fontFamily: codeFont,
                       fontSize: "9.5px",
                       color: palette.accent,
                     }}

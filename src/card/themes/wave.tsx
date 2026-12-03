@@ -48,8 +48,8 @@ function getWaveHeaderPalette(options: WakaCardOptions): EditorialPalette {
       inkFaint: "#73706d",
       hairline: options.bg ? "rgba(27, 25, 56, 0.16)" : "#d1d9e0",
       accent: options.accent ?? "#1b1938",
-      pillBg: "#1b1938",
-      pillText: "#ffffff",
+      pillBg: options.accent ?? "#1b1938",
+      pillText: options.accent && isLightHex(options.accent) ? "#1b1938" : "#ffffff",
       barTrack: "#e8e4dd",
     };
   }
@@ -61,8 +61,8 @@ function getWaveHeaderPalette(options: WakaCardOptions): EditorialPalette {
     inkFaint: "#8a929b",
     hairline: options.bg ? "rgba(255, 255, 255, 0.16)" : "#30363d",
     accent: options.accent ?? "#c9b4fa",
-    pillBg: "#155555",
-    pillText: "#ffffff",
+    pillBg: options.accent ?? "#155555",
+    pillText: options.accent && isLightHex(options.accent) ? "#1b1938" : "#ffffff",
     barTrack: "rgba(255, 255, 255, 0.14)",
   };
 }
@@ -211,6 +211,7 @@ ${
         color: headerPalette.ink,
         borderRadius: `${options.radius}px`,
         border: styled.borderCss,
+        fontFamily: styled.fontStack,
       }}
     >
       <style>{css}</style>

@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { getTheme, THEME_NAMES, THEME_WIDTHS } from "@/card/theme-registry";
 import { useWakaStats } from "@/hooks/useWakaStats";
-import { DEMO_CARD_DATA } from "@/lib/demo-data";
+import { buildDemoCardData, DEMO_CARD_DATA } from "@/lib/demo-data";
 import { buildEmbed, parseCardOptions, withOption } from "@/lib/embed";
 import {
   getAvailableRanges,
@@ -88,7 +88,7 @@ const BG_SWATCHES: readonly ColorSwatch[] = [
   { label: "Pure White", value: "#ffffff" },
 ];
 
-const WIDTH_PRESETS = [360, 460, 640, 840] as const;
+const WIDTH_PRESETS = [360, 460, 480, 640, 840] as const;
 
 type EmbedTab = "markdown" | "html" | "picture" | "iframe" | "svgUrl" | "jsonUrl";
 
@@ -112,6 +112,7 @@ export function CardStudio({
   const [copied, setCopied] = useState(false);
   const [displayNameDraft, setDisplayNameDraft] = useState("");
   const [titleDraft, setTitleDraft] = useState("");
+  const [widthDraft, setWidthDraft] = useState<string | null>(null);
 
   const trimmedUsername = username.trim();
   const hasCustomUsername = trimmedUsername.length > 0;
@@ -154,19 +155,11 @@ export function CardStudio({
 
   const effectiveData = useMemo(() => {
     if (dataMode === "sample") {
-      const filteredLangs = effectiveOptions.hide_other
-        ? DEMO_CARD_DATA.languages.filter((l) => l.name.toLowerCase() !== "other")
-        : DEMO_CARD_DATA.languages;
-      return {
-        ...DEMO_CARD_DATA,
-        username: cleanActiveUsername ?? demoUsername,
-        displayName:
-          effectiveOptions.display_name?.trim() ||
-          (hasCustomUsername ? (cleanActiveUsername ?? trimmedUsername) : demoDisplayName),
-        source: effectiveOptions.source,
-        languages: filteredLangs.slice(0, effectiveOptions.max_langs),
-        projects: DEMO_CARD_DATA.projects.slice(0, effectiveOptions.max_projects),
-      };
+      return buildDemoCardData(
+        effectiveOptions,
+        cleanActiveUsername ?? demoUsername,
+        hasCustomUsername ? (cleanActiveUsername ?? trimmedUsername) : demoDisplayName,
+      );
     }
     return liveResult.data;
   }, [
@@ -174,11 +167,7 @@ export function CardStudio({
     dataMode,
     demoDisplayName,
     demoUsername,
-    effectiveOptions.display_name,
-    effectiveOptions.hide_other,
-    effectiveOptions.max_langs,
-    effectiveOptions.max_projects,
-    effectiveOptions.source,
+    effectiveOptions,
     hasCustomUsername,
     liveResult.data,
     trimmedUsername,
@@ -216,13 +205,17 @@ export function CardStudio({
 
   const selectTheme = (themeName: string) => {
     setCopied(false);
+    setWidthDraft(null);
     const normalizedTheme = getTheme(themeName).name;
     const bounds = THEME_WIDTHS[normalizedTheme as keyof typeof THEME_WIDTHS];
     setOptions((prev) => {
       const prevBounds = THEME_WIDTHS[prev.theme as keyof typeof THEME_WIDTHS];
       let nextWidth = prev.width;
       if (normalizedTheme !== "badge" && bounds) {
-        const wasThemeDefault = !prevBounds || prev.width === prevBounds.default;
+        const wasThemeDefault =
+          !prevBounds ||
+          prev.width === prevBounds.default ||
+          (prev.theme === "badge" && (prev.width === 460 || prev.width === 480));
         nextWidth = wasThemeDefault
           ? bounds.default
           : Math.min(bounds.max, Math.max(bounds.min, prev.width));
@@ -240,6 +233,7 @@ export function CardStudio({
     setUsername("");
     setDisplayNameDraft("");
     setTitleDraft("");
+    setWidthDraft(null);
     setOptions(parseCardOptions({}));
   };
 
@@ -579,7 +573,10 @@ export function CardStudio({
                           step={10}
                           className={styles.rangeInput}
                           value={options.width}
-                          onChange={(e) => setOpt("width", e.target.value)}
+                          onChange={(e) => {
+                            setWidthDraft(null);
+                            setOpt("width", e.target.value);
+                          }}
                         />
                         <input
                           type="number"
@@ -588,8 +585,31 @@ export function CardStudio({
                           max={widthBounds.max}
                           step={10}
                           className={styles.widthNumberInput}
-                          value={options.width}
-                          onChange={(e) => setOpt("width", e.target.value)}
+                          value={widthDraft ?? String(options.width)}
+                          onChange={(e) => {
+                            const raw = e.target.value;
+                            setWidthDraft(raw);
+                            const parsed = Number.parseInt(raw, 10);
+                            if (
+                              Number.isFinite(parsed) &&
+                              parsed >= widthBounds.min &&
+                              parsed <= widthBounds.max
+                            ) {
+                              setOpt("width", String(parsed));
+                            }
+                          }}
+                          onBlur={() => {
+                            if (widthDraft !== null) {
+                              setOpt("width", widthDraft);
+                              setWidthDraft(null);
+                            }
+                          }}
+                          onKeyDown={(e) => {
+                            if (e.key === "Enter" && widthDraft !== null) {
+                              setOpt("width", widthDraft);
+                              setWidthDraft(null);
+                            }
+                          }}
                         />
                       </div>
                       <div className={styles.widthQuickRow}>
@@ -604,7 +624,10 @@ export function CardStudio({
                                 ? `${styles.widthQuickBtn} ${styles.widthQuickBtnActive}`
                                 : styles.widthQuickBtn
                             }
-                            onClick={() => setOpt("width", String(preset))}
+                            onClick={() => {
+                              setWidthDraft(null);
+                              setOpt("width", String(preset));
+                            }}
                           >
                             {preset}px
                           </button>
@@ -911,7 +934,7 @@ export function CardStudio({
                       alt={`${effectiveData.displayName} coding activity SVG preview`}
                       width={size.width}
                       height={size.height}
-                      style={{ maxWidth: "100%", height: "auto" }}
+                      style={{ width: `${size.width}px`, height: `${size.height}px`, display: "block" }}
                     />
                   ) : (
                     <PreviewCard

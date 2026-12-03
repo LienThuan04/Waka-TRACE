@@ -12,7 +12,7 @@ import {
   resolveEffectiveMode,
   truncateText,
 } from "@/card/parts/theme-kit";
-import { cardStyle } from "@/card/styles";
+import { cardStyle, hexToRgba } from "@/card/styles";
 import { StyleLayers } from "@/card/styles/layers";
 import { OPTION_NAMES, type WakaCardOptions } from "@/lib/options";
 import { GRADIENT_PATTERNS } from "@/lib/style-options";
@@ -172,6 +172,9 @@ export function EditorialCard({ data, options: rawOptions, error }: CardProps) {
     isDark: effectiveMode === "dark",
     showGlow,
     styleCss: styled.css,
+    glowRgba: options.accent
+      ? hexToRgba(palette.accent, effectiveMode === "dark" ? 0.24 : 0.26)
+      : undefined,
   });
 
   const titleText = truncateText(options.title ?? "Coding Activity", 60);
@@ -191,6 +194,7 @@ export function EditorialCard({ data, options: rawOptions, error }: CardProps) {
         color: palette.ink,
         borderRadius: `${options.radius}px`,
         border: styled.borderCss,
+        fontFamily: styled.fontStack,
       }}
     >
       <style>{css}</style>

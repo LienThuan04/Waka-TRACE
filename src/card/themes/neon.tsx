@@ -112,6 +112,7 @@ export function NeonCard({ data, options: rawOptions, error }: CardProps) {
   const showNeonAura =
     options.bg !== "transparent" && !GRADIENT_PATTERNS.includes(options.pattern);
   const secondaryGlow = isDark ? "#c9b4fa" : "#06b6d4";
+  const codeFont = options.font === "default" ? FONT_STACKS.mono : styled.fontStack;
 
   const css = `
 ${styled.css}
@@ -134,7 +135,7 @@ ${styled.css}
 .wt-neon-inner { display: flex; flex-direction: column; gap: 14px; }
 .wt-neon-header { height: ${HEADER_HEIGHT}px; display: flex; flex-direction: column; justify-content: space-between; }
 .wt-neon-eyebrow {
-  font-family: ${FONT_STACKS.mono};
+  font-family: ${codeFont};
   font-size: 9.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;
   line-height: 12px; display: flex; align-items: center; gap: 6px;
 }
@@ -156,7 +157,7 @@ ${styled.css}
   height: 40px;
 }
 .wt-neon-stat-label {
-  font-family: ${FONT_STACKS.mono};
+  font-family: ${codeFont};
   font-size: 9.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.7px;
   line-height: 12px; margin-bottom: 4px;
 }
@@ -172,13 +173,13 @@ ${styled.css}
   padding: 11px 13px; border-radius: 8px; border: 1px solid transparent;
 }
 .wt-section-label {
-  font-family: ${FONT_STACKS.mono};
+  font-family: ${codeFont};
   height: 14px; line-height: 14px; font-size: 10.5px; font-weight: 600;
   text-transform: uppercase; letter-spacing: 0.7px; margin-bottom: 6px;
 }
 .wt-neon-footer {
   height: 28px; display: flex; align-items: center; justify-content: space-between;
-  font-family: ${FONT_STACKS.mono};
+  font-family: ${codeFont};
   font-size: 10.5px; line-height: 16px; padding-top: 10px; border-top: 1px solid transparent;
 }
 .wt-status-box { padding: 12px 14px; border-radius: 8px; border: 1px solid transparent; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
@@ -201,6 +202,7 @@ ${PROJECTS_GRID_CSS}
         color: palette.ink,
         borderRadius: `${options.radius}px`,
         border: options.border === "subtle" ? `1px solid ${palette.accent}` : styled.borderCss,
+        fontFamily: styled.fontStack,
       }}
     >
       <style>{css}</style>
@@ -279,7 +281,7 @@ ${PROJECTS_GRID_CSS}
                   backgroundColor: palette.pillBg,
                   color: palette.pillText,
                   border: `1px solid ${palette.accent}`,
-                  fontFamily: FONT_STACKS.mono,
+                  fontFamily: codeFont,
                   fontSize: "10.5px",
                   fontWeight: 600,
                   lineHeight: "13px",

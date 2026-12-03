@@ -21,7 +21,7 @@ import { cardStyle, hexToRgba, resolveGradientStops } from "@/card/styles";
 import { StyleLayers } from "@/card/styles/layers";
 import { OPTION_NAMES, type WakaCardOptions } from "@/lib/options";
 import { GRADIENT_PATTERNS } from "@/lib/style-options";
-import { buildLinearGradient } from "@/lib/waka/colors";
+import { buildLinearGradient, isLightHex } from "@/lib/waka/colors";
 import type { WakaCardData, WakaErrorInfo } from "@/lib/waka/types";
 import { getCommonSections } from "./editorial";
 
@@ -44,8 +44,8 @@ function getMeshPalette(options: WakaCardOptions): EditorialPalette {
       inkFaint: "#7d7796",
       hairline: "rgba(27, 25, 56, 0.14)",
       accent: options.accent ?? "#5b21b6",
-      pillBg: "#1b1938",
-      pillText: "#ffffff",
+      pillBg: options.accent ?? "#1b1938",
+      pillText: options.accent && isLightHex(options.accent) ? "#1b1938" : "#ffffff",
       barTrack: "rgba(27, 25, 56, 0.11)",
     };
   }
@@ -57,8 +57,8 @@ function getMeshPalette(options: WakaCardOptions): EditorialPalette {
     inkFaint: "rgba(255, 255, 255, 0.58)",
     hairline: "rgba(255, 255, 255, 0.18)",
     accent: options.accent ?? "#c9b4fa",
-    pillBg: "rgba(21, 85, 85, 0.92)",
-    pillText: "#ffffff",
+    pillBg: options.accent ?? "rgba(21, 85, 85, 0.92)",
+    pillText: options.accent && isLightHex(options.accent) ? "#1b1938" : "#ffffff",
     barTrack: "rgba(255, 255, 255, 0.16)",
   };
 }
@@ -217,6 +217,7 @@ ${PROJECTS_GRID_CSS}
         color: palette.ink,
         borderRadius: `${options.radius}px`,
         border: styled.borderCss,
+        fontFamily: styled.fontStack,
       }}
     >
       <style>{css}</style>
@@ -283,7 +284,10 @@ ${PROJECTS_GRID_CSS}
             {heroHeight > 0 && (
               <div className="wt-mesh-hero" style={{ height: `${heroHeight}px` }}>
                 {(sec.showHeader || sec.showTotal) && (
-                  <div className="wt-mesh-eyebrow" style={{ color: palette.inkMute }}>
+                  <div
+                    className="wt-mesh-eyebrow"
+                    style={{ color: options.accent ? palette.accent : palette.inkMute }}
+                  >
                     {truncateText(options.title ?? "Coding Activity", 60)}
                   </div>
                 )}
