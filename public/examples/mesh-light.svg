@@ -19,7 +19,7 @@
   position: absolute; inset: 0; z-index: 0; pointer-events: none;
   background:
     radial-gradient(circle at 12% 14%, rgba(91, 33, 182, 0.440), transparent 52%),
-    radial-gradient(circle at 86% 20%, rgba(109, 40, 217, 0.300), transparent 48%),
+    radial-gradient(circle at 86% 20%, rgba(27, 25, 56, 0.300), transparent 48%),
     radial-gradient(circle at 82% 88%, rgba(21, 85, 85, 0.260), transparent 54%);
 }
 .wt-mesh-inner { display: flex; flex-direction: column; gap: 14px; }

@@ -36,14 +36,14 @@ Card Studio runs at the root route `/` of your Waka-TRACE deployment. It renders
    - **Time range** lists `auto (profile default)`, `last_7_days`, `last_30_days`, `last_6_months`, `last_year`, and `all_time`. Same-day `today` is only shown when the server has `WAKATIME_API_KEY` + `WAKATIME_OWNER_USERNAME` configured and the active handle matches `WAKATIME_OWNER_USERNAME` (see [Public API vs. server-only owner API key](#public-api-vs-server-only-owner-api-key)).
 
 2. **Theme picker (`02 Pick a Theme`):**
-   - Choose among all **10 themes** (`Editorial`, `Bento`, `Terminal`, `Glass`, `Wave`, `Compact`, `Neon`, `Badge`, `Mesh`, `Blueprint`).
-   - Selecting a theme automatically applies that theme's default width (`460px` for most cards, `480px` for `bento`/`terminal`/`blueprint`, auto-sized pill width for `badge`).
+   - Choose among all **18 themes** (`Editorial`, `Bento`, `Terminal`, `Glass`, `Wave`, `Compact`, `Neon`, `Badge`, `Mesh`, `Blueprint`, `GitHub`, `Tokyo Night`, `Dracula`, `Catppuccin`, `Nord`, `Gruvbox`, `Monokai Pro`, `One Dark Pro`).
+   - Selecting a theme automatically applies that theme's default width (`460px` for `editorial`/`glass`/`wave`/`compact`/`neon`/`mesh`, `480px` for `bento`/`terminal`/`blueprint`/`github` and the 7 VS Code workbench themes, auto-sized pill width for `badge`).
    - The grid ends with a **Coming soon** tile (`SOON · Suggest a theme or feature`) linked to `FEEDBACK_URL`.
 
 3. **Style & Visibility (`03 Style & Visibility`):**
    - Controls are filtered dynamically to the selected theme's `supportedParams` list (`Filtered for <Theme>`). Unsupported controls never appear in Studio and are stripped from generated URLs.
-   - `<ColorControl />` provides quick swatches (including `Auto`, `Transparent`, `Gradient`, GitHub dark/light tones), a native color picker, and direct hex entry for `bg` and `accent`.
-   - `<GradientControl />` appears automatically whenever `bg=gradient`, `border=gradient`, an atmospheric/glow `pattern` (`grid_glow`, `aurora`, `spotlight`, `horizon`, `mesh`) is active, `theme` is `glass` or `mesh`, or 2+ custom gradient stops are set. Adjust 2–4 color stops and `gradient_angle` (`0–360°`).
+   - `<ColorControl />` provides quick swatches (including `Auto`, `Transparent`, `Gradient`, GitHub Dark/Light, Tokyo Night, Dracula, Catppuccin, Nord Polar, Gruvbox Dark/Light, Monokai, and One Dark tones), a native color picker, and direct hex entry for `bg` and `accent`.
+   - `<GradientControl />` appears automatically whenever `bg=gradient`, `border=gradient`, an atmospheric/glow `pattern` (`grid_glow`, `aurora`, `spotlight`, `horizon`, `mesh`) is active, `theme` is `glass` or `mesh`, or 2+ custom gradient stops are set. Adjust 2–4 color stops (including one-click presets for `Tokyo Night`, `Dracula Night`, `Catppuccin`, `Nord Aurora`, and `Gruvbox Warm`) and `gradient_angle` (`0–360°`).
    - `<PatternControl />` displays a visual thumbnail grid for all **14 PatternCraft-inspired patterns**, plus **Intensity** (`pattern_opacity` `5–100%`), **Scale** (`pattern_scale` `50–200%`), **Pattern color** swatches/picker (`pattern_color`), and a local **Reset** action.
    - Toggle switches control `animated`, `hide_header`, `hide_total`, `hide_daily_avg`, `hide_best_day`, `hide_langs`, `hide_projects`, `hide_editors`, `hide_os`, `hide_categories`, `hide_percent`, and `hide_other`. Enabling **Projects** reveals the **Max projects** slider (`1–5`).
 
@@ -57,7 +57,7 @@ Card Studio runs at the root route `/` of your Waka-TRACE deployment. It renders
 
 ## Themes
 
-All 10 built-in themes implement [`docs/THEME-CONTRACT.md`](https://github.com/LienThuan04/Waka-TRACE/blob/main/docs/THEME-CONTRACT.md): pure React components rendered to inline SVG via `renderToStaticMarkup` (`react-dom/server.edge`), zero external image or font network fetches, deterministic `measure()` height calculation matching the rendered layout, automatic WCAG sRGB contrast polarity switching on custom backgrounds or gradients, and inline active IDE header emblems via [`IdeMark`](#active-ide-logos-and-language-svg-icons).
+All 18 built-in themes implement [`docs/THEME-CONTRACT.md`](https://github.com/LienThuan04/Waka-TRACE/blob/main/docs/THEME-CONTRACT.md): pure React components rendered to inline SVG via `renderToStaticMarkup` (`react-dom/server.edge`), zero external image or font network fetches, deterministic `measure()` height calculation matching the rendered layout, automatic WCAG sRGB contrast polarity switching on custom backgrounds or gradients, translucent inner panel surfaces when `pattern !== "none"`, and inline active IDE header emblems via [`IdeMark`](#active-ide-logos-and-language-svg-icons).
 
 | Theme | Aesthetic / Use case | Width range & default | Sample dark size |
 |---|---|---|---|
@@ -71,6 +71,14 @@ All 10 built-in themes implement [`docs/THEME-CONTRACT.md`](https://github.com/L
 | `badge` | Compact `32px` shields-style pill showing handle, total time, and top language | `180–520` auto-sized; ignores `width`; fixed `32` high | `362×32` |
 | `mesh` | Hero-first studio poster with `32px` total typography directly on 4-corner mesh & floating sheet | `300–900` (default `460`) | `460×404` |
 | `blueprint` | Authentic CAD engineering spec sheet (`DWG WT-01` title block, joined spec table, `[FIG. 01]` frame) | `320–900` (default `480`) | `480×402` |
+| `github` | GitHub Primer repository card with `user / wakatime-stats` header, `Public` pill, 5-level contribution heatmap squares, and Primer counter grid | `320–900` (default `480`) | `480×394` |
+| `tokyo_night` | VS Code Tokyo Night Storm/Night & Day workbench with active editor tab, breadcrumb bar (`telemetry.tokyo.ts`), syntax-token KPIs (`const`/`let`/`export`), and status bar | `320–900` (default `480`) | `480×402` |
+| `dracula` | VS Code Dracula dark (`#282a36` / `#ff79c6` / `#bd93f9`) & Alucard light workbench (`activity.dracula.ts`) | `320–900` (default `480`) | `480×402` |
+| `catppuccin` | Catppuccin Mocha (`#1e1e2e` / `#cba6f7`) & Latte (`#eff1f5` / `#8839ef`) pastel workbench (`pulse.mocha.ts`) | `320–900` (default `480`) | `480×402` |
+| `nord` | Arctic Nord Polar Night (`#2e3440` / `#88c0d0`) & Snow Storm (`#eceff4` / `#5e81ac`) workbench (`arctic.nord.ts`) | `320–900` (default `480`) | `480×402` |
+| `gruvbox` | Retro Gruvbox warm groove dark (`#282828` / `#fe8019` / `#fabd2f`) & cream light (`#fbf1c7`) editor (`groove.gruvbox.rs`) | `320–900` (default `480`) | `480×402` |
+| `monokai` | Monokai Pro spectrum dark (`#2d2a2e` / `#ff6188` / `#ffd866`) & light workbench (`spectrum.monokai.ts`) | `320–900` (default `480`) | `480×402` |
+| `one_dark` | Atom & VS Code One Dark Pro (`#282c34` / `#61afef` / `#c678dd`) & One Light workbench (`index.onedark.tsx`) | `320–900` (default `480`) | `480×402` |
 
 ### Dark and light previews
 
@@ -88,6 +96,14 @@ Every preview below comes directly from the deterministic offline SVG generator 
 | `badge` | <img src="https://github.com/LienThuan04/Waka-TRACE/raw/main/public/examples/badge-dark.svg" width="260" alt="Badge dark" /> | <img src="https://github.com/LienThuan04/Waka-TRACE/raw/main/public/examples/badge-light.svg" width="260" alt="Badge light" /> |
 | `mesh` | <img src="https://github.com/LienThuan04/Waka-TRACE/raw/main/public/examples/mesh-dark.svg" width="320" alt="Mesh dark" /> | <img src="https://github.com/LienThuan04/Waka-TRACE/raw/main/public/examples/mesh-light.svg" width="320" alt="Mesh light" /> |
 | `blueprint` | <img src="https://github.com/LienThuan04/Waka-TRACE/raw/main/public/examples/blueprint-dark.svg" width="320" alt="Blueprint dark" /> | <img src="https://github.com/LienThuan04/Waka-TRACE/raw/main/public/examples/blueprint-light.svg" width="320" alt="Blueprint light" /> |
+| `github` | <img src="https://github.com/LienThuan04/Waka-TRACE/raw/main/public/examples/github-dark.svg" width="320" alt="GitHub dark" /> | <img src="https://github.com/LienThuan04/Waka-TRACE/raw/main/public/examples/github-light.svg" width="320" alt="GitHub light" /> |
+| `tokyo_night` | <img src="https://github.com/LienThuan04/Waka-TRACE/raw/main/public/examples/tokyo_night-dark.svg" width="320" alt="Tokyo Night dark" /> | <img src="https://github.com/LienThuan04/Waka-TRACE/raw/main/public/examples/tokyo_night-light.svg" width="320" alt="Tokyo Night light" /> |
+| `dracula` | <img src="https://github.com/LienThuan04/Waka-TRACE/raw/main/public/examples/dracula-dark.svg" width="320" alt="Dracula dark" /> | <img src="https://github.com/LienThuan04/Waka-TRACE/raw/main/public/examples/dracula-light.svg" width="320" alt="Dracula light" /> |
+| `catppuccin` | <img src="https://github.com/LienThuan04/Waka-TRACE/raw/main/public/examples/catppuccin-dark.svg" width="320" alt="Catppuccin dark" /> | <img src="https://github.com/LienThuan04/Waka-TRACE/raw/main/public/examples/catppuccin-light.svg" width="320" alt="Catppuccin light" /> |
+| `nord` | <img src="https://github.com/LienThuan04/Waka-TRACE/raw/main/public/examples/nord-dark.svg" width="320" alt="Nord dark" /> | <img src="https://github.com/LienThuan04/Waka-TRACE/raw/main/public/examples/nord-light.svg" width="320" alt="Nord light" /> |
+| `gruvbox` | <img src="https://github.com/LienThuan04/Waka-TRACE/raw/main/public/examples/gruvbox-dark.svg" width="320" alt="Gruvbox dark" /> | <img src="https://github.com/LienThuan04/Waka-TRACE/raw/main/public/examples/gruvbox-light.svg" width="320" alt="Gruvbox light" /> |
+| `monokai` | <img src="https://github.com/LienThuan04/Waka-TRACE/raw/main/public/examples/monokai-dark.svg" width="320" alt="Monokai Pro dark" /> | <img src="https://github.com/LienThuan04/Waka-TRACE/raw/main/public/examples/monokai-light.svg" width="320" alt="Monokai Pro light" /> |
+| `one_dark` | <img src="https://github.com/LienThuan04/Waka-TRACE/raw/main/public/examples/one_dark-dark.svg" width="320" alt="One Dark Pro dark" /> | <img src="https://github.com/LienThuan04/Waka-TRACE/raw/main/public/examples/one_dark-light.svg" width="320" alt="One Dark Pro light" /> |
 
 ### Notice states, projects grid, and contrast
 
@@ -104,7 +120,7 @@ Every theme validates options against its declared [`supportedParams`](https://g
 
 | Theme group | Supported parameters | Special notes |
 |---|---|---|
-| **Full themes** (`editorial`, `bento`, `terminal`, `glass`, `wave`, `neon`, `mesh`, `blueprint`) | All **34** `OPTION_NAMES` | `terminal` forces `font=mono` unless another font is explicitly chosen; `editorial`, `glass`, and `neon` automatically yield their default ambient glow when a light-based pattern (`aurora`, `spotlight`, `horizon`, `mesh`, `grid_glow`) is selected |
+| **Full themes** (`editorial`, `bento`, `terminal`, `glass`, `wave`, `neon`, `mesh`, `blueprint`, `github`, `tokyo_night`, `dracula`, `catppuccin`, `nord`, `gruvbox`, `monokai`, `one_dark`) | All **34** `OPTION_NAMES` | `terminal` forces `font=mono` unless another font is explicitly chosen; `editorial`, `glass`, and `neon` automatically yield their default ambient glow when a light-based pattern (`aurora`, `spotlight`, `horizon`, `mesh`, `grid_glow`) is selected; multi-panel themes (`bento`, `neon`, `github`, and the 7 VS Code workbench themes) automatically switch their inner panel surfaces (`surfaceSoft`) to translucent `rgba(...)` whenever `pattern !== "none"` so background patterns remain visible across the entire card |
 | **`compact`** | 25 parameters: `theme`, `mode`, `range`, `source`, `accent`, `bg`, `radius`, `width`, `animated`, `lang_icon`, `display_name`, `title`, `hide_total`, `hide_langs`, `hide_percent`, `hide_other`, `hide_header`, plus all surface params (`pattern`, `pattern_color`, `pattern_opacity`, `pattern_scale`, `border`, `font`, `gradient`, `gradient_angle`) | Single-strip `100px` layout omits secondary stats (`daily_avg`, `best_day`), project chips, footer rows, and multi-language `chart_style` |
 | **`badge`** | 16 parameters: `theme`, `mode`, `range`, `source`, `accent`, `bg`, `gradient`, `gradient_angle`, `radius`, `font`, `border`, `lang_icon`, `display_name`, `hide_total`, `hide_langs`, `hide_other` | Width is calculated dynamically from label + total + top language (`180–520px`), `height` is fixed at `32px`, and corner radius is capped at `16px` |
 
@@ -147,27 +163,27 @@ Exact normalized alias matching (preventing short language names like `C` or `R`
 
 ### PatternCraft-inspired patterns and tuning
 
-Inspired by [patterncraft.fun](https://patterncraft.fun/), Waka-TRACE renders **14** subtle vector textures and layered radial glows inside `<StyleLayers />`. Geometric patterns include radial `<mask>` edge fades so lines dissolve softly toward the card border rather than terminating harshly.
+Inspired by [patterncraft.fun](https://patterncraft.fun/), Waka-TRACE renders **14** precision vector textures and multi-stop radial glows inside `<StyleLayers />`. Geometric patterns use half-pixel alignment (`0.5px`), dual-tier stroke weights, and radial `<mask>` edge fades so lines dissolve softly toward the card border. Technical patterns (`grid_glow`, `blueprint`, `crosshatch`, `hex`, `circuit`, `waves`) automatically default to the active theme's `accent` tint when `pattern_color` is unset.
 
 | Pattern (`pattern`) | Group / Behavior | Preview (`editorial` dark) |
 |---|---|---|
 | `none` (default) | Clean card surface with no extra texture overlay | <img src="https://github.com/LienThuan04/Waka-TRACE/raw/main/public/examples/styles/pattern-none.svg" width="320" alt="pattern=none" /> |
-| `dots` | Finely spaced geometric dot matrix with radial edge fade | <img src="https://github.com/LienThuan04/Waka-TRACE/raw/main/public/examples/styles/pattern-dots.svg" width="320" alt="pattern=dots" /> |
-| `grid` | Orthogonal coordinate grid overlay | <img src="https://github.com/LienThuan04/Waka-TRACE/raw/main/public/examples/styles/pattern-grid.svg" width="320" alt="pattern=grid" /> |
-| `grid_glow` | Orthogonal coordinate grid layered over a soft centered glow | <img src="https://github.com/LienThuan04/Waka-TRACE/raw/main/public/examples/styles/pattern-grid_glow.svg" width="320" alt="pattern=grid_glow" /> |
-| `blueprint` | Dual-step engineering drafting grid with major/minor subdivisions | <img src="https://github.com/LienThuan04/Waka-TRACE/raw/main/public/examples/styles/pattern-blueprint.svg" width="320" alt="pattern=blueprint" /> |
-| `crosshatch` | Woven crisscross architectural hatch lines | <img src="https://github.com/LienThuan04/Waka-TRACE/raw/main/public/examples/styles/pattern-crosshatch.svg" width="320" alt="pattern=crosshatch" /> |
-| `diagonal` | Angled parallel technical pinstripes | <img src="https://github.com/LienThuan04/Waka-TRACE/raw/main/public/examples/styles/pattern-diagonal.svg" width="320" alt="pattern=diagonal" /> |
-| `hex` | Seamless geometric honeycomb lattice | <img src="https://github.com/LienThuan04/Waka-TRACE/raw/main/public/examples/styles/pattern-hex.svg" width="320" alt="pattern=hex" /> |
-| `circuit` | PCB trace nodes and orthogonal circuit paths | <img src="https://github.com/LienThuan04/Waka-TRACE/raw/main/public/examples/styles/pattern-circuit.svg" width="320" alt="pattern=circuit" /> |
-| `waves` | Flowing parallel topographic contour curves | <img src="https://github.com/LienThuan04/Waka-TRACE/raw/main/public/examples/styles/pattern-waves.svg" width="320" alt="pattern=waves" /> |
-| `aurora` | Dual northern-lights radial glow using theme accent or `gradient` stops | <img src="https://github.com/LienThuan04/Waka-TRACE/raw/main/public/examples/styles/pattern-aurora.svg" width="320" alt="pattern=aurora" /> |
-| `spotlight` | Overhead conical beam illuminating the header and top metrics | <img src="https://github.com/LienThuan04/Waka-TRACE/raw/main/public/examples/styles/pattern-spotlight.svg" width="320" alt="pattern=spotlight" /> |
-| `horizon` | Bottom-lit atmospheric horizon glow rising behind footer telemetry | <img src="https://github.com/LienThuan04/Waka-TRACE/raw/main/public/examples/styles/pattern-horizon.svg" width="320" alt="pattern=horizon" /> |
-| `mesh` | Multi-corner studio mesh wash blending 2–4 palette or gradient hues | <img src="https://github.com/LienThuan04/Waka-TRACE/raw/main/public/examples/styles/pattern-mesh.svg" width="320" alt="pattern=mesh" /> |
+| `dots` | Staggered dual-rhythm dot matrix (`16×16` primary + secondary micro dots) with radial edge fade | <img src="https://github.com/LienThuan04/Waka-TRACE/raw/main/public/examples/styles/pattern-dots.svg" width="320" alt="pattern=dots" /> |
+| `grid` | Half-pixel centered (`0.5px`) orthogonal coordinate grid with subtle intersection nodes | <img src="https://github.com/LienThuan04/Waka-TRACE/raw/main/public/examples/styles/pattern-grid.svg" width="320" alt="pattern=grid" /> |
+| `grid_glow` | Accent-tinted orthogonal grid + intersection nodes layered over a dual radial glow | <img src="https://github.com/LienThuan04/Waka-TRACE/raw/main/public/examples/styles/pattern-grid_glow.svg" width="320" alt="pattern=grid_glow" /> |
+| `blueprint` | Two-tier CAD engineering grid (`48×48` major frame + `16px` minor subdivisions + center crosshair) | <img src="https://github.com/LienThuan04/Waka-TRACE/raw/main/public/examples/styles/pattern-blueprint.svg" width="320" alt="pattern=blueprint" /> |
+| `crosshatch` | Architectural grid with dashed sub-grid and precision corner/center crosshairs | <img src="https://github.com/LienThuan04/Waka-TRACE/raw/main/public/examples/styles/pattern-crosshatch.svg" width="320" alt="pattern=crosshatch" /> |
+| `diagonal` | Angled `45°` primary pinstripe paired with a secondary dashed parallel line | <img src="https://github.com/LienThuan04/Waka-TRACE/raw/main/public/examples/styles/pattern-diagonal.svg" width="320" alt="pattern=diagonal" /> |
+| `hex` | Mathematically seamless `28×48` honeycomb lattice with subtle center nodes | <img src="https://github.com/LienThuan04/Waka-TRACE/raw/main/public/examples/styles/pattern-hex.svg" width="320" alt="pattern=hex" /> |
+| `circuit` | `45°` chamfered PCB traces, hollow via rings, and micro solder pads | <img src="https://github.com/LienThuan04/Waka-TRACE/raw/main/public/examples/styles/pattern-circuit.svg" width="320" alt="pattern=circuit" /> |
+| `waves` | Dual harmonic cubic-bezier topographic contour ribbons | <img src="https://github.com/LienThuan04/Waka-TRACE/raw/main/public/examples/styles/pattern-waves.svg" width="320" alt="pattern=waves" /> |
+| `aurora` | Three-lobe northern-lights radial wash blending theme accent and `gradient` stops | <img src="https://github.com/LienThuan04/Waka-TRACE/raw/main/public/examples/styles/pattern-aurora.svg" width="320" alt="pattern=aurora" /> |
+| `spotlight` | Overhead conical beam with secondary ambient halo illuminating the header and top metrics | <img src="https://github.com/LienThuan04/Waka-TRACE/raw/main/public/examples/styles/pattern-spotlight.svg" width="320" alt="pattern=spotlight" /> |
+| `horizon` | Bottom-lit dual atmospheric horizon glow rising behind footer telemetry | <img src="https://github.com/LienThuan04/Waka-TRACE/raw/main/public/examples/styles/pattern-horizon.svg" width="320" alt="pattern=horizon" /> |
+| `mesh` | Four-corner + center studio mesh wash blending 2–4 palette or gradient hues | <img src="https://github.com/LienThuan04/Waka-TRACE/raw/main/public/examples/styles/pattern-mesh.svg" width="320" alt="pattern=mesh" /> |
 
 **Pattern tuning parameters:**
-- **`pattern_color`** — Optional 3/6/8-digit hex tint (default `null` follows accent/ink contrast automatically).
+- **`pattern_color`** — Optional 3/6/8-digit hex tint (default `null` follows theme accent for `grid_glow`/`blueprint`/`crosshatch`/`hex`/`circuit`/`waves` and ink contrast for `dots`/`grid`/`diagonal`).
 - **`pattern_opacity`** — Integer `5–100` percentage (default `20`), controlling line/dot or radial glow visibility.
 - **`pattern_scale`** — Integer `50–200` percentage (default `100`), scaling geometric SVG `<pattern>` tile dimensions proportionally (`dots`, `grid`, `grid_glow`, `blueprint`, `crosshatch`, `diagonal`, `hex`, `circuit`, `waves`).
 
@@ -198,7 +214,7 @@ Every font stack relies strictly on local/system font families (never external `
 ### Custom gradients and automatic WCAG contrast
 
 - Pass `bg=gradient` alongside `gradient=hex1-hex2[-hex3-hex4]` (2–4 hex stops separated by `-` or `,`, optional `#`) and `gradient_angle=0..360` (default `135`) to apply a custom linear gradient surface on any theme.
-- When fewer than 2 stops are passed, Waka-TRACE automatically builds a harmonious fallback ramp (`[accent, #3f2b96, #155555]`).
+- When fewer than 2 stops are passed, Waka-TRACE automatically builds a harmonious theme-aware fallback ramp (`[accent, pillBg, #3f2b96, #155555]`).
 - The same `gradient` and `gradient_angle` parameters also power `border=gradient`, atmospheric patterns (`grid_glow`, `aurora`, `spotlight`, `horizon`, `mesh`), `glass` backdrops, and `mesh` theme washes.
 - **Automatic WCAG sRGB contrast:** `getEditorialPalette()` computes WCAG relative luminance (`isLightHex` / `isLightGradient`) on custom hex backgrounds and gradients. Even if `mode=dark`, setting a bright surface such as `bg=f6f8fa` or a pastel gradient like `gradient=fef08a-bae6fd` flips card inks to dark charcoal (`#292827` / theme dark ink) automatically so metrics always remain readable.
 
@@ -223,7 +239,7 @@ All query parsing lives in [`src/lib/options.ts`](https://github.com/LienThuan04
 
 | Parameter | Accepted values | Default | Effect |
 |---|---|---|---|
-| `theme` | `editorial`, `bento`, `terminal`, `glass`, `wave`, `compact`, `neon`, `badge`, `mesh`, `blueprint` | `editorial` | Card visual layout |
+| `theme` | `editorial`, `bento`, `terminal`, `glass`, `wave`, `compact`, `neon`, `badge`, `mesh`, `blueprint`, `github`, `tokyo_night`, `dracula`, `catppuccin`, `nord`, `gruvbox`, `monokai`, `one_dark` | `editorial` | Card visual layout |
 | `mode` | `dark`, `light` | `dark` | Base palette polarity (auto-flipped when custom `bg` or `gradient` luminance demands opposite ink) |
 | `range` | `auto`, `last_7_days`, `last_30_days`, `last_6_months`, `last_year`, `all_time`, `today` | `auto` | Telemetry aggregation window (`auto` uses WakaTime public default; `today` requires server-side owner API key) |
 | `source` | `wakatime`, `wakapi` | `wakatime` | Telemetry provider |
@@ -232,7 +248,7 @@ All query parsing lives in [`src/lib/options.ts`](https://github.com/LienThuan04
 | `gradient` | 2–4 hex colors separated by `-` or `,` | `[]` | Multi-stop linear gradient colors consumed by `bg=gradient`, `border=gradient`, atmospheric patterns, `glass`, and `mesh` |
 | `gradient_angle` | Number, `0–360` | `135` | Linear gradient angle in degrees |
 | `radius` | Number, `0–48` | `16` | Outer corner radius (`badge` caps at `16`) |
-| `width` | Number, `300–900` | `460` (`bento`/`terminal`/`blueprint` `480`) | Card width in px (`badge` ignores `width` and auto-sizes `180–520`) |
+| `width` | Number, `300–900` | `460` (`bento`/`terminal`/`blueprint`/`github` & VS Code themes `480`) | Card width in px (`badge` ignores `width` and auto-sizes `180–520`) |
 | `animated` | `true`, `false` | `true` | Enables CSS progress bar, wave, and pulse animations (always respects `prefers-reduced-motion`) |
 | `chart_style` | `bar`, `stacked`, `blocks`, `pills`, `ring`, `dots` | `bar` | Top Languages visualization style |
 | `lang_icon` | `dot`, `svg` | `dot` | Language marker (`dot` Linguist dot vs. `svg` inline `thesvg` logo with automatic `dot` fallback) |
@@ -268,6 +284,12 @@ All query parsing lives in [`src/lib/options.ts`](https://github.com/LienThuan04
   <source media="(prefers-color-scheme: light)" srcset="https://your-deployment.vercel.app/api/YOUR_WAKATIME_USERNAME?theme=editorial&mode=light&chart_style=bar&lang_icon=svg&pattern=aurora&pattern_opacity=25&hide_projects=false" />
   <img src="https://your-deployment.vercel.app/api/YOUR_WAKATIME_USERNAME?theme=editorial&mode=dark&chart_style=bar&lang_icon=svg&pattern=aurora&pattern_opacity=25&hide_projects=false" alt="Coding Activity" width="460" height="456" />
 </picture>
+```
+
+**Tokyo Night VS Code workbench card with `hex` honeycomb mesh and SVG language logos:**
+
+```text
+https://your-deployment.vercel.app/api/YOUR_WAKATIME_USERNAME?theme=tokyo_night&pattern=hex&pattern_opacity=24&lang_icon=svg
 ```
 
 **Blueprint card with custom tint, scale, dashed border, and monospace typography:**
@@ -507,11 +529,11 @@ curl -sI "https://your-deployment.vercel.app/api/YOUR_WAKATIME_USERNAME?theme=ed
 
 Every Waka-TRACE theme renders clean vector primitives and CSS variables without base64 bitmaps or embedded webfont blobs. Measured offline example sizes ([`public/examples/manifest.json`](https://github.com/LienThuan04/Waka-TRACE/blob/main/public/examples/manifest.json)):
 
-- `badge` pill: **~5.8 KB** (`5,836 B`)
-- `compact` strip: **~8.0 KB** (`8,025 B`)
-- `terminal` card: **~9.3 KB** (`9,260 B`)
-- Standard full themes (`editorial`, `bento`, `glass`, `wave`, `neon`, `mesh`, `blueprint`): **~13.6–15.5 KB**
-- `editorial` with `lang_icon=svg` (5 inline `thesvg` language vectors): **~20.2 KB** (`20,175 B`)
+- `badge` pill: **~6.0 KB** (`5,971 B`)
+- `compact` strip: **~8.1 KB** (`8,060 B`)
+- `terminal` card: **~13.6 KB** (`13,627 B`)
+- Standard full themes (`editorial`, `bento`, `glass`, `wave`, `neon`, `mesh`, `blueprint`, `github`, and the 7 VS Code workbench themes `tokyo_night`, `dracula`, `catppuccin`, `nord`, `gruvbox`, `monokai`, `one_dark`): **~13.9–17.3 KB**
+- `editorial` with `lang_icon=svg` (5 inline `thesvg` language vectors): **~20.4 KB** (`20,385 B`)
 
 **Practical tips for fast README loads:**
 - Keep **`lang_icon=dot`** (default) when embedding several full cards side by side, or use **`lang_icon=svg`** selectively on your hero card (still ~20 KB, well inside GitHub Camo limits).
@@ -585,7 +607,7 @@ Every Waka-TRACE theme renders clean vector primitives and CSS variables without
 
 ## Development
 
-**Prerequisites:** Node.js `24.x`, `pnpm@12.21.0` (run `pnpm.cmd` on Windows PowerShell), and Python 3 (for doc/anchor link checking).
+**Prerequisites:** Node.js `>=22.0.0` (`24.x` on CI/Vercel), `pnpm@12.21.0` (run `pnpm.cmd` on Windows PowerShell), and Python 3 (for doc/anchor link checking).
 
 | Command | Purpose |
 |---|---|
@@ -593,7 +615,7 @@ Every Waka-TRACE theme renders clean vector primitives and CSS variables without
 | `pnpm lint` | Run ESLint across all TypeScript/React/config files |
 | `pnpm typecheck` | Run TypeScript typechecking (`tsc --noEmit`) |
 | `pnpm test` | Execute full Vitest unit & integration suite (`tests/*.test.ts[x]`) |
-| `pnpm examples` | Regenerate all **56** deterministic offline SVGs, `public/examples/index.html`, and `public/examples/manifest.json` |
+| `pnpm examples` | Regenerate all **72** deterministic offline SVGs, `public/examples/index.html`, and `public/examples/manifest.json` |
 | `pnpm build` | Build production Next.js app (Vercel / Node) |
 | `pnpm start` | Serve production Next.js build |
 | `pnpm preview` | Build and preview locally on Cloudflare Workers runtime (`opennextjs-cloudflare`) |
@@ -602,8 +624,8 @@ Every Waka-TRACE theme renders clean vector primitives and CSS variables without
 
 ### Generate and inspect examples
 
-[`scripts/generate-examples.ts`](https://github.com/LienThuan04/Waka-TRACE/blob/main/scripts/generate-examples.ts) renders **56** deterministic offline SVG fixtures without network calls:
-- **20** theme dark/light previews (`10 themes × 2 modes`)
+[`scripts/generate-examples.ts`](https://github.com/LienThuan04/Waka-TRACE/blob/main/scripts/generate-examples.ts) renders **72** deterministic offline SVG fixtures without network calls:
+- **36** theme dark/light previews (`18 themes × 2 modes`)
 - **4** showcase states (`editorial-projects-dark`, `editorial-empty-dark`, `editorial-private-dark`, `wave-js-contrast-dark`)
 - **32** style axis previews (`6` `chart_style`, `1` `lang_icon=svg`, `14` `pattern`, `6` `border`, `5` `font`)
 
@@ -612,7 +634,7 @@ Output writes to `public/examples/` with exact dimensions, byte weights, and SHA
 ### Add or modify a theme
 
 Follow [`docs/THEME-CONTRACT.md`](https://github.com/LienThuan04/Waka-TRACE/blob/main/docs/THEME-CONTRACT.md) and [`docs/DESIGN.md`](https://github.com/LienThuan04/Waka-TRACE/blob/main/docs/DESIGN.md):
-1. Implement `src/card/themes/<name>.tsx` with pure rendering (`target: "svg" | "live"`), deterministic `measure()`, `IdeMark`, `LanguageMarker`, `<StyleLayers />`, and explicit `supportedParams`.
+1. Implement `src/card/themes/<name>.tsx` (or add a VS Code workbench palette preset in `src/card/themes/vscode-themes.tsx`) with pure rendering (`target: "svg" | "live"`), deterministic `measure()`, `IdeMark`, `LanguageMarker`, `<StyleLayers />`, and explicit `supportedParams`.
 2. Register the theme in `src/lib/options.ts` (`THEME_CHOICES`) and `src/card/theme-registry.ts` (`themes` & `THEME_WIDTHS`), plus its Studio blurb in `src/components/studio/CardStudio.tsx`.
 3. Add test coverage in `tests/themes.test.tsx` and `tests/registry.test.ts` (including light/dark contrast, hide flags, project rows, and notice states).
 4. Run `pnpm examples`, `pnpm lint`, `pnpm typecheck`, `pnpm test`, `python scripts/check-doc-links.py`, and `pnpm build`, then update [`README.md`](https://github.com/LienThuan04/Waka-TRACE/blob/main/README.md) and this wiki page.

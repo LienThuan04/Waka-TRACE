@@ -24,6 +24,14 @@ export const THEME_CHOICES = [
   "badge",
   "mesh",
   "blueprint",
+  "github",
+  "tokyo_night",
+  "dracula",
+  "catppuccin",
+  "nord",
+  "gruvbox",
+  "monokai",
+  "one_dark",
 ] as const;
 export type CardThemeName = (typeof THEME_CHOICES)[number];
 

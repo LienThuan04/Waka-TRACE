@@ -330,13 +330,21 @@ describe("all 8 themes matrix", () => {
     expect(svg).not.toContain("programming act…");
   });
 
-  it("renders distinct architectural structures for bento, glass, neon, mesh, and blueprint", () => {
+  it("renders distinct architectural structures for bento, glass, neon, mesh, blueprint, github, and VS Code workbench themes", () => {
     const expectations: Array<[string, string]> = [
       ["bento", "wt-bento-hero"],
       ["glass", "wt-glass-split"],
       ["neon", "wt-neon-hud"],
       ["mesh", "wt-mesh-hero"],
       ["blueprint", "wt-bp-titleblock"],
+      ["github", "wt-github-repo"],
+      ["tokyo_night", "wt-vscode-workbench"],
+      ["dracula", "wt-vscode-workbench"],
+      ["catppuccin", "wt-vscode-workbench"],
+      ["nord", "wt-vscode-workbench"],
+      ["gruvbox", "wt-vscode-workbench"],
+      ["monokai", "wt-vscode-workbench"],
+      ["one_dark", "wt-vscode-workbench"],
     ];
 
     for (const [themeName, markerClass] of expectations) {

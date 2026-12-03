@@ -11,10 +11,12 @@ export interface GradientPreset {
 
 const GRADIENT_PRESETS: readonly GradientPreset[] = [
   { label: "Indigo → Teal", stops: ["#1b1938", "#6d28d9", "#155555"], angle: 135 },
-  { label: "Twilight Violet", stops: ["#1e1b4b", "#a855f7", "#c9b4fa"], angle: 120 },
+  { label: "Tokyo Night", stops: ["#1a1b26", "#24283b", "#3b4261"], angle: 135 },
+  { label: "Dracula Neon", stops: ["#282a36", "#6272a4", "#bd93f9"], angle: 135 },
+  { label: "Catppuccin Mocha", stops: ["#181825", "#313244", "#cba6f7"], angle: 135 },
   { label: "Cyber Pink → Cyan", stops: ["#ec4899", "#8b5cf6", "#06b6d4"], angle: 135 },
-  { label: "Sunset Coral", stops: ["#fb7185", "#f59e0b"], angle: 135 },
   { label: "Emerald Forest", stops: ["#064e3b", "#10b981", "#2dd4bf"], angle: 135 },
+  { label: "Sunset Coral", stops: ["#fb7185", "#f59e0b"], angle: 135 },
   { label: "Warm Paper → Sky", stops: ["#fafaf8", "#e0e7ff", "#bae6fd"], angle: 135 },
 ];
 

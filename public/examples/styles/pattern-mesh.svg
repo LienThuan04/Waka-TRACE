@@ -4,7 +4,7 @@
 .wt-style-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
 .wt-style-border { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
 .wt-content-layer { position: relative; z-index: 2; }
-.wt-pt-mesh-wash { background: radial-gradient(circle at 12% 14%, rgba(201, 180, 250, 0.280), transparent 48%), radial-gradient(circle at 88% 18%, rgba(109, 40, 217, 0.240), transparent 46%), radial-gradient(circle at 82% 90%, rgba(21, 85, 85, 0.260), transparent 50%), radial-gradient(circle at 16% 88%, rgba(109, 40, 217, 0.180), transparent 46%); }
+.wt-pt-mesh-wash { background: radial-gradient(circle at 12% 14%, rgba(201, 180, 250, 0.340), transparent 54%), radial-gradient(circle at 88% 16%, rgba(21, 85, 85, 0.280), transparent 52%), radial-gradient(circle at 84% 88%, rgba(21, 85, 85, 0.300), transparent 56%), radial-gradient(circle at 14% 86%, rgba(21, 85, 85, 0.240), transparent 52%); }
 
 @keyframes wtGrow {
   from { transform: scaleX(0); transform-origin: left center; }

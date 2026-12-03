@@ -13,6 +13,11 @@ export const metadata: Metadata = {
   description:
     "Telemetry Render & Activity Coding Engine — customizable WakaTime and Wakapi SVG & live cards for GitHub READMEs and websites, by LianHarman(LienThuan04).",
   authors: [{ name: "LianHarman(LienThuan04)" }],
+  openGraph: {
+    title: "Waka-TRACE — Coding Activity Cards & Studio",
+    description:
+      "Telemetry Render & Activity Coding Engine — customizable WakaTime and Wakapi SVG & live cards for GitHub READMEs and websites, by LianHarman(LienThuan04).",
+  },
 };
 
 export default function RootLayout({

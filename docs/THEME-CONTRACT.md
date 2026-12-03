@@ -11,7 +11,7 @@ The shared card tree renders both the GitHub README SVG snapshot (`/api/[usernam
 - `src/card/types.ts`: `CardProps`, `CardSize`, `CardError`, `ThemeDefinition`.
 - `src/card/theme-registry.ts`: `themes`, `THEME_NAMES`, `THEME_WIDTHS`, and `getTheme(name)` (falls back to `editorial`).
 - `src/card/parts/`: Shared header, summary metrics, language charts, editor/OS/project strips, and error/private/compiling fallbacks.
-- `src/card/themes/<name>.tsx`: Theme component, deterministic layout calculator, and `ThemeDefinition`. CSS is scoped under `.wt-<name>` with `wt-` prefixed keyframes.
+- `src/card/themes/<name>.tsx` (plus `src/card/themes/vscode-themes.tsx` for the shared VS Code workbench layout used by `tokyo_night`, `dracula`, `catppuccin`, `nord`, `gruvbox`, `monokai`, `one_dark`): Theme component, deterministic layout calculator, and `ThemeDefinition`. CSS is scoped under `.wt-<name>` (or `.wt-vscode-workbench`) with `wt-` prefixed keyframes.
 - `src/lib/svg/render.tsx`: Synchronous `renderSvg(data, options, error?)` wrapping `renderToStaticMarkup` (`react-dom/server.edge`) inside `<svg><foreignObject><div xmlns="http://www.w3.org/1999/xhtml">...`.
 
 ```ts
@@ -46,27 +46,29 @@ export interface ThemeDefinition {
 
 ## Style Axes
 
-Four optional query parameters restyle any theme that opts in via `supportedParams`. Values live in `src/lib/style-options.ts` (first value is default); shared rendering lives in `src/card/styles/`.
+Style and surface parameters restyle any theme that opts in via `supportedParams`. Values live in `src/lib/style-options.ts` (first value is default); shared rendering lives in `src/card/styles/`.
 
 | Param | Values (Default First) | Rendered By |
 |---|---|---|
 | `chart_style` | `bar`, `stacked`, `blocks`, `pills`, `ring`, `dots` | Shared `LanguageChart` part |
-| `pattern` | `none`, `dots`, `grid`, `diagonal`, `aurora`, `waves` | `PatternLayer` inside `StyleLayers` |
-| `border` | `subtle`, `none`, `accent`, `gradient`, `glow` | Root class + `BorderFrame` inside `StyleLayers` |
+| `lang_icon` | `dot`, `svg` | Shared `LanguageMarker` part (`src/card/parts/lang-icons.tsx`) |
+| `pattern` | `none`, `dots`, `grid`, `grid_glow`, `blueprint`, `crosshatch`, `diagonal`, `hex`, `circuit`, `waves`, `aurora`, `spotlight`, `horizon`, `mesh` | `PatternLayer` inside `StyleLayers` (tuned via `pattern_color`, `pattern_opacity`, `pattern_scale`) |
+| `border` | `subtle`, `none`, `accent`, `gradient`, `glow`, `dashed` | Root class + `BorderFrame` inside `StyleLayers` |
 | `font` | `default`, `rounded`, `mono`, `serif`, `condensed` | Root font-family class using system font stacks |
 
 ### Style Axis Rules
 
 1. **Never alter `measure()`.** Background patterns and border frames sit inside the existing box via absolute positioning (`isolation: isolate`, pattern at `z-index: -1`, border frame above content). `border=none` turns the border transparent while preserving border width.
-2. **Scoped & unique IDs.** Inline SVG `<pattern>` / `<linearGradient>` IDs (`wt-pt-*`, `wt-ring-*`) must incorporate the sanitized username + theme slug so multiple cards on the same page never collide.
+2. **Scoped & unique IDs.** Inline SVG `<pattern>` / `<linearGradient>` / `<mask>` IDs (`wt-pt-*`, `wt-ring-*`, `wt-ide-*`, `wt-lg-*`) must incorporate the sanitized username + theme slug so multiple cards on the same page never collide.
 3. **Motion discipline.** Animations emit only when `animated=true`, always wrapped in `@media (prefers-reduced-motion: no-preference)`. Every animated state has a clean static frame when `animated=false`.
 4. **Emit only active rules.** Do not bloat SVG CSS with rules for unused style variants.
 5. **Explicit theme opt-in.** Themes start with `cardStyle(rawOptions, theme.supportedParams)` so undeclared axes reset to their defaults even when passed in a hand-crafted URL.
+6. **Translucent inner panels over patterns.** Multi-panel themes (`bento`, `neon`, `github`, and the 7 VS Code workbench themes) must use translucent `rgba(...)` fills for inner sub-panels (`surfaceSoft`) whenever `options.pattern !== "none"` or `options.bg` is customized so background textures remain visible through the entire card.
 
 ## Add a Theme Checklist
 
-1. Create `src/card/themes/<name>.tsx` implementing `ThemeDefinition` and scoped CSS (`.wt-<name>`). Reuse `src/card/parts/` and `WakaCardData`; never parse raw WakaTime/Wakapi JSON in a theme.
+1. Create `src/card/themes/<name>.tsx` (or add a preset to `src/card/themes/vscode-themes.tsx`) implementing `ThemeDefinition` and scoped CSS (`.wt-<name>`). Reuse `src/card/parts/` and `WakaCardData`; never parse raw WakaTime/Wakapi JSON in a theme.
 2. Share layout constants with deterministic `measure()`.
-3. Register the theme in `src/card/theme-registry.ts` and update `THEME_NAMES` / `THEME_WIDTHS` + `src/lib/options.ts`.
+3. Register the theme in `src/card/theme-registry.ts` and update `THEME_NAMES` / `THEME_WIDTHS` + `src/lib/options.ts` + `src/components/studio/CardStudio.tsx`.
 4. Add fixture tests in `tests/` covering `dark` and `light` modes, narrow/wide widths, long language/project names, `hide_*` toggles, `empty`/`private`/`compiling`/`error` states, and exact `measure()` dimensions.
-5. Verify generated SVGs parse cleanly with `@xmldom/xmldom`, contain zero remote image/font URLs, and stay comfortably under 100 KB.
+5. Regenerate `public/examples/` via `pnpm examples` and verify generated SVGs parse cleanly with `@xmldom/xmldom`, contain zero remote image/font URLs, and stay comfortably under 100 KB.

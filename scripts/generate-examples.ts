@@ -262,7 +262,7 @@ function buildGalleryHtml(entries: readonly ExampleEntry[]): string {
 </head>
 <body style="margin:0;padding:32px;background:#fafaf8;color:#292827;font-family:system-ui,-apple-system,sans-serif;">
   <h1 style="margin:0 0 8px;color:#1b1938;">Waka-TRACE Offline SVG Gallery (${entries.length} examples)</h1>
-  <p style="margin:0 0 24px;color:#73706d;">Deterministic offline snapshots across all 10 themes, 14 PatternCraft patterns, and style axes.</p>
+  <p style="margin:0 0 24px;color:#73706d;">Deterministic offline snapshots across all ${THEME_NAMES.length} themes, ${PATTERNS.length} PatternCraft patterns, and style axes.</p>
   <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:20px;">
     ${cards}
   </div>

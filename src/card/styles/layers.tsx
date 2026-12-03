@@ -58,10 +58,28 @@ function renderPatternDef(
           patternUnits="userSpaceOnUse"
           patternTransform={transform}
         >
-          <circle cx="3" cy="3" r="1.25" fill={strokePrimary} />
+          <circle cx="4" cy="4" r="1.4" fill={strokePrimary} />
+          <circle cx="12" cy="12" r="0.95" fill={strokeSecondary} />
         </pattern>
       );
     case "grid":
+      return (
+        <pattern
+          id={ptId}
+          width="24"
+          height="24"
+          patternUnits="userSpaceOnUse"
+          patternTransform={transform}
+        >
+          <path
+            d="M 23.5 0 L 0.5 0 0.5 23.5"
+            fill="none"
+            stroke={strokePrimary}
+            strokeWidth="1"
+          />
+          <circle cx="0.5" cy="0.5" r="1.2" fill={strokeSecondary} />
+        </pattern>
+      );
     case "grid_glow":
       return (
         <pattern
@@ -71,7 +89,14 @@ function renderPatternDef(
           patternUnits="userSpaceOnUse"
           patternTransform={transform}
         >
-          <path d="M 24 0 L 0 0 0 24" stroke={strokePrimary} strokeWidth="1" />
+          <path
+            d="M 23.5 0 L 0.5 0 0.5 23.5"
+            fill="none"
+            stroke={strokePrimary}
+            strokeWidth="1.05"
+          />
+          <circle cx="0.5" cy="0.5" r="1.45" fill={strokePrimary} />
+          <circle cx="12.5" cy="12.5" r="0.85" fill={strokeSecondary} />
         </pattern>
       );
     case "blueprint":
@@ -84,40 +109,71 @@ function renderPatternDef(
           patternTransform={transform}
         >
           <path
-            d="M 10 0 L 10 40 M 20 0 L 20 40 M 30 0 L 30 40 M 0 10 L 40 10 M 0 20 L 40 20 M 0 30 L 40 30"
+            d="M 10 0 V 40 M 20 0 V 40 M 30 0 V 40 M 0 10 H 40 M 0 20 H 40 M 0 30 H 40"
+            fill="none"
             stroke={strokeSecondary}
-            strokeWidth="0.7"
+            strokeWidth="0.75"
           />
-          <path d="M 40 0 L 0 0 0 40" stroke={strokePrimary} strokeWidth="1.1" />
+          <path
+            d="M 39.5 0 L 0.5 0 0.5 39.5"
+            fill="none"
+            stroke={strokePrimary}
+            strokeWidth="1.15"
+          />
+          <path
+            d="M 17.5 20 H 22.5 M 20 17.5 V 22.5"
+            fill="none"
+            stroke={strokePrimary}
+            strokeWidth="0.95"
+            strokeLinecap="round"
+          />
         </pattern>
       );
     case "crosshatch":
       return (
         <pattern
           id={ptId}
-          width="16"
-          height="16"
+          width="20"
+          height="20"
           patternUnits="userSpaceOnUse"
           patternTransform={transform}
         >
           <path
-            d="M 8 4.5 L 8 11.5 M 4.5 8 L 11.5 8"
+            d="M 10 0 V 20 M 0 10 H 20"
+            fill="none"
+            stroke={strokeSecondary}
+            strokeWidth="0.65"
+            strokeDasharray="2 2"
+          />
+          <path
+            d="M 10 6.5 V 13.5 M 6.5 10 H 13.5"
+            fill="none"
             stroke={strokePrimary}
-            strokeWidth="1"
+            strokeWidth="1.2"
             strokeLinecap="round"
           />
+          <circle cx="0.5" cy="0.5" r="0.9" fill={strokeSecondary} />
         </pattern>
       );
     case "diagonal":
       return (
         <pattern
           id={ptId}
-          width="12"
-          height="12"
+          width="14"
+          height="14"
           patternUnits="userSpaceOnUse"
           patternTransform={transform}
         >
-          <line x1="0" y1="0" x2="0" y2="12" stroke={strokePrimary} strokeWidth="1.4" />
+          <line x1="3.5" y1="0" x2="3.5" y2="14" stroke={strokePrimary} strokeWidth="1.35" />
+          <line
+            x1="10.5"
+            y1="0"
+            x2="10.5"
+            y2="14"
+            stroke={strokeSecondary}
+            strokeWidth="0.8"
+            strokeDasharray="3 2"
+          />
         </pattern>
       );
     case "hex":
@@ -125,16 +181,20 @@ function renderPatternDef(
         <pattern
           id={ptId}
           width="28"
-          height="24"
+          height="48"
           patternUnits="userSpaceOnUse"
           patternTransform={transform}
         >
           <path
-            d="M 7 0 L 21 0 L 28 12 L 21 24 L 7 24 L 0 12 Z"
+            d="M 14 0 L 28 8 L 28 24 L 14 32 L 0 24 L 0 8 Z M 14 32 L 14 48"
             stroke={strokePrimary}
-            strokeWidth="0.95"
+            strokeWidth="1.05"
+            strokeLinejoin="round"
             fill="none"
           />
+          <circle cx="14" cy="16" r="1.2" fill={strokeSecondary} />
+          <circle cx="0" cy="40" r="1.2" fill={strokeSecondary} />
+          <circle cx="28" cy="40" r="1.2" fill={strokeSecondary} />
         </pattern>
       );
     case "circuit":
@@ -147,37 +207,60 @@ function renderPatternDef(
           patternTransform={transform}
         >
           <path
-            d="M 0 14 H 14 L 22 22 H 36 M 24 0 V 10 L 32 18 V 48 M 8 34 H 20 L 28 42 H 48"
+            d="M 0 12 H 12 L 20 20 H 34 M 24 0 V 8 L 32 16 V 36 L 40 44 H 48 M 6 36 H 18 L 26 44 H 32"
             stroke={strokePrimary}
-            strokeWidth="1"
+            strokeWidth="1.15"
             fill="none"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
-          <circle cx="14" cy="14" r="1.8" fill={strokeSecondary} stroke={strokePrimary} strokeWidth="0.9" />
-          <circle cx="36" cy="22" r="1.8" fill={strokeSecondary} stroke={strokePrimary} strokeWidth="0.9" />
-          <circle cx="8" cy="34" r="1.8" fill={strokeSecondary} stroke={strokePrimary} strokeWidth="0.9" />
+          <path
+            d="M 0 26 H 10 L 16 32 V 48 M 38 0 V 12 L 44 18 H 48"
+            stroke={strokeSecondary}
+            strokeWidth="0.85"
+            fill="none"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <circle
+            cx="34"
+            cy="20"
+            r="2.1"
+            fill="none"
+            stroke={strokePrimary}
+            strokeWidth="1.05"
+          />
+          <circle
+            cx="6"
+            cy="36"
+            r="2.1"
+            fill="none"
+            stroke={strokePrimary}
+            strokeWidth="1.05"
+          />
+          <circle cx="12" cy="12" r="1.4" fill={strokePrimary} />
+          <circle cx="32" cy="36" r="1.4" fill={strokePrimary} />
         </pattern>
       );
     case "waves":
       return (
         <pattern
           id={ptId}
-          width="40"
-          height="16"
+          width="48"
+          height="20"
           patternUnits="userSpaceOnUse"
           patternTransform={transform}
         >
           <path
-            d="M0 8 Q10 2 20 8 T40 8"
+            d="M 0 10 C 12 2, 12 2, 24 10 C 36 18, 36 18, 48 10"
             stroke={strokePrimary}
-            strokeWidth="1.15"
+            strokeWidth="1.25"
             fill="none"
           />
           <path
-            d="M0 14 Q10 10 20 14 T40 14"
+            d="M 0 16 C 12 10, 12 10, 24 16 C 36 22, 36 22, 48 16"
             stroke={strokeSecondary}
-            strokeWidth="0.85"
+            strokeWidth="0.9"
             fill="none"
           />
         </pattern>
@@ -200,15 +283,28 @@ export function StyleLayers({
   const gradId = safeId(`wt-bd-${options.border}`, seed);
 
   const effectiveMode = resolveEffectiveMode(options.mode, options.bg, options.gradient);
-  const strokeAlpha = Math.min(0.85, Math.max(0.03, (options.pattern_opacity / 100) * 0.45));
-  const secondaryAlpha = Math.max(0.018, strokeAlpha * 0.45);
+  const strokeAlpha = Math.min(0.88, Math.max(0.05, (options.pattern_opacity / 100) * 0.68));
+  const secondaryAlpha = Math.max(0.025, strokeAlpha * 0.56);
+  const accentTintedPatterns = new Set<PatternStyle>([
+    "grid_glow",
+    "blueprint",
+    "crosshatch",
+    "hex",
+    "circuit",
+    "waves",
+  ]);
+  const defaultTintHex =
+    accentTintedPatterns.has(options.pattern) && /^#[0-9a-f]{6}$/i.test(palette.accent)
+      ? palette.accent
+      : null;
   const fallbackRgb = effectiveMode === "dark" ? "255, 255, 255" : "27, 25, 56";
+  const resolvedPatternHex = options.pattern_color ?? defaultTintHex;
 
-  const strokePrimary = options.pattern_color
-    ? hexToRgba(options.pattern_color, strokeAlpha)
+  const strokePrimary = resolvedPatternHex
+    ? hexToRgba(resolvedPatternHex, strokeAlpha)
     : `rgba(${fallbackRgb}, ${strokeAlpha.toFixed(3)})`;
-  const strokeSecondary = options.pattern_color
-    ? hexToRgba(options.pattern_color, secondaryAlpha)
+  const strokeSecondary = resolvedPatternHex
+    ? hexToRgba(resolvedPatternHex, secondaryAlpha)
     : `rgba(${fallbackRgb}, ${secondaryAlpha.toFixed(3)})`;
 
   const scale = Number((options.pattern_scale / 100).toFixed(2));
@@ -247,10 +343,10 @@ export function StyleLayers({
                   )}
                   {useSoftFadeMask && (
                     <>
-                      <radialGradient id={maskGradId} cx="50%" cy="46%" r="64%">
+                      <radialGradient id={maskGradId} cx="50%" cy="46%" r="68%">
                         <stop offset="0%" stopColor="#ffffff" stopOpacity="1" />
-                        <stop offset="68%" stopColor="#ffffff" stopOpacity="0.82" />
-                        <stop offset="100%" stopColor="#ffffff" stopOpacity="0.18" />
+                        <stop offset="72%" stopColor="#ffffff" stopOpacity="0.88" />
+                        <stop offset="100%" stopColor="#ffffff" stopOpacity="0.28" />
                       </radialGradient>
                       <mask id={maskId}>
                         <rect width={width} height={height} fill={`url(#${maskGradId})`} />

@@ -1,6 +1,6 @@
 # PROGRESS — Waka-TRACE
 
-Cập nhật: 2026-12-01 · **Nâng cấp 14 Pattern kiểu `patterncraft.fun`, 2 Theme mới (`mesh`, `blueprint`) & Bộ tùy chỉnh nền chuyên sâu**, chưa commit/push.
+Cập nhật: 2026-12-03 · **Hoàn thiện 18 Themes (thêm GitHub & 7 theme VS Code Workbench), tinh chỉnh 14 Background Pattern sắc nét & Đồng bộ toàn bộ tài liệu Markdown / Wiki**, chưa commit/push.
 
 ## Đang làm
 
@@ -23,7 +23,7 @@ Cập nhật: 2026-12-01 · **Nâng cấp 14 Pattern kiểu `patterncraft.fun`, 
   - Thêm [ci.yml](../.github/workflows/ci.yml) với 3 job song song (`quality`: kiểm tra `.env` / lộ `waka_` API key, `pnpm lint`, `pnpm typecheck`, `pnpm test`, `python3 scripts/check-doc-links.py`; `build`: `pnpm build` Vercel + `pnpm exec opennextjs-cloudflare build` Cloudflare Workers; `audit`: `pnpm audit --prod --audit-level=high`).
   - Thêm [dependabot.yml](../.github/dependabot.yml), [PULL_REQUEST_TEMPLATE.md](../.github/PULL_REQUEST_TEMPLATE.md), [bug_report.yml](../.github/ISSUE_TEMPLATE/bug_report.yml), [theme_request.yml](../.github/ISSUE_TEMPLATE/theme_request.yml), và gắn badge CI/MIT lên [README.md](../README.md).
 - **Nâng cấp tài liệu Wiki (`wiki/Home.md`):**
-  - Viết lại toàn bộ [wiki/Home.md](../wiki/Home.md) theo chuẩn single-page đầy đủ tương đồng `Discord-PULSE` và `Spotify-SPARK` (15 mục lục có neo `[↑ Back to contents](#contents)`, ảnh preview trực quan 10 theme Sáng/Tối + Notice states + 6 `chart_style` + `lang_icon=svg` + 14 PatternCraft `pattern` + 6 `border` + 5 `font`, danh sách 31 IDE & 57 ngôn ngữ `thesvg`, hướng dẫn `Public API vs. server-only owner API key`, header cache Camo/Redis chính xác, Troubleshooting & Development), đồng thời đồng bộ sang bản clone scratch của `Waka-TRACE.wiki`.
+  - Viết lại toàn bộ [wiki/Home.md](../wiki/Home.md) theo chuẩn single-page đầy đủ tương đồng `Discord-PULSE` và `Spotify-SPARK` (15 mục lục có neo `[↑ Back to contents](#contents)`, ảnh preview trực quan 18 theme Sáng/Tối + Notice states + 6 `chart_style` + `lang_icon=svg` + 14 PatternCraft `pattern` + 6 `border` + 5 `font`, danh sách 31 IDE & 57 ngôn ngữ `thesvg`, hướng dẫn `Public API vs. server-only owner API key`, header cache Camo/Redis chính xác, Troubleshooting & Development).
 - **Tái thiết kế kiến trúc 5 theme (`bento`, `glass`, `neon`, `mesh`, `blueprint`) — 2026-12-03:**
   - Tách biệt rõ bố cục giữa các theme thay vì dùng chung một form: `bento` (asymmetric hero `1.55fr 1fr` + sub-tiles + split footer pills), `glass` (split-pane frosted sidebar 3 số liệu bên cạnh Languages + icon well kính nổi), `neon` (HUD telemetry console với top beam gradient, corner reticles, eyebrow LIVE TELEMETRY & vertical accent readout), `mesh` (hero `32px` Total Coded đặt trực tiếp trên 4-corner mesh wash + 1 sheet nổi gộp Languages/Projects), `blueprint` (title-block kỹ thuật 2 tầng `DWG WT-01`, bảng số liệu liền mạch 1px `01 TOTAL / 02 DAILY AVG / 03 PEAK DAY`, khung `[FIG. 01]` & stamp `REV 1.0`).
   - Cập nhật `THEME_BLURBS` trong [CardStudio.tsx](../src/components/studio/CardStudio.tsx), bảng gallery trong [README.md](../README.md) & [wiki/Home.md](../wiki/Home.md), bổ sung regression test trong [themes.test.tsx](../tests/themes.test.tsx) và sinh lại 56 SVG mẫu.
@@ -33,15 +33,28 @@ Cập nhật: 2026-12-01 · **Nâng cấp 14 Pattern kiểu `patterncraft.fun`, 
   - [glass.tsx](../src/card/themes/glass.tsx) & [neon.tsx](../src/card/themes/neon.tsx): tắt glow/orb mặc định khi `bg=transparent`.
   - [bento.tsx](../src/card/themes/bento.tsx) & [wave.tsx](../src/card/themes/wave.tsx): áp dụng `accent` cho range pill của Bento, dùng `effectiveMode` trong fallback Wave, đồng bộ giới hạn tiêu đề `60` ký tự cho tất cả theme có header title.
   - [CardStudio.tsx](../src/components/studio/CardStudio.tsx): ẩn ô `Card title` khi chọn `badge` và giữ nguyên cấu hình `chart_style` / `pattern` / `hide_*` khi chuyển qua lại giữa các theme.
+- **Chuẩn hóa môi trường AI Studio / Node.js 22 & Xác minh tương tác trình duyệt — 2026-12-03:**
+  - Cập nhật [package.json](../package.json) (`engines.node: ">=22.0.0"`, script `dev`/`start` bind `-p 3000 -H 0.0.0.0`) và [next.config.ts](../next.config.ts) (`output: "standalone"`, `allowedDevOrigins` cho phép tải `/_next/static/chunks/*.js` từ cross-site preview iframe `*.run.app` mà không bị Next.js 16 chặn `403 Forbidden`), đồng thời cài đặt đầy đủ `node_modules`.
+  - Cập nhật `<img src>` chế độ `SVG URL` trong [CardStudio.tsx](../src/components/studio/CardStudio.tsx) dùng đường dẫn tương đối `/api/...` để ảnh preview SVG trong Studio luôn tải trực tiếp từ origin hiện hành của server, giữ nguyên URL tuyệt đối cho các đoạn mã nhúng (`Markdown`, `HTML`, `Picture`, `Live iframe`, `SVG URL`, `JSON`).
+  - Xác minh trực quan và tương tác trên trình duyệt thực tế (`http://localhost:3000`): chọn theme, đổi pattern/chart/màu, bật/tắt `Live API` / `Sample Data`, chuyển qua lại `Card` / `SVG URL` và các tab embed đều hoạt động mượt với 0 lỗi console.
+- **Tinh chỉnh toàn bộ 14 Background Pattern & Bổ sung 8 Theme GitHub / VS Code (Tổng 18 Themes) — 2026-12-03:**
+  - Nâng cấp độ sắc nét hình học của toàn bộ **14 Background pattern** trong [layers.tsx](../src/card/styles/layers.tsx), [styles/index.ts](../src/card/styles/index.ts) và thumbnail preview trong [PatternControl.tsx](../src/components/studio/PatternControl.tsx): `dots` (ma trận chấm so le kép), `grid` & `grid_glow` (lưới căn tâm `0.5px` + nút giao điểm), `blueprint` (lưới CAD 2 tầng + tâm ngắm crosshair), `crosshatch` (lưới nét đứt phụ + crosshair), `diagonal` (sọc chéo chính + sọc đứt phụ), `hex` (tổ ong lục giác liền mạch `28x48` có tâm node), `circuit` (mạch PCB vát góc 45° + lỗ via rỗng), `waves` (dải sóng bậc 3 kép), cùng các lớp ánh sáng đa tâm (`aurora`, `spotlight`, `horizon`, `mesh`) và tự động nhuộm màu accent cho các pattern kỹ thuật (`grid_glow`, `blueprint`, `crosshatch`, `hex`, `circuit`, `waves`).
+  - Chuyển nền các khung con (`surfaceSoft`) sang bán trong suốt (`rgba(...)`) khi bật `pattern !== "none"` trên các theme nhiều lớp (`bento`, `neon`, `github` và 7 theme VS Code) để họa tiết nền hiển thị xuyên suốt toàn bộ thẻ.
+  - Thêm **8 theme mới** quen thuộc với lập trình viên (tổng cộng **18 themes**):
+    - [github.tsx](../src/card/themes/github.tsx) (`theme=github`): Giao diện GitHub Primer Repository Card với header `user / wakatime-stats`, huy hiệu `Public`, dải 5 ô vuông đóng góp (`contribution heatmap`), bảng đếm Primer 1px và màu chuẩn GitHub Dark (`#0d1117`/`#161b22`/`#58a6ff`) & Light (`#ffffff`/`#f6f8fa`/`#0969da`).
+    - [vscode-themes.tsx](../src/card/themes/vscode-themes.tsx): Bộ khung VS Code Workbench (`.wt-vscode-workbench`) với thanh tab editor có viền active phía trên, thanh breadcrumb (`user › Theme › file.ts`), ô KPI kiểu token cú pháp (`const totalTime`, `let dailyAverage`, `export peakDay`), đếm `[N modules]` và thanh trạng thái đáy (`main*`) cho 7 bảng màu chuẩn: `tokyo_night` (Tokyo Night & Day), `dracula` (Dracula & Alucard), `catppuccin` (Catppuccin Mocha & Latte), `nord` (Nord Polar Night & Snow Storm), `gruvbox` (Gruvbox Dark & Light), `monokai` (Monokai Pro), và `one_dark` (One Dark Pro & One Light).
+  - Bổ sung bộ preset màu nền, màu nhấn (`accent`), màu pattern và gradient tương ứng trong [CardStudio.tsx](../src/components/studio/CardStudio.tsx), [PatternControl.tsx](../src/components/studio/PatternControl.tsx), [GradientControl.tsx](../src/components/studio/GradientControl.tsx), căn chỉnh `.previewStage > *` (`max-width: 100%; height: auto`) trong [CardStudio.module.css](../src/components/studio/CardStudio.module.css), cập nhật test và sinh lại **72 SVG mẫu** trong `public/examples/`.
+- **Cập nhật đồng bộ toàn bộ tài liệu Markdown & Wiki — 2026-12-03:**
+  - Cập nhật [README.md](../README.md), [wiki/Home.md](../wiki/Home.md), [docs/PROJECT.md](PROJECT.md), [docs/THEME-CONTRACT.md](THEME-CONTRACT.md), [docs/superpowers/specs/2026-12-01-waka-trace-design.md](superpowers/specs/2026-12-01-waka-trace-design.md) và [AGENTS.md](../AGENTS.md) để phản ánh đầy đủ 18 themes (kèm bảng ảnh preview Dark/Light cho `github`, `tokyo_night`, `dracula`, `catppuccin`, `nord`, `gruvbox`, `monokai`, `one_dark`), 14 PatternCraft patterns đã tinh chỉnh, quy tắc nền khung con bán trong suốt khi bật pattern, và bộ 72 SVG mẫu offline.
 
 ## Trạng thái xác minh hiện tại
 
-- `pnpm.cmd --dir d:\Coding\profileLienThuan04\Waka-TRACE examples`: exit 0, sinh **56 SVG offline** vào `public/examples/`.
-- `pnpm.cmd --dir d:\Coding\profileLienThuan04\Waka-TRACE lint`: exit 0 (0 lỗi, 0 cảnh báo).
-- `pnpm.cmd --dir d:\Coding\profileLienThuan04\Waka-TRACE typecheck`: exit 0 (0 lỗi).
-- `pnpm.cmd --dir d:\Coding\profileLienThuan04\Waka-TRACE test --maxWorkers=1`: **15/15 files, 88/88 tests pass**.
-- `python d:\Coding\profileLienThuan04\Waka-TRACE\scripts\check-doc-links.py`: **Checked 110 local paths/anchors; 0/10 remote pages; 0 deployment placeholders; 0 errors**.
-- `pnpm.cmd --dir d:\Coding\profileLienThuan04\Waka-TRACE build`: exit 0 (`/` Dynamic, `/_not-found` Static, `/api/[username]` Dynamic, `/api/[username]/stats` Dynamic, `/icon.svg` Static, `/live/[username]` Dynamic).
+- `npm run examples`: exit 0, sinh **72 SVG offline** vào `public/examples/`.
+- `npm run lint`: exit 0 (0 lỗi, 0 cảnh báo).
+- `npm run typecheck`: exit 0 (0 lỗi).
+- `npx vitest run`: **15/15 files, 112/112 tests pass**.
+- `python3 scripts/check-doc-links.py`: **Checked 134 local paths/anchors; 0/10 remote pages; 0 deployment placeholders; 0 errors**.
+- `npm run build`: exit 0 (`/` Dynamic, `/_not-found` Static, `/api/[username]` Dynamic, `/api/[username]/stats` Dynamic, `/icon.svg` Static, `/live/[username]` Dynamic).
 
 ## Bước tiếp theo
 

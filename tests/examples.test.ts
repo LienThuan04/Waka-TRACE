@@ -11,7 +11,7 @@ describe("offline example generator", () => {
     const first = generateAllExamples();
     const second = generateAllExamples();
 
-    expect(first.entries.length).toBe(56);
+    expect(first.entries.length).toBe(72);
     expect(first.manifest).toEqual(second.manifest);
 
     for (const entry of first.entries) {

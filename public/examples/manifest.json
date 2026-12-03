@@ -1,5 +1,5 @@
 {
-  "count": 56,
+  "count": 72,
   "entries": [
     {
       "relPath": "badge-dark.svg",
@@ -62,6 +62,26 @@
       "sha256": "3cfa18c6113f72f7f2e4cdb1b8282378043da42c6bbcd9a63119de8feef275eb"
     },
     {
+      "relPath": "catppuccin-dark.svg",
+      "label": "catppuccin · dark",
+      "theme": "catppuccin",
+      "mode": "dark",
+      "width": 480,
+      "height": 402,
+      "bytes": 14870,
+      "sha256": "e6c85317d0494db48879a644e6f193505560665924b2f6c44784276e1eafc697"
+    },
+    {
+      "relPath": "catppuccin-light.svg",
+      "label": "catppuccin · light",
+      "theme": "catppuccin",
+      "mode": "light",
+      "width": 480,
+      "height": 402,
+      "bytes": 14873,
+      "sha256": "88dbd31e8e2237252024909e01b2217639ff5475c067b425ae1ff4f0c9c8b444"
+    },
+    {
       "relPath": "compact-dark.svg",
       "label": "compact · dark",
       "theme": "compact",
@@ -80,6 +100,26 @@
       "height": 100,
       "bytes": 7960,
       "sha256": "a67838e3c6bf0cdee8129ade3d2462103f009afd107660b00e1208b3c098cb91"
+    },
+    {
+      "relPath": "dracula-dark.svg",
+      "label": "dracula · dark",
+      "theme": "dracula",
+      "mode": "dark",
+      "width": 480,
+      "height": 402,
+      "bytes": 14868,
+      "sha256": "80e71155223915b3da3dce4353539c22d7de95c5adf2f3dc7c08667a32e31219"
+    },
+    {
+      "relPath": "dracula-light.svg",
+      "label": "dracula · light",
+      "theme": "dracula",
+      "mode": "light",
+      "width": 480,
+      "height": 402,
+      "bytes": 14871,
+      "sha256": "bb613bf03428a9952e0c1657e2afcf2cfccc200aa211ab3fd6de7eef814e4875"
     },
     {
       "relPath": "editorial-dark.svg",
@@ -132,6 +172,26 @@
       "sha256": "11df3b8813ee719b02760717e3030082058e7083c08481ca072389577a29e942"
     },
     {
+      "relPath": "github-dark.svg",
+      "label": "github · dark",
+      "theme": "github",
+      "mode": "dark",
+      "width": 480,
+      "height": 394,
+      "bytes": 15036,
+      "sha256": "fb694c54bb34582f03c8a91df3e942be1ba20aa70c5ce0d7aa55a76c0c5c2c09"
+    },
+    {
+      "relPath": "github-light.svg",
+      "label": "github · light",
+      "theme": "github",
+      "mode": "light",
+      "width": 480,
+      "height": 394,
+      "bytes": 15044,
+      "sha256": "c6da6554ddb63b32f68ce618f6c85ff9a5bee2b2fa624e0201801d70e4e7dcf5"
+    },
+    {
       "relPath": "glass-dark.svg",
       "label": "glass · dark",
       "theme": "glass",
@@ -152,6 +212,26 @@
       "sha256": "7e755b033d09f9de6c27c62884594941e6e465ad7051cbef9fc32752f3b53bf6"
     },
     {
+      "relPath": "gruvbox-dark.svg",
+      "label": "gruvbox · dark",
+      "theme": "gruvbox",
+      "mode": "dark",
+      "width": 480,
+      "height": 402,
+      "bytes": 14858,
+      "sha256": "7c0c357c464539d319b934686078f5ddb06cb50b453aae3059d601286bbc84ae"
+    },
+    {
+      "relPath": "gruvbox-light.svg",
+      "label": "gruvbox · light",
+      "theme": "gruvbox",
+      "mode": "light",
+      "width": 480,
+      "height": 402,
+      "bytes": 14856,
+      "sha256": "f71626e6b29bef0b097f5c62aa09ced8eeecc161624f1ee548433e71fbededff"
+    },
+    {
       "relPath": "mesh-dark.svg",
       "label": "mesh · dark",
       "theme": "mesh",
@@ -168,8 +248,28 @@
       "mode": "light",
       "width": 460,
       "height": 404,
-      "bytes": 14352,
-      "sha256": "b2eed6a8e9508082dd996a7dd1c8a58f8b671f4b99ff4857a49dcbcda54ca47c"
+      "bytes": 14350,
+      "sha256": "6b3d62f77af7ed63e802b6d9ac5bfec3290d5f4733e6b314fe6613b040009982"
+    },
+    {
+      "relPath": "monokai-dark.svg",
+      "label": "monokai · dark",
+      "theme": "monokai",
+      "mode": "dark",
+      "width": 480,
+      "height": 402,
+      "bytes": 14865,
+      "sha256": "22e92465e3b4c9b2ae7d5b2871b04114ce81a5aab17b853627b4e12c858919e8"
+    },
+    {
+      "relPath": "monokai-light.svg",
+      "label": "monokai · light",
+      "theme": "monokai",
+      "mode": "light",
+      "width": 480,
+      "height": 402,
+      "bytes": 14868,
+      "sha256": "5249647c242e2735ebd063300ecaec7c0441789f2f7e2e0683efa3862f61d205"
     },
     {
       "relPath": "neon-dark.svg",
@@ -190,6 +290,46 @@
       "height": 392,
       "bytes": 15922,
       "sha256": "a9afbd85c0d45a1201732998fd89cd64d1ba5e8345b5bf578e6c1b93a7b57347"
+    },
+    {
+      "relPath": "nord-dark.svg",
+      "label": "nord · dark",
+      "theme": "nord",
+      "mode": "dark",
+      "width": 480,
+      "height": 402,
+      "bytes": 14857,
+      "sha256": "539e9301b5356fdb2fab26d92cf6ee0214f96012a4879016221a4b2141f0a5bb"
+    },
+    {
+      "relPath": "nord-light.svg",
+      "label": "nord · light",
+      "theme": "nord",
+      "mode": "light",
+      "width": 480,
+      "height": 402,
+      "bytes": 14860,
+      "sha256": "acde2467e4f95d917ef4f476b65fcfb4b0930033ad19ad88273334a0cdd05065"
+    },
+    {
+      "relPath": "one_dark-dark.svg",
+      "label": "one_dark · dark",
+      "theme": "one_dark",
+      "mode": "dark",
+      "width": 480,
+      "height": 402,
+      "bytes": 14867,
+      "sha256": "9854b58520b3e4174e90db879fbbe763b802c052e2ad11f0ce6b0dfca3d9572f"
+    },
+    {
+      "relPath": "one_dark-light.svg",
+      "label": "one_dark · light",
+      "theme": "one_dark",
+      "mode": "light",
+      "width": 480,
+      "height": 402,
+      "bytes": 14875,
+      "sha256": "812a09d5b786bedf55eaa11dfbaa0438957dec76f2b6d8cb3e8c1c5b392dadd3"
     },
     {
       "relPath": "styles/border-accent.svg",
@@ -229,7 +369,7 @@
       "width": 460,
       "height": 364,
       "bytes": 15171,
-      "sha256": "0083729d19e228671570fc4dae039d223c6995ded7018bb642d4a179a3479c58"
+      "sha256": "a7e8118b5d6a4a47de85e77fb6823f3109b7ed6bc296e1eb960035e72ac3c80d"
     },
     {
       "relPath": "styles/border-none.svg",
@@ -378,8 +518,8 @@
       "mode": "dark",
       "width": 460,
       "height": 364,
-      "bytes": 14762,
-      "sha256": "7cf7eec51507952510f38aad77ebfdc33cdb7cbd2b607abbd6451e656c1f98dc"
+      "bytes": 14787,
+      "sha256": "589994b0a9d43241f807a5eb003eea615b9399245d2cccfeff0088c1cd5f083d"
     },
     {
       "relPath": "styles/pattern-blueprint.svg",
@@ -388,8 +528,8 @@
       "mode": "dark",
       "width": 460,
       "height": 364,
-      "bytes": 15768,
-      "sha256": "42e99211a94713af0e1bb799ad7c97ef0b66c188ee67c95f54a80613e92c8a77"
+      "bytes": 15926,
+      "sha256": "327aa1320811d2c2eb2ded1f6fc2e591d258a040a4d6f4a71d2cb915fa182952"
     },
     {
       "relPath": "styles/pattern-circuit.svg",
@@ -398,8 +538,8 @@
       "mode": "dark",
       "width": 460,
       "height": 364,
-      "bytes": 16095,
-      "sha256": "dabc31b387a15a7fe46bc5341d6b2eadad29263a3d3dd28c5de014d5a80eef6e"
+      "bytes": 16270,
+      "sha256": "b2ea291cdb56fca70924ca1e2a115304249346f5e6fb32e6537e07f9eaf9bff4"
     },
     {
       "relPath": "styles/pattern-crosshatch.svg",
@@ -408,8 +548,8 @@
       "mode": "dark",
       "width": 460,
       "height": 364,
-      "bytes": 15132,
-      "sha256": "4ae913bd4219b61399a9a574dafdf66f04d7139c806db13037bc1064734b1aeb"
+      "bytes": 15353,
+      "sha256": "d048636e43cd39a2366086e47af0da51b3af293445983178833802f74320add2"
     },
     {
       "relPath": "styles/pattern-diagonal.svg",
@@ -418,8 +558,8 @@
       "mode": "dark",
       "width": 460,
       "height": 364,
-      "bytes": 15126,
-      "sha256": "af0d86d989ccd09a2e00cee38353f6de9f5bcfee9a7bf30118257b184deaac0b"
+      "bytes": 15257,
+      "sha256": "86a0941148a032e321aa0b52b46d4bdca5e837d3e3ae77a953e702d90b1606ee"
     },
     {
       "relPath": "styles/pattern-dots.svg",
@@ -428,8 +568,8 @@
       "mode": "dark",
       "width": 460,
       "height": 364,
-      "bytes": 15555,
-      "sha256": "6a739faad8b44747b6ab4e971e65f3afec5191eb97f46852f74a62a319abd12d"
+      "bytes": 15630,
+      "sha256": "210f3f4efbb34d11e793debcb86c4578d1693cb8634ab28663a1457923392931"
     },
     {
       "relPath": "styles/pattern-grid_glow.svg",
@@ -438,8 +578,8 @@
       "mode": "dark",
       "width": 460,
       "height": 364,
-      "bytes": 15632,
-      "sha256": "247f19da929aabc3f649eeb8b1503f4c297f4a474c13f0c145905141f20ada1d"
+      "bytes": 15813,
+      "sha256": "3cfa9528edb47788caec5d75fa30956163f9d4cea8de1e52474b78ec4f9e66c2"
     },
     {
       "relPath": "styles/pattern-grid.svg",
@@ -448,8 +588,8 @@
       "mode": "dark",
       "width": 460,
       "height": 364,
-      "bytes": 15569,
-      "sha256": "71e0609db6ea67d691fde31f787f253f892791800ed3b5f5c11182d7c124871e"
+      "bytes": 15666,
+      "sha256": "4b1170cfc017968852554e50374a76fcaa5aca7e7b06d480982bc2b755939bd5"
     },
     {
       "relPath": "styles/pattern-hex.svg",
@@ -458,8 +598,8 @@
       "mode": "dark",
       "width": 460,
       "height": 364,
-      "bytes": 15604,
-      "sha256": "a929a5942130e4a156ebde912a81bb16083a56a86acfe81f85e42df235ba7324"
+      "bytes": 15868,
+      "sha256": "b2284b07034699451d88be2259f9a37814cab358acc5b586270c51eea3fa92e5"
     },
     {
       "relPath": "styles/pattern-horizon.svg",
@@ -468,8 +608,8 @@
       "mode": "dark",
       "width": 460,
       "height": 364,
-      "bytes": 14696,
-      "sha256": "88e42e6ef8d23a2bc0eb4ed042c2c29085efd610b560a2151d54623bc2dc43d8"
+      "bytes": 14783,
+      "sha256": "a0e5df181a8c748a026cbb7c6d2b7c9e7cc01097bafecab822cf8f33f409945e"
     },
     {
       "relPath": "styles/pattern-mesh.svg",
@@ -478,8 +618,8 @@
       "mode": "dark",
       "width": 460,
       "height": 364,
-      "bytes": 14836,
-      "sha256": "15d43977438533c6b49dbac8d96089452ecae09ddc1e9b7d9b4dfd70b6fd68af"
+      "bytes": 14832,
+      "sha256": "591dfd2cbd1c2a0ddb47d4d26db062430b238f8de6ce39e0354e43a4ee84ce2a"
     },
     {
       "relPath": "styles/pattern-none.svg",
@@ -498,8 +638,8 @@
       "mode": "dark",
       "width": 460,
       "height": 364,
-      "bytes": 14701,
-      "sha256": "b5782f9165090d0703a8ea17abf030d24eb89640856ddb1c2e4bd2e9dfaec4c8"
+      "bytes": 14788,
+      "sha256": "86a8d579dcff1f0c9b4040f1dd0addce73c3ba8add7ffee83434ac897b09c8e4"
     },
     {
       "relPath": "styles/pattern-waves.svg",
@@ -508,8 +648,8 @@
       "mode": "dark",
       "width": 460,
       "height": 364,
-      "bytes": 15208,
-      "sha256": "ef178537e2a9dd77f910d8871c6689b6fad1a8f7a8e1c2b921d6963801fb13e1"
+      "bytes": 15259,
+      "sha256": "d8c2fed3c24162fc74d55e6b6fef2b6a49b61af39777839224cbfca04227cf08"
     },
     {
       "relPath": "terminal-dark.svg",
@@ -530,6 +670,26 @@
       "height": 330,
       "bytes": 13635,
       "sha256": "4f4b09d9fe80b665b5fd85a7c3e93cc71d4d9088ea829ff09d13e360d7b930f1"
+    },
+    {
+      "relPath": "tokyo_night-dark.svg",
+      "label": "tokyo_night · dark",
+      "theme": "tokyo_night",
+      "mode": "dark",
+      "width": 480,
+      "height": 402,
+      "bytes": 14875,
+      "sha256": "c03ffedaba94217af854d873587875930042516484788dceba23006a6e1e75a3"
+    },
+    {
+      "relPath": "tokyo_night-light.svg",
+      "label": "tokyo_night · light",
+      "theme": "tokyo_night",
+      "mode": "light",
+      "width": 480,
+      "height": 402,
+      "bytes": 14878,
+      "sha256": "c5befc6bb58d60fbf35a2f4570bd5e02d7ccbaf8b0f57610508b051a685db7fb"
     },
     {
       "relPath": "wave-dark.svg",

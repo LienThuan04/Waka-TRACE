@@ -42,10 +42,11 @@ function getBentoPalette(options: WakaCardOptions): EditorialPalette {
     options.gradient,
     options.gradient_angle,
   );
+  const useTranslucentTiles = Boolean(options.bg) || options.pattern !== "none";
   if (effective === "light") {
     return {
       surface,
-      surfaceSoft: options.bg ? "rgba(255, 255, 255, 0.88)" : "#ffffff",
+      surfaceSoft: useTranslucentTiles ? "rgba(255, 255, 255, 0.72)" : "#ffffff",
       ink: "#292827",
       inkMute: "#64615e",
       inkFaint: "#8a8682",
@@ -58,7 +59,7 @@ function getBentoPalette(options: WakaCardOptions): EditorialPalette {
   }
   return {
     surface,
-    surfaceSoft: options.bg ? "rgba(13, 17, 23, 0.74)" : "#0d1117",
+    surfaceSoft: useTranslucentTiles ? "rgba(13, 17, 23, 0.56)" : "#0d1117",
     ink: "#f0f6fc",
     inkMute: "#a2aab3",
     inkFaint: "#8a929b",

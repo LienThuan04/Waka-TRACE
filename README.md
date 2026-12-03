@@ -5,7 +5,7 @@
 [![CI](https://github.com/LienThuan04/Waka-TRACE/actions/workflows/ci.yml/badge.svg)](https://github.com/LienThuan04/Waka-TRACE/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-1b1938.svg)](LICENSE)
 
-**TRACE** is the Telemetry Render & Activity Coding Engine: coding activity cards for GitHub profile READMEs and a live auto-resizing embed for websites, maintained by [LianHarman(LienThuan04)](https://github.com/LienThuan04). Ten themes, 14 PatternCraft-inspired background patterns with full tint/opacity/scale customization, automatic WCAG contrast, and active IDE header badges powered by WakaTime or Wakapi.
+**TRACE** is the Telemetry Render & Activity Coding Engine: coding activity cards for GitHub profile READMEs and a live auto-resizing embed for websites, maintained by [LianHarman(LienThuan04)](https://github.com/LienThuan04). Eighteen themes (including GitHub Primer and iconic VS Code workbenches like Tokyo Night, Dracula, Catppuccin, Nord, Gruvbox, Monokai Pro, and One Dark Pro), 14 PatternCraft-inspired background patterns with full tint/opacity/scale customization, automatic WCAG contrast, and active IDE header badges powered by WakaTime or Wakapi.
 
 <p align="center">
   <img src="public/examples/editorial-dark.svg" width="46%" alt="Editorial dark WakaTime coding activity card" />
@@ -30,7 +30,7 @@ Show coding time, daily average, best day, top languages with GitHub Linguist co
 
 ## Theme gallery
 
-Every theme supports `dark` and `light` modes, deterministic height measurement (`measure()`), automatic WCAG text polarity switching when pairing custom dark/light backgrounds or gradients, and inline active IDE header marks (`IdeMark`). See the [dark & light previews](https://github.com/LienThuan04/Waka-TRACE/wiki#dark-and-light-previews), the [style axes, patterns & SVG icons guide](https://github.com/LienThuan04/Waka-TRACE/wiki#style-axes-patterns-and-icons), and the [offline example gallery](public/examples/index.html).
+Every theme supports `dark` and `light` modes, deterministic height measurement (`measure()`), automatic WCAG text polarity switching when pairing custom dark/light backgrounds or gradients, translucent inner surfaces when layering background patterns, and inline active IDE header marks (`IdeMark`). See the [dark & light previews](https://github.com/LienThuan04/Waka-TRACE/wiki#dark-and-light-previews), the [style axes, patterns & SVG icons guide](https://github.com/LienThuan04/Waka-TRACE/wiki#style-axes-patterns-and-icons), and the [offline example gallery](public/examples/index.html).
 
 | Theme | Preview |
 |---|---|
@@ -44,6 +44,14 @@ Every theme supports `dark` and `light` modes, deterministic height measurement 
 | `badge` · compact 32px shields pill | <img src="public/examples/badge-dark.svg" width="280" alt="Badge theme" /> |
 | `mesh` · hero typography over mesh wash | <img src="public/examples/mesh-dark.svg" width="380" alt="Mesh theme" /> |
 | `blueprint` · CAD title-block & spec sheet | <img src="public/examples/blueprint-dark.svg" width="380" alt="Blueprint theme" /> |
+| `github` · GitHub Primer repo & contribution strip | <img src="public/examples/github-dark.svg" width="380" alt="GitHub theme" /> |
+| `tokyo_night` · VS Code Tokyo Night workbench | <img src="public/examples/tokyo_night-dark.svg" width="380" alt="Tokyo Night theme" /> |
+| `dracula` · VS Code Dracula dark & Alucard | <img src="public/examples/dracula-dark.svg" width="380" alt="Dracula theme" /> |
+| `catppuccin` · Catppuccin Mocha & Latte workbench | <img src="public/examples/catppuccin-dark.svg" width="380" alt="Catppuccin theme" /> |
+| `nord` · Arctic Nord Polar & Snow Storm | <img src="public/examples/nord-dark.svg" width="380" alt="Nord theme" /> |
+| `gruvbox` · Retro Gruvbox warm groove editor | <img src="public/examples/gruvbox-dark.svg" width="380" alt="Gruvbox theme" /> |
+| `monokai` · Monokai Pro spectrum workbench | <img src="public/examples/monokai-dark.svg" width="380" alt="Monokai Pro theme" /> |
+| `one_dark` · Atom & VS Code One Dark Pro | <img src="public/examples/one_dark-dark.svg" width="380" alt="One Dark Pro theme" /> |
 | **Coming soon** · more themes in development | Have an idea? [Suggest a theme or feature](https://github.com/LienThuan04) |
 
 ## Options
@@ -55,7 +63,7 @@ All 34 snake_case parameters work on `/api/{username}` and `/live/{username}` wh
 
 | Parameter | Accepted values | Default | Effect |
 |---|---|---|---|
-| `theme` | `editorial`, `bento`, `terminal`, `glass`, `wave`, `compact`, `neon`, `badge`, `mesh`, `blueprint` | `editorial` | Card layout |
+| `theme` | `editorial`, `bento`, `terminal`, `glass`, `wave`, `compact`, `neon`, `badge`, `mesh`, `blueprint`, `github`, `tokyo_night`, `dracula`, `catppuccin`, `nord`, `gruvbox`, `monokai`, `one_dark` | `editorial` | Card layout |
 | `mode` | `dark`, `light` | `dark` | Base color polarity (overridden automatically when a custom `bg` or `gradient` luminance requires opposite ink contrast) |
 | `range` | `auto`, `last_7_days`, `last_30_days`, `last_6_months`, `last_year`, `all_time`, `today` | `auto` | Time range; `auto` reads the user's configured public default window (`/stats`). `today` requires server-side owner API key configuration and is hidden in Studio for non-owner users |
 | `source` | `wakatime`, `wakapi` | `wakatime` | Telemetry provider |
@@ -64,7 +72,7 @@ All 34 snake_case parameters work on `/api/{username}` and `/live/{username}` wh
 | `gradient` | 2–4 hex colors separated by `-` or `,` (e.g. `1b1938-3f2b96-0e3030`) | `[]` | Custom linear gradient stops used by `bg=gradient`, `border=gradient`, atmospheric patterns (`aurora`, `spotlight`, `horizon`, `mesh`, `grid_glow`), `glass`, and `mesh` |
 | `gradient_angle` | Number, `0–360` | `135` | Linear gradient angle in degrees |
 | `radius` | Number, `0–48` | `16` | Outer corner radius (`badge` caps at `16`) |
-| `width` | Number, `300–900` | `460` (`bento`/`terminal`/`blueprint` `480`) | Card width in px; `badge` auto-sizes from label text |
+| `width` | Number, `300–900` | `460` (`bento`/`terminal`/`blueprint`/`github` & VS Code themes `480`) | Card width in px; `badge` auto-sizes from label text |
 | `animated` | `true`, `false` | `true` | Enables CSS progress/shimmer/wave animations |
 | `chart_style` | `bar`, `stacked`, `blocks`, `pills`, `ring`, `dots` | `bar` | Top Languages chart visualization |
 | `lang_icon` | `dot`, `svg` | `dot` | Language marker style (`dot` uses Linguist colored dots; `svg` renders inline [`thesvg`](https://github.com/glincker/thesvg) logos when available and falls back to `dot` automatically) |

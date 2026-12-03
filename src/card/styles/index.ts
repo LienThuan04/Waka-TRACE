@@ -34,7 +34,12 @@ export function resolveGradientStops(
   if (options.gradient.length >= 2) {
     return options.gradient;
   }
-  return [palette.accent, DEFAULT_GRADIENT_STOPS[1], DEFAULT_GRADIENT_STOPS[2]];
+  const secondStop =
+    /^#[0-9a-f]{6}$/i.test(palette.pillBg) &&
+    palette.pillBg.toLowerCase() !== palette.accent.toLowerCase()
+      ? palette.pillBg
+      : DEFAULT_GRADIENT_STOPS[1];
+  return [palette.accent, secondStop, DEFAULT_GRADIENT_STOPS[2]];
 }
 
 export function hexToRgba(hex: string, alpha: number): string {
@@ -50,8 +55,8 @@ export function hexToRgba(hex: string, alpha: number): string {
 
 /** Scale 5–100 user opacity into a clean CSS wash alpha while keeping defaults balanced. */
 export function resolvePatternWashAlpha(opacityPct: number, baseFactor: number): number {
-  const normalized = Math.max(0.05, Math.min(1, opacityPct / 20));
-  return Math.min(0.85, Math.max(0.03, baseFactor * normalized));
+  const normalized = Math.max(0.05, Math.min(1.6, opacityPct / 20));
+  return Math.min(0.88, Math.max(0.04, baseFactor * normalized));
 }
 
 export interface ResolvedCardStyle {
@@ -111,44 +116,46 @@ export function cardStyle(
 
   const gradStops = resolveGradientStops(options, palette);
   const stop0 = options.pattern_color ?? gradStops[0] ?? "#c9b4fa";
-  const stop1 = gradStops[1] ?? "#3f2b96";
+  const stop1 = options.pattern_color ?? gradStops[1] ?? "#3f2b96";
   const stop2 = gradStops[gradStops.length - 1] ?? "#155555";
 
   if (options.pattern === "aurora") {
-    const a1 = hexToRgba(stop0, resolvePatternWashAlpha(options.pattern_opacity, 0.24));
-    const a2 = hexToRgba(stop1, resolvePatternWashAlpha(options.pattern_opacity, 0.16));
-    const a3 = hexToRgba(stop2, resolvePatternWashAlpha(options.pattern_opacity, 0.22));
+    const a1 = hexToRgba(stop0, resolvePatternWashAlpha(options.pattern_opacity, 0.32));
+    const a2 = hexToRgba(stop1, resolvePatternWashAlpha(options.pattern_opacity, 0.24));
+    const a3 = hexToRgba(stop2, resolvePatternWashAlpha(options.pattern_opacity, 0.28));
     cssRules.push(
-      `.wt-pt-aurora-wash { background: radial-gradient(circle at 18% 12%, ${a1}, transparent 46%), radial-gradient(circle at 52% 48%, ${a2}, transparent 54%), radial-gradient(circle at 86% 84%, ${a3}, transparent 48%); }`,
+      `.wt-pt-aurora-wash { background: radial-gradient(ellipse 80% 55% at 16% 10%, ${a1}, transparent 62%), radial-gradient(ellipse 75% 60% at 84% 22%, ${a2}, transparent 64%), radial-gradient(ellipse 85% 60% at 72% 92%, ${a3}, transparent 64%); }`,
     );
   } else if (options.pattern === "spotlight") {
-    const topBeam = hexToRgba(stop0, resolvePatternWashAlpha(options.pattern_opacity, 0.3));
-    const subGlow = hexToRgba(stop2, resolvePatternWashAlpha(options.pattern_opacity, 0.14));
+    const topBeam = hexToRgba(stop0, resolvePatternWashAlpha(options.pattern_opacity, 0.36));
+    const midHalo = hexToRgba(stop1, resolvePatternWashAlpha(options.pattern_opacity, 0.18));
+    const subGlow = hexToRgba(stop2, resolvePatternWashAlpha(options.pattern_opacity, 0.16));
     cssRules.push(
-      `.wt-pt-spotlight-wash { background: radial-gradient(ellipse 85% 58% at 50% -6%, ${topBeam}, transparent 68%), radial-gradient(circle at 50% 105%, ${subGlow}, transparent 55%); }`,
+      `.wt-pt-spotlight-wash { background: radial-gradient(ellipse 92% 62% at 50% -8%, ${topBeam}, transparent 70%), radial-gradient(ellipse 65% 45% at 50% 18%, ${midHalo}, transparent 68%), radial-gradient(circle at 50% 106%, ${subGlow}, transparent 58%); }`,
     );
   } else if (options.pattern === "horizon") {
-    const horizonRim = hexToRgba(stop0, resolvePatternWashAlpha(options.pattern_opacity, 0.34));
-    const upperMist = hexToRgba(stop2, resolvePatternWashAlpha(options.pattern_opacity, 0.14));
+    const horizonRim = hexToRgba(stop0, resolvePatternWashAlpha(options.pattern_opacity, 0.38));
+    const horizonCore = hexToRgba(stop1, resolvePatternWashAlpha(options.pattern_opacity, 0.22));
+    const upperMist = hexToRgba(stop2, resolvePatternWashAlpha(options.pattern_opacity, 0.16));
     cssRules.push(
-      `.wt-pt-horizon-wash { background: radial-gradient(ellipse 115% 65% at 50% 108%, ${horizonRim}, transparent 68%), radial-gradient(circle at 14% 12%, ${upperMist}, transparent 48%); }`,
+      `.wt-pt-horizon-wash { background: radial-gradient(ellipse 120% 68% at 50% 108%, ${horizonRim}, transparent 70%), radial-gradient(ellipse 80% 42% at 50% 96%, ${horizonCore}, transparent 64%), radial-gradient(circle at 16% 12%, ${upperMist}, transparent 52%); }`,
     );
   } else if (options.pattern === "mesh") {
-    const m1 = hexToRgba(stop0, resolvePatternWashAlpha(options.pattern_opacity, 0.28));
-    const m2 = hexToRgba(stop1, resolvePatternWashAlpha(options.pattern_opacity, 0.24));
-    const m3 = hexToRgba(stop2, resolvePatternWashAlpha(options.pattern_opacity, 0.26));
+    const m1 = hexToRgba(stop0, resolvePatternWashAlpha(options.pattern_opacity, 0.34));
+    const m2 = hexToRgba(stop1, resolvePatternWashAlpha(options.pattern_opacity, 0.28));
+    const m3 = hexToRgba(stop2, resolvePatternWashAlpha(options.pattern_opacity, 0.3));
     const m4 = hexToRgba(
       gradStops[Math.min(1, gradStops.length - 1)] ?? stop0,
-      resolvePatternWashAlpha(options.pattern_opacity, 0.18),
+      resolvePatternWashAlpha(options.pattern_opacity, 0.24),
     );
     cssRules.push(
-      `.wt-pt-mesh-wash { background: radial-gradient(circle at 12% 14%, ${m1}, transparent 48%), radial-gradient(circle at 88% 18%, ${m2}, transparent 46%), radial-gradient(circle at 82% 90%, ${m3}, transparent 50%), radial-gradient(circle at 16% 88%, ${m4}, transparent 46%); }`,
+      `.wt-pt-mesh-wash { background: radial-gradient(circle at 12% 14%, ${m1}, transparent 54%), radial-gradient(circle at 88% 16%, ${m2}, transparent 52%), radial-gradient(circle at 84% 88%, ${m3}, transparent 56%), radial-gradient(circle at 14% 86%, ${m4}, transparent 52%); }`,
     );
   } else if (options.pattern === "grid_glow") {
-    const g1 = hexToRgba(stop0, resolvePatternWashAlpha(options.pattern_opacity, 0.26));
-    const g2 = hexToRgba(stop2, resolvePatternWashAlpha(options.pattern_opacity, 0.16));
+    const g1 = hexToRgba(stop0, resolvePatternWashAlpha(options.pattern_opacity, 0.32));
+    const g2 = hexToRgba(stop2, resolvePatternWashAlpha(options.pattern_opacity, 0.22));
     cssRules.push(
-      `.wt-pt-grid_glow-wash { position: absolute; inset: 0; background: radial-gradient(circle 280px at 85% 15%, ${g1}, transparent 72%), radial-gradient(circle 220px at 14% 86%, ${g2}, transparent 72%); }`,
+      `.wt-pt-grid_glow-wash { position: absolute; inset: 0; background: radial-gradient(circle 300px at 84% 14%, ${g1}, transparent 74%), radial-gradient(circle 240px at 14% 86%, ${g2}, transparent 74%); }`,
     );
   }
 

@@ -4,7 +4,7 @@
 .wt-style-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
 .wt-style-border { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
 .wt-content-layer { position: relative; z-index: 2; }
-.wt-pt-horizon-wash { background: radial-gradient(ellipse 115% 65% at 50% 108%, rgba(201, 180, 250, 0.340), transparent 68%), radial-gradient(circle at 14% 12%, rgba(21, 85, 85, 0.140), transparent 48%); }
+.wt-pt-horizon-wash { background: radial-gradient(ellipse 120% 68% at 50% 108%, rgba(201, 180, 250, 0.380), transparent 70%), radial-gradient(ellipse 80% 42% at 50% 96%, rgba(21, 85, 85, 0.220), transparent 64%), radial-gradient(circle at 16% 12%, rgba(21, 85, 85, 0.160), transparent 52%); }
 
 @keyframes wtGrow {
   from { transform: scaleX(0); transform-origin: left center; }

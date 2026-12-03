@@ -46,3 +46,9 @@ pnpm-debug.log*
 .open-next
 .wrangler
 .dev.var*
+
+# local studio / test artifacts
+/.aistudio
+/.playwright-cli
+/bun.lock
+/metadata.json

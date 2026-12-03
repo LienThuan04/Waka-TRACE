@@ -1,8 +1,8 @@
 # Waka-TRACE — Telemetry Render & Activity Coding Engine (Coding Activity Card & Card Studio)
 
 - Repo: `github.com/LienThuan04/Waka-TRACE` (branch **`main`**), phát triển và duy trì bởi `LianHarman(LienThuan04)`. Giấy phép: `LICENSE` (MIT).
-- Trạng thái hiện tại: **Đã hoàn thiện Pha 0–5** (UI Studio, 8 themes, 4 style axes, active IDE logo, gating phạm vi API key chủ host, 42 SVG mẫu offline, tài liệu README / Wiki / Cloudflare Deploy Guide). Chưa commit/push khi chưa được người dùng yêu cầu.
-- Stack (đồng bộ với `Discord-PULSE`): Next.js `16.4.6` (App Router, `src/`), React `19.3.1`, TypeScript `6.0.3` (strict), Zod `4.6.7`, CSS Modules + CSS variables (không Tailwind, không UI kit), Vitest `4.1.12`, ESLint `9.39.5` flat config, `pnpm@12.21.0`, Node `24.x`. Sẵn sàng dual deploy lên Vercel và Cloudflare Workers (`@opennextjs/cloudflare` + `wrangler`).
+- Trạng thái hiện tại: **Đã hoàn thiện Pha 0–5 & mở rộng lên 18 Themes + 14 PatternCraft Patterns** (UI Studio, 18 themes bao gồm GitHub Primer & 7 theme VS Code Workbench, 14 background patterns sắc nét, 31 logo IDE hoạt động & 57 logo ngôn ngữ `thesvg`, gating phạm vi API key chủ host, 72 SVG mẫu offline, 112 unit tests, tài liệu README / Wiki / Cloudflare Deploy Guide). Chưa commit/push khi chưa được người dùng yêu cầu.
+- Stack (đồng bộ với `Discord-PULSE`): Next.js `16.4.6` (App Router, `src/`), React `19.3.1`, TypeScript `6.0.3` (strict), Zod `4.6.7`, CSS Modules + CSS variables (không Tailwind, không UI kit), Vitest `5.1.2`, ESLint `9.39.5` flat config, `pnpm@12.21.0`, Node `>=22.0.0` (`24.x`). Sẵn sàng dual deploy lên Vercel và Cloudflare Workers (`@opennextjs/cloudflare` + `wrangler`).
 
 ## Hệ sinh thái 3 card Live Presence
 
@@ -16,7 +16,7 @@
 
 | Route | Mục đích |
 |---|---|
-| `/` | **Card Studio** theo hệ thiết kế 3 canvas (`docs/DESIGN.md`): ô username & display name mặc định trống (không cần xóa trước khi nhập), tự ẩn `today` nếu không phải chủ host có `WAKATIME_API_KEY`, chọn 8 themes + 4 style axes + `ColorControl` + `GradientControl`, preview React/SVG, copy Markdown/HTML/Picture/iframe/SVG/JSON. |
+| `/` | **Card Studio** theo hệ thiết kế 3 canvas (`docs/DESIGN.md`): ô username & display name mặc định trống (không cần xóa trước khi nhập), tự ẩn `today` nếu không phải chủ host có `WAKATIME_API_KEY`, chọn 18 themes + 14 PatternCraft patterns (`PatternControl`) + `ColorControl` + `GradientControl`, preview React/SVG, copy Markdown/HTML/Picture/iframe/SVG/JSON. |
 | `/api/[username]` | Render card **SVG** tự chứa 100% (`image/svg+xml; charset=utf-8`, luôn HTTP `200` kể cả khi profile private/compiling/empty/not_found). Logo header tự nhận diện IDE đang hoạt động qua `IdeMark` (`src/card/parts/ide-icons.tsx`, dùng icon inline tree-shaken từ gói `thesvg`), không fetch ảnh ngoài lúc render. |
 | `/api/[username]/stats` | JSON stats đã chuẩn hóa (CORS `*`) dùng cho Studio, `/live/[username]` và các trang Portfolio ngoài. |
 | `/live/[username]` | Render **Live card** cho website/iframe; gửi chiều cao qua `postMessage({ type: "wt:height", height })`. |
@@ -24,9 +24,9 @@
 
 ## Themes & Style Axes (34 query params)
 
-- **10 themes** (đều hỗ trợ `mode=dark|light`, tự đổi tương phản WCAG khi chọn nền/gradient sáng/tối, và `measure()` tất định): `editorial` (mặc định), `bento`, `terminal`, `glass`, `wave`, `compact`, `neon`, `badge`, `mesh`, `blueprint`.
+- **18 themes** (đều hỗ trợ `mode=dark|light`, tự đổi tương phản WCAG khi chọn nền/gradient sáng/tối, nền khung con bán trong suốt khi bật `pattern !== "none"`, và `measure()` tất định): `editorial` (mặc định), `bento`, `terminal`, `glass`, `wave`, `compact`, `neon`, `badge`, `mesh`, `blueprint`, `github`, `tokyo_night`, `dracula`, `catppuccin`, `nord`, `gruvbox`, `monokai`, `one_dark`.
 - **Style axes, PatternCraft patterns & Icon ngôn ngữ**: `chart_style` (`bar|stacked|blocks|pills|ring|dots`), `lang_icon` (`dot|svg` — mặc định chấm màu, chọn `svg` sẽ hiển thị logo `thesvg` nếu có hoặc tự fallback chấm màu), `pattern` (14 mẫu lấy cảm hứng từ `patterncraft.fun`: `none|dots|grid|grid_glow|blueprint|crosshatch|diagonal|hex|circuit|waves|aurora|spotlight|horizon|mesh`) kèm `pattern_color`, `pattern_opacity` (`5–100`), `pattern_scale` (`50–200`), `border` (`subtle|none|accent|gradient|glow|dashed`), `font` (`default|rounded|mono|serif|condensed`).
-- **Tùy biến kích thước & màu sắc**: `width` (`300–900px`, mặc định `460px`; `bento`/`terminal` `480px`), `bg` (hex / `transparent` / `gradient`), `gradient` (2–4 màu), `gradient_angle` (`0–360°`), `accent`, `radius`, `title`, `display_name`, và 11 cờ `hide_*`.
+- **Tùy biến kích thước & màu sắc**: `width` (`300–900px`, mặc định `460px`; `bento`/`terminal`/`blueprint`/`github` và 7 theme VS Code mặc định `480px`), `bg` (hex / `transparent` / `gradient`), `gradient` (2–4 màu), `gradient_angle` (`0–360°`), `accent`, `radius`, `title`, `display_name`, và 11 cờ `hide_*`.
 
 ## Env (`.env.example`)
 

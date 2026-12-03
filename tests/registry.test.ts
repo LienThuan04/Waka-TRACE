@@ -7,7 +7,7 @@ describe("theme registry", () => {
     expect([...THEME_NAMES]).toEqual([...THEME_CHOICES]);
     expect(Object.keys(themes).sort()).toEqual([...THEME_NAMES].sort());
     expect(Object.keys(THEME_WIDTHS).sort()).toEqual([...THEME_NAMES].sort());
-    expect(THEME_NAMES.length).toBe(10);
+    expect(THEME_NAMES.length).toBe(18);
   });
 
   it("falls back to editorial for unknown theme names", () => {

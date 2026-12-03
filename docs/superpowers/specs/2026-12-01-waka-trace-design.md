@@ -121,38 +121,50 @@ URL query params ────────► parseOptions() ─► WakaCardOptio
 
 ## 6. Themes & Style Axes
 
-### 6.1 Themes (8 Total, All Support `mode=dark|light` + Deterministic `measure()`)
+### 6.1 Themes (18 Total, All Support `mode=dark|light` + Deterministic `measure()`)
 
 - **Phase 1 (Foundation):**
   1. `editorial` *(default)* — Signature Waka-TRACE aesthetic derived from `docs/DESIGN.md`: deep indigo navy `#1b1938` / warm white `#ffffff`, subtle `#c9b4fa` violet-soft & `#0e3030` teal accents, clean metric grid + primary language chart + editor/OS strip.
-- **Phase 2 (Remaining 7 Themes):**
-  2. `bento` — Modular multi-tile grid separating Total Time, Top Languages, Best Day, and Editors/OS into balanced rounded cards.
-  3. `terminal` — Monospace CLI `waka --stats` readout with prompt header, ASCII/block progress bars, and GitHub-matched dark/light surfaces.
-  4. `glass` — Translucent frosted layered panels over subtle atmospheric gradient wash.
-  5. `wave` — Header identity bar + rising liquid wave surface matching the `Discord-PULSE` `wave` theme so both sit side-by-side harmoniously in `LienThuan04/README.md`.
-  6. `compact` — Slim horizontal strip for narrow README columns or side-by-side placements.
-  7. `neon` — High-contrast glowing borders and vibrant language bars on dark canvas (and crisp tinted light counterpart).
-  8. `badge` — Ultra-compact shields-style pill showing total coding time + top language for inline README badges.
+- **Phase 2 (Original Suite):**
+  2. `bento` — Asymmetric modular multi-tile dashboard separating Total Time hero, Daily Avg / Best Day sub-tiles, Top Languages, and split footer pills.
+  3. `terminal` — Monospace CLI `waka --stats` readout with prompt header, traffic-light window chrome, and GitHub-matched dark/light surfaces.
+  4. `glass` — VisionOS split-pane frosted sidebar (`Total` / `Avg` / `Best` beside languages) over subtle atmospheric gradient wash.
+  5. `wave` — Header identity bar + rising liquid wave surface colored by the top language with automatic WCAG text contrast.
+  6. `compact` — Slim `100px` horizontal strip for narrow README columns or side-by-side placements.
+  7. `neon` — Cyberpunk HUD telemetry console with top beam gradient, corner reticles, and vertical accent readout strip.
+  8. `badge` — Ultra-compact `32px` shields-style pill showing handle + total coding time + top language for inline README badges.
+- **Phase 3+ Extensions (Studio Mesh, CAD Blueprint, GitHub Primer & 7 VS Code Workbenches):**
+  9. `mesh` — Hero-first studio poster (`32px` total time directly over a 4-corner mesh wash + floating sheet for languages/projects).
+  10. `blueprint` — CAD engineering spec sheet (`DWG WT-01` title block, joined 1px spec table, `[FIG. 01]` frame, `REV 1.0` stamp).
+  11. `github` — GitHub Primer repository card (`user / wakatime-stats`, `Public` badge, 5-level contribution heatmap squares, Primer counter grid, `#0d1117`/`#161b22` dark & `#ffffff`/`#f6f8fa` light).
+  12. `tokyo_night` — VS Code Tokyo Night Storm/Night & Day workbench with active top-bordered editor tab, breadcrumb bar (`telemetry.tokyo.ts`), syntax-token KPI cards (`const`/`let`/`export`), and status bar (`main*`).
+  13. `dracula` — VS Code Dracula dark (`#282a36` / `#ff79c6` / `#bd93f9`) & Alucard light workbench (`activity.dracula.ts`).
+  14. `catppuccin` — Catppuccin Mocha (`#1e1e2e` / `#cba6f7`) & Latte (`#eff1f5` / `#8839ef`) pastel workbench (`pulse.mocha.ts`).
+  15. `nord` — Arctic Nord Polar Night (`#2e3440` / `#88c0d0`) & Snow Storm (`#eceff4` / `#5e81ac`) workbench (`arctic.nord.ts`).
+  16. `gruvbox` — Retro Gruvbox warm groove dark (`#282828` / `#fe8019` / `#fabd2f`) & cream light (`#fbf1c7`) editor (`groove.gruvbox.rs`).
+  17. `monokai` — Monokai Pro spectrum dark (`#2d2a2e` / `#ff6188` / `#ffd866`) & light workbench (`spectrum.monokai.ts`).
+  18. `one_dark` — Atom & VS Code One Dark Pro (`#282c34` / `#61afef` / `#c678dd`) & One Light workbench (`index.onedark.tsx`).
 
-### 6.2 Style Axes (4 Axes)
+### 6.2 Style Axes & PatternCraft Layers
 
 All style axes are pure visual layers/renderers that **never** alter `measure()` outer dimensions:
 
 | Axis | Values (First is Default) | Effect |
 |---|---|---|
 | `chart_style` | `bar`, `stacked`, `blocks`, `pills`, `ring`, `dots` | How language breakdown is visualized inside the card |
-| `pattern` | `none`, `dots`, `grid`, `diagonal`, `aurora`, `waves` | Subtle inline SVG/CSS background texture |
-| `border` | `subtle`, `none`, `accent`, `gradient`, `glow` | Outer frame styling (keeps border box constant; `none` makes border transparent) |
+| `lang_icon` | `dot`, `svg` | Linguist colored dots vs. inline `thesvg` language logos with automatic dot fallback |
+| `pattern` | `none`, `dots`, `grid`, `grid_glow`, `blueprint`, `crosshatch`, `diagonal`, `hex`, `circuit`, `waves`, `aurora`, `spotlight`, `horizon`, `mesh` | 14 PatternCraft-inspired precision SVG textures and multi-radial atmospheric glows (`pattern_color`, `pattern_opacity`, `pattern_scale`) |
+| `border` | `subtle`, `none`, `accent`, `gradient`, `glow`, `dashed` | Outer frame styling (keeps border box constant; `none` makes border transparent) |
 | `font` | `default`, `rounded`, `mono`, `serif`, `condensed` | System font stack selection (`default` uses crisp system sans matching editorial proportions) |
 
-## 7. Query Parameters (`snake_case`, Shared Across `/api/[username]`, `/live/[username]`, `/api/[username]/stats`)
+## 7. Query Parameters (`snake_case`, 34 Total, Shared Across `/api/[username]`, `/live/[username]`, `/api/[username]/stats`)
 
 Parsed by `parseOptions()` with Zod; unknown keys ignored; invalid fields fall back independently without causing 500s:
 
-- **Core:** `theme`, `mode` (`dark|light`, default `dark`), `range` (`auto|last_7_days|last_30_days|last_6_months|last_year|all_time|today`, default `auto`), `source` (`wakatime|wakapi`, default `wakatime`)
-- **Appearance:** `accent` (3/6/8-digit hex, optional `#`), `bg` (hex or `transparent`), `radius` (`0–48`, default `16`), `width` (`300–600` or theme-clamped, default `420`), `animated` (`true|false`, default `true`)
-- **Style axes:** `chart_style`, `pattern`, `border`, `font`
-- **Content & limits:** `max_langs` (`1–8`, default `5`), `max_projects` (`1–5`, default `3`), `title` (trimmed, max `60` chars, default derived from range e.g. `Coding Activity`), `display_name` (trimmed, max `48` chars, optional human-readable label for UUID-based WakaTime handles)
+- **Core:** `theme` (18 themes, default `editorial`), `mode` (`dark|light`, default `dark`), `range` (`auto|last_7_days|last_30_days|last_6_months|last_year|all_time|today`, default `auto`), `source` (`wakatime|wakapi`, default `wakatime`)
+- **Appearance & Gradients:** `accent` (3/6/8-digit hex, optional `#`), `bg` (hex, `transparent`, or `gradient`), `gradient` (2–4 hex stops separated by `-` or `,`), `gradient_angle` (`0–360`, default `135`), `radius` (`0–48`, default `16`), `width` (`300–900`, default `460` or `480` per theme), `animated` (`true|false`, default `true`)
+- **Style axes & Pattern tuning:** `chart_style`, `lang_icon`, `pattern`, `pattern_color` (hex tint), `pattern_opacity` (`5–100`, default `20`), `pattern_scale` (`50–200`, default `100`), `border`, `font`
+- **Content & limits:** `max_langs` (`1–8`, default `5`), `max_projects` (`1–5`, default `3`), `title` (trimmed, max `60` chars, default `Coding Activity`), `display_name` (trimmed, max `48` chars, optional human-readable label for UUID-based WakaTime handles)
 - **Hide toggles (`true|false`):**
   - `hide_total` (default `false`)
   - `hide_daily_avg` (default `false`)

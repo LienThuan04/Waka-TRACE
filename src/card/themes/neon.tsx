@@ -40,10 +40,11 @@ function getNeonPalette(options: WakaCardOptions): EditorialPalette {
     options.gradient,
     options.gradient_angle,
   );
+  const useTranslucentPanels = Boolean(options.bg) || options.pattern !== "none";
   if (effective === "light") {
     return {
       surface,
-      surfaceSoft: options.bg ? "rgba(255, 255, 255, 0.85)" : "#ffffff",
+      surfaceSoft: useTranslucentPanels ? "rgba(255, 255, 255, 0.74)" : "#ffffff",
       ink: "#1b1938",
       inkMute: "#55506d",
       inkFaint: "#7d7896",
@@ -56,7 +57,7 @@ function getNeonPalette(options: WakaCardOptions): EditorialPalette {
   }
   return {
     surface,
-    surfaceSoft: options.bg ? "rgba(19, 17, 43, 0.72)" : "#13112b",
+    surfaceSoft: useTranslucentPanels ? "rgba(19, 17, 43, 0.56)" : "#13112b",
     ink: "#ffffff",
     inkMute: "rgba(255, 255, 255, 0.78)",
     inkFaint: "#c9b4fa",

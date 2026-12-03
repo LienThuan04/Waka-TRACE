@@ -14,7 +14,7 @@ Repo dự kiến: `https://github.com/LienThuan04/Waka-TRACE`. Branch: `main`.
 | Tài liệu | Đọc khi |
 |---|---|
 | `docs/DESIGN.md` | Thiết kế hoặc sửa UI Card Studio, bảng màu Indigo/White/Deep Teal, typography Inter Variable, spacing và các component. |
-| `docs/superpowers/specs/2026-12-01-waka-trace-design.md` | Kiểm tra kiến trúc, nguồn dữ liệu WakaTime/Wakapi, danh sách 8 theme, 4 style axes, query params và lộ trình 5 pha. |
+| `docs/superpowers/specs/2026-12-01-waka-trace-design.md` | Kiểm tra kiến trúc, nguồn dữ liệu WakaTime/Wakapi, danh sách 18 theme, 14 PatternCraft patterns, 34 query params và lộ trình 5 pha. |
 | `docs/THEME-CONTRACT.md` | Thêm/sửa theme card, style axis hoặc hàm `measure()`. |
 | `docs/PROJECT.md` | Tra cứu routes, luồng dữ liệu, biến môi trường và lệnh chạy dự án. |
 

@@ -28,11 +28,13 @@ const PATTERN_LABELS: Readonly<Record<PatternStyle, string>> = {
 const PATTERN_COLOR_SWATCHES: readonly ColorSwatch[] = [
   { label: "Auto", value: "" },
   { label: "Soft Violet", value: "#c9b4fa" },
-  { label: "Sky Blue", value: "#38bdf8" },
+  { label: "Tokyo Blue", value: "#7aa2f7" },
+  { label: "Dracula Pink", value: "#ff79c6" },
+  { label: "Catppuccin", value: "#cba6f7" },
+  { label: "Nord Frost", value: "#88c0d0" },
+  { label: "Gruvbox Amber", value: "#fe8019" },
   { label: "Teal Mint", value: "#2dd4bf" },
-  { label: "Indigo", value: "#6366f1" },
-  { label: "Rose", value: "#f472b6" },
-  { label: "Amber", value: "#fbbf24" },
+  { label: "Sky Blue", value: "#38bdf8" },
   { label: "Emerald", value: "#34d399" },
   { label: "Slate Ink", value: "#64748b" },
 ];
@@ -54,87 +56,89 @@ function getThumbStyle(pattern: PatternStyle): React.CSSProperties {
     case "dots":
       return {
         backgroundColor: "#14122b",
-        backgroundImage: "radial-gradient(rgba(255,255,255,0.48) 1px, transparent 1px)",
-        backgroundSize: "7px 7px",
+        backgroundImage:
+          "radial-gradient(rgba(255,255,255,0.62) 1.2px, transparent 1.2px), radial-gradient(rgba(201,180,250,0.4) 0.9px, transparent 0.9px)",
+        backgroundSize: "10px 10px",
+        backgroundPosition: "0 0, 5px 5px",
       };
     case "grid":
       return {
         backgroundColor: "#14122b",
         backgroundImage:
-          "linear-gradient(to right, rgba(255,255,255,0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.22) 1px, transparent 1px)",
+          "linear-gradient(to right, rgba(255,255,255,0.28) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.28) 1px, transparent 1px)",
         backgroundSize: "9px 9px",
       };
     case "grid_glow":
       return {
         backgroundColor: "#14122b",
         backgroundImage:
-          "radial-gradient(circle at 80% 20%, rgba(201,180,250,0.58), transparent 60%), linear-gradient(to right, rgba(255,255,255,0.2) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.2) 1px, transparent 1px)",
-        backgroundSize: "100% 100%, 9px 9px, 9px 9px",
+          "radial-gradient(circle at 80% 20%, rgba(201,180,250,0.68), transparent 62%), radial-gradient(circle at 18% 82%, rgba(45,212,191,0.42), transparent 58%), linear-gradient(to right, rgba(201,180,250,0.28) 1px, transparent 1px), linear-gradient(to bottom, rgba(201,180,250,0.28) 1px, transparent 1px)",
+        backgroundSize: "100% 100%, 100% 100%, 9px 9px, 9px 9px",
       };
     case "blueprint":
       return {
         backgroundColor: "#0b1736",
         backgroundImage:
-          "linear-gradient(to right, rgba(56,189,248,0.34) 1px, transparent 1px), linear-gradient(to bottom, rgba(56,189,248,0.34) 1px, transparent 1px)",
-        backgroundSize: "12px 12px",
+          "linear-gradient(to right, rgba(56,189,248,0.46) 1px, transparent 1px), linear-gradient(to bottom, rgba(56,189,248,0.46) 1px, transparent 1px), linear-gradient(to right, rgba(56,189,248,0.18) 1px, transparent 1px), linear-gradient(to bottom, rgba(56,189,248,0.18) 1px, transparent 1px)",
+        backgroundSize: "16px 16px, 16px 16px, 4px 4px, 4px 4px",
       };
     case "crosshatch":
       return {
         backgroundColor: "#14122b",
         backgroundImage:
-          "radial-gradient(rgba(201,180,250,0.55) 0.9px, transparent 0.9px), radial-gradient(rgba(255,255,255,0.25) 0.9px, transparent 0.9px)",
-        backgroundSize: "10px 10px",
-        backgroundPosition: "0 0, 5px 5px",
+          "radial-gradient(rgba(201,180,250,0.72) 1.2px, transparent 1.2px), linear-gradient(to right, rgba(201,180,250,0.2) 1px, transparent 1px), linear-gradient(to bottom, rgba(201,180,250,0.2) 1px, transparent 1px)",
+        backgroundSize: "10px 10px, 10px 10px, 10px 10px",
+        backgroundPosition: "5px 5px, 0 0, 0 0",
       };
     case "diagonal":
       return {
         backgroundColor: "#14122b",
         backgroundImage:
-          "repeating-linear-gradient(45deg, rgba(255,255,255,0.22) 0 1px, transparent 1px 7px)",
+          "repeating-linear-gradient(45deg, rgba(255,255,255,0.32) 0 1.2px, transparent 1.2px 6px, rgba(201,180,250,0.18) 6px 7px, transparent 7px 12px)",
       };
     case "hex":
       return {
         backgroundColor: "#14122b",
         backgroundImage:
-          "radial-gradient(circle at 50% 50%, transparent 45%, rgba(201,180,250,0.36) 46%, rgba(201,180,250,0.36) 54%, transparent 55%)",
-        backgroundSize: "11px 11px",
+          "radial-gradient(circle at 50% 50%, rgba(201,180,250,0.45) 1px, transparent 1.2px), radial-gradient(circle at 50% 50%, transparent 42%, rgba(201,180,250,0.44) 44%, rgba(201,180,250,0.44) 54%, transparent 56%)",
+        backgroundSize: "12px 12px",
       };
     case "circuit":
       return {
-        backgroundColor: "#111a2c",
+        backgroundColor: "#0e1929",
         backgroundImage:
-          "linear-gradient(135deg, transparent 42%, rgba(45,212,191,0.42) 43%, rgba(45,212,191,0.42) 47%, transparent 48%), radial-gradient(rgba(45,212,191,0.65) 1.3px, transparent 1.3px)",
+          "linear-gradient(135deg, transparent 42%, rgba(45,212,191,0.5) 43%, rgba(45,212,191,0.5) 48%, transparent 49%), radial-gradient(rgba(45,212,191,0.82) 1.5px, transparent 1.5px)",
         backgroundSize: "12px 12px, 12px 12px",
       };
     case "waves":
       return {
         backgroundColor: "#14122b",
         backgroundImage:
-          "repeating-radial-gradient(circle at 50% 130%, transparent 0 5px, rgba(201,180,250,0.32) 5px 6px)",
+          "repeating-radial-gradient(circle at 50% 130%, transparent 0 4px, rgba(201,180,250,0.45) 4px 5.2px, transparent 5.2px 8px, rgba(45,212,191,0.28) 8px 9px)",
       };
     case "aurora":
       return {
         backgroundColor: "#14122b",
         backgroundImage:
-          "radial-gradient(circle at 20% 20%, rgba(201,180,250,0.65), transparent 55%), radial-gradient(circle at 82% 80%, rgba(45,212,191,0.52), transparent 55%)",
+          "radial-gradient(circle at 18% 18%, rgba(201,180,250,0.75), transparent 56%), radial-gradient(circle at 82% 24%, rgba(122,162,247,0.52), transparent 54%), radial-gradient(circle at 76% 84%, rgba(45,212,191,0.62), transparent 58%)",
       };
     case "spotlight":
       return {
         backgroundColor: "#14122b",
         backgroundImage:
-          "radial-gradient(ellipse 90% 65% at 50% 0%, rgba(201,180,250,0.72), transparent 72%)",
+          "radial-gradient(ellipse 92% 66% at 50% -4%, rgba(201,180,250,0.82), transparent 72%), radial-gradient(circle at 50% 105%, rgba(45,212,191,0.38), transparent 55%)",
       };
     case "horizon":
       return {
         backgroundColor: "#14122b",
         backgroundImage:
-          "radial-gradient(ellipse 110% 70% at 50% 105%, rgba(56,189,248,0.7), transparent 70%)",
+          "radial-gradient(ellipse 115% 72% at 50% 106%, rgba(56,189,248,0.78), transparent 70%), radial-gradient(ellipse 75% 42% at 50% 96%, rgba(201,180,250,0.48), transparent 62%)",
       };
     case "mesh":
       return {
         backgroundColor: "#14122b",
         backgroundImage:
-          "radial-gradient(circle at 18% 20%, rgba(244,114,182,0.55), transparent 52%), radial-gradient(circle at 84% 25%, rgba(99,102,241,0.55), transparent 50%), radial-gradient(circle at 75% 85%, rgba(45,212,191,0.52), transparent 52%)",
+          "radial-gradient(circle at 16% 18%, rgba(244,114,182,0.65), transparent 52%), radial-gradient(circle at 86% 20%, rgba(122,162,247,0.65), transparent 52%), radial-gradient(circle at 78% 86%, rgba(45,212,191,0.6), transparent 54%), radial-gradient(circle at 18% 84%, rgba(201,180,250,0.5), transparent 50%)",
       };
     case "none":
     default:

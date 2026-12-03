@@ -46,33 +46,45 @@ const THEME_BLURBS: Readonly<Record<string, string>> = {
   badge: "Compact 32px shields pill",
   mesh: "Hero typography over mesh wash",
   blueprint: "CAD title-block & spec sheet",
+  github: "GitHub Primer repo & contrib strip",
+  tokyo_night: "VS Code Tokyo Night workbench",
+  dracula: "VS Code Dracula dark & Alucard",
+  catppuccin: "Catppuccin Mocha & Latte workbench",
+  nord: "Arctic Nord Polar & Snow Storm",
+  gruvbox: "Retro Gruvbox warm groove editor",
+  monokai: "Monokai Pro spectrum workbench",
+  one_dark: "Atom & VS Code One Dark Pro",
 };
 
 const ACCENT_SWATCHES: readonly ColorSwatch[] = [
   { label: "Auto", value: "" },
   { label: "Soft Violet", value: "#c9b4fa" },
-  { label: "Indigo", value: "#1b1938" },
-  { label: "Deep Teal", value: "#155555" },
+  { label: "Tokyo Blue", value: "#7aa2f7" },
+  { label: "Dracula Purple", value: "#bd93f9" },
+  { label: "Catppuccin", value: "#cba6f7" },
+  { label: "Nord Frost", value: "#88c0d0" },
+  { label: "Gruvbox Orange", value: "#fe8019" },
+  { label: "Monokai Pink", value: "#ff6188" },
+  { label: "One Dark Blue", value: "#61afef" },
+  { label: "GitHub Blue", value: "#58a6ff" },
   { label: "Mint", value: "#2dd4bf" },
-  { label: "Blurple", value: "#5865f2" },
-  { label: "Sky", value: "#38bdf8" },
-  { label: "Rose", value: "#f472b6" },
-  { label: "Amber", value: "#fbbf24" },
   { label: "Emerald", value: "#34d399" },
-  { label: "Coral", value: "#fb7185" },
 ];
 
 const BG_SWATCHES: readonly ColorSwatch[] = [
   { label: "Auto", value: "" },
   { label: "Transparent", value: "transparent" },
   { label: "Gradient", value: "gradient" },
-  { label: "GitHub Dark", value: "#161b22" },
-  { label: "GitHub Canvas", value: "#0d1117" },
-  { label: "Indigo Navy", value: "#1b1938" },
-  { label: "Deep Teal", value: "#0e3030" },
-  { label: "Midnight", value: "#0b0a1a" },
+  { label: "GitHub Dark", value: "#0d1117" },
+  { label: "Tokyo Night", value: "#1a1b26" },
+  { label: "Dracula", value: "#282a36" },
+  { label: "Catppuccin", value: "#1e1e2e" },
+  { label: "Nord Polar", value: "#2e3440" },
+  { label: "Gruvbox Dark", value: "#282828" },
+  { label: "Monokai", value: "#272822" },
+  { label: "One Dark", value: "#282c34" },
   { label: "GitHub Light", value: "#f6f8fa" },
-  { label: "Warm Paper", value: "#fafaf8" },
+  { label: "Gruvbox Light", value: "#fbf1c7" },
   { label: "Pure White", value: "#ffffff" },
 ];
 
@@ -288,7 +300,7 @@ export function CardStudio({
               Turn your coding pulse into an editorial README card.
             </h1>
             <p className={styles.heroLead}>
-              Connect your WakaTime or Wakapi profile, pick from ten distinct layouts, and ship
+              Connect your WakaTime or Wakapi profile, pick from eighteen distinct layouts, and ship
               crisp zero-dependency SVG snapshots or live website embeds in seconds.
             </p>
             <a href="#studio" className={styles.heroPillBtn}>
@@ -895,7 +907,7 @@ export function CardStudio({
                 <div className={`${styles.previewStage} ${stageClass}`}>
                   {previewTarget === "svg" && dataMode === "live" ? (
                     <img
-                      src={embed.svgUrl}
+                      src={embed.svgUrl.replace(/^https?:\/\/[^/]+/, "")}
                       alt={`${effectiveData.displayName} coding activity SVG preview`}
                       width={size.width}
                       height={size.height}
