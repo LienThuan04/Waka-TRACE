@@ -159,11 +159,14 @@ describe("all 8 themes matrix", () => {
       new URLSearchParams({ theme: "wave", mode: "dark", accent: "ff6188" }),
     );
     const pinkSvg = renderSvg(activeData, pinkOpts);
+    expect(pinkSvg).toContain("background-repeat:repeat-x");
     const matches = [...pinkSvg.matchAll(/data:image\/svg\+xml;base64,([A-Za-z0-9+/=]+)/g)];
     expect(matches.length).toBe(2);
     const decodedFront = Buffer.from(matches[0]![1]!, "base64").toString("utf8");
     const decodedBack = Buffer.from(matches[1]![1]!, "base64").toString("utf8");
     expect(decodedFront).toContain('fill="#ff6188"');
+    expect(decodedFront).toContain("V22H0Z");
+    expect(decodedFront).not.toContain("20.7327");
     expect(decodedBack).toContain('fill="rgba(255, 97, 136, 0.42)"');
   });
 

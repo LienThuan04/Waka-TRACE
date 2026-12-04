@@ -10,6 +10,11 @@ import {
   type WakaCardOptions,
 } from "./options";
 import { sanitizeUsername } from "./waka/client";
+import {
+  DEFAULT_GRADIENT_STOPS,
+  isLightGradient,
+  isLightHex,
+} from "./waka/colors";
 
 export type EmbedTarget = "svg" | "live" | "stats";
 
@@ -56,7 +61,10 @@ export function serializeOptions(options: WakaCardOptions): URLSearchParams {
   return serializeOptionEntries(options, allowed);
 }
 
-/** Round-trip a single option change through the URL parser while preserving all option state. */
+/**
+ * Round-trip a single option change through the URL parser while preserving all option state
+ * and keeping `mode`, `bg`, and `gradient` polarity mutually consistent.
+ */
 export function withOption(
   options: WakaCardOptions,
   name: OptionName,
@@ -68,7 +76,50 @@ export function withOption(
   } else {
     query.set(name, value);
   }
-  return parseCardOptions(query);
+  const next = parseCardOptions(query);
+
+  if (name === "bg") {
+    if (next.bg && next.bg !== "transparent" && next.bg !== "gradient") {
+      const targetMode = isLightHex(next.bg) ? "light" : "dark";
+      if (next.mode !== targetMode) {
+        return { ...next, mode: targetMode };
+      }
+    } else if (next.bg === "gradient") {
+      const stops = next.gradient.length >= 2 ? next.gradient : DEFAULT_GRADIENT_STOPS;
+      const targetMode = isLightGradient(stops) ? "light" : "dark";
+      if (next.mode !== targetMode) {
+        return { ...next, mode: targetMode };
+      }
+    }
+    return next;
+  }
+
+  if (name === "gradient" && next.bg === "gradient") {
+    const stops = next.gradient.length >= 2 ? next.gradient : DEFAULT_GRADIENT_STOPS;
+    const targetMode = isLightGradient(stops) ? "light" : "dark";
+    if (next.mode !== targetMode) {
+      return { ...next, mode: targetMode };
+    }
+    return next;
+  }
+
+  if (name === "mode") {
+    if (next.bg && next.bg !== "transparent" && next.bg !== "gradient") {
+      const bgMode = isLightHex(next.bg) ? "light" : "dark";
+      if (bgMode !== next.mode) {
+        return { ...next, bg: null };
+      }
+    } else if (next.bg === "gradient") {
+      const stops = next.gradient.length >= 2 ? next.gradient : DEFAULT_GRADIENT_STOPS;
+      const gradMode = isLightGradient(stops) ? "light" : "dark";
+      if (gradMode !== next.mode) {
+        return { ...next, bg: null, gradient: [] };
+      }
+    }
+    return next;
+  }
+
+  return next;
 }
 
 /** Build a validated public SVG, live, or stats JSON URL. */
@@ -138,8 +189,8 @@ export function buildEmbed(
   const svgUrl = buildCardUrl(baseUrl, cleanUser, options, "svg");
   const liveUrl = buildCardUrl(baseUrl, cleanUser, options, "live");
   const jsonUrl = buildCardUrl(baseUrl, cleanUser, options, "stats");
-  const darkUrl = buildCardUrl(baseUrl, cleanUser, { ...options, mode: "dark" }, "svg");
-  const lightUrl = buildCardUrl(baseUrl, cleanUser, { ...options, mode: "light" }, "svg");
+  const darkUrl = buildCardUrl(baseUrl, cleanUser, withOption(options, "mode", "dark"), "svg");
+  const lightUrl = buildCardUrl(baseUrl, cleanUser, withOption(options, "mode", "light"), "svg");
 
   const profileUrl =
     options.source === "wakatime"

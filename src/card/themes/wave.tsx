@@ -100,7 +100,7 @@ function getSecondaryWaveColor(waveColor: string): string {
 }
 
 function buildWaveSvgBase64(fill: string): string {
-  const svg = `<svg width="360" height="21" viewBox="0 0 360 21" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 20.7327V7.5817C0 7.5817 47.5312 -1.46932 106.734 1.23824C169.312 2.39863 191.672 13.6508 271.969 14.544C325.828 14.544 360 7.73642 360 7.73642V20.7327H0Z" fill="${fill}"></path></svg>`;
+  const svg = `<svg width="360" height="21" viewBox="0 0 360 21" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 22V7.5817C0 7.5817 47.5312 -1.46932 106.734 1.23824C169.312 2.39863 191.672 13.6508 271.969 14.544C325.828 14.544 360 7.73642 360 7.73642V22H0Z" fill="${fill}"></path></svg>`;
   if (typeof btoa === "function") {
     return btoa(svg);
   }
@@ -206,9 +206,9 @@ ${styled.css}
 }
 .wt-wave-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .wt-wave-kpis { display: flex; align-items: baseline; gap: 14px; font-size: 12px; white-space: nowrap; overflow: hidden; }
-.wt-wave-svg-wrap { position: relative; width: 100%; height: 21px; overflow: hidden; line-height: 0; }
+.wt-wave-svg-wrap { position: relative; width: 100%; height: 22px; margin-bottom: -1px; overflow: hidden; line-height: 0; z-index: 2; }
 .wt-wave-body {
-  flex: 1; padding: 10px 20px 18px; display: flex; flex-direction: column; gap: 12px;
+  position: relative; z-index: 1; flex: 1; padding: 10px 20px 18px; display: flex; flex-direction: column; gap: 12px;
 }
 .wt-section-label { height: 14px; line-height: 14px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 6px; }
 .wt-wave-footer { height: 26px; display: flex; align-items: center; justify-content: space-between; font-size: 11px; line-height: 16px; padding-top: 8px; border-top: 1px solid transparent; }
@@ -356,9 +356,12 @@ ${PROJECTS_GRID_CSS}
             className={options.animated ? "wt-wave-front-anim" : undefined}
             style={{
               position: "absolute",
-              background: `url(data:image/svg+xml;base64,${frontWaveB64})`,
+              inset: 0,
+              backgroundImage: `url(data:image/svg+xml;base64,${frontWaveB64})`,
+              backgroundRepeat: "repeat-x",
+              backgroundSize: "360px 22px",
               width: "100%",
-              height: "21px",
+              height: "22px",
               zIndex: 1,
             }}
           />
@@ -366,9 +369,12 @@ ${PROJECTS_GRID_CSS}
             className={options.animated ? "wt-wave-back-anim" : undefined}
             style={{
               position: "absolute",
-              background: `url(data:image/svg+xml;base64,${backWaveB64})`,
+              inset: 0,
+              backgroundImage: `url(data:image/svg+xml;base64,${backWaveB64})`,
+              backgroundRepeat: "repeat-x",
+              backgroundSize: "360px 22px",
               width: "100%",
-              height: "21px",
+              height: "22px",
             }}
           />
         </div>

@@ -114,4 +114,45 @@ describe("embed builder", () => {
     expect(parensEmbed.markdown).toContain("%28LienThuan04%29");
     expect(parensEmbed.markdown).not.toContain("(LienThuan04)");
   });
+
+  it("synchronizes mode, background color, and gradient polarity bidirectionally", () => {
+    const startDark = parseCardOptions({ theme: "editorial", mode: "dark" });
+
+    // Selecting a light background (e.g. GitHub Light #f6f8fa) in dark mode flips mode -> light
+    const lightBgSelected = withOption(startDark, "bg", "#f6f8fa");
+    expect(lightBgSelected.bg).toBe("#f6f8fa");
+    expect(lightBgSelected.mode).toBe("light");
+
+    // Selecting a dark background (e.g. GitHub Dark #0d1117) in light mode flips mode -> dark
+    const darkBgSelected = withOption(lightBgSelected, "bg", "#0d1117");
+    expect(darkBgSelected.bg).toBe("#0d1117");
+    expect(darkBgSelected.mode).toBe("dark");
+
+    // Switching Mode from dark -> light while a dark bg (#0d1117) is set resets bg -> null (Auto)
+    const switchedToLight = withOption(darkBgSelected, "mode", "light");
+    expect(switchedToLight.mode).toBe("light");
+    expect(switchedToLight.bg).toBeNull();
+
+    // Selecting a light gradient while bg="gradient" flips mode -> light
+    const darkGradient = withOption(startDark, "bg", "gradient");
+    expect(darkGradient.mode).toBe("dark");
+    const lightGradient = withOption(darkGradient, "gradient", "fafaf8-e0e7ff-bae6fd");
+    expect(lightGradient.mode).toBe("light");
+
+    // Switching Mode from light -> dark while a light gradient background is active resets bg -> null (Auto)
+    const switchedBackToDark = withOption(lightGradient, "mode", "dark");
+    expect(switchedBackToDark.mode).toBe("dark");
+    expect(switchedBackToDark.bg).toBeNull();
+    expect(switchedBackToDark.gradient).toEqual([]);
+
+    // Picture embed with custom light bg (#f6f8fa) keeps bg on light srcset and clears it on dark srcset
+    const pictureWithLightBg = buildEmbed(
+      "https://waka-trace.vercel.app",
+      "LianHarman",
+      lightBgSelected,
+      { width: 460, height: 364 },
+    );
+    expect(pictureWithLightBg.picture).toContain("mode=light&amp;bg=f6f8fa");
+    expect(pictureWithLightBg.picture).not.toContain("mode=dark&amp;bg=f6f8fa");
+  });
 });
