@@ -24,7 +24,7 @@ import { isLightHex } from "@/lib/waka/colors";
 import type { WakaCardData, WakaErrorInfo } from "@/lib/waka/types";
 import { getCommonSections } from "./editorial";
 
-const WAVE_SVG_HEIGHT = 40;
+const WAVE_SVG_HEIGHT = 21;
 const BODY_PAD_TOP = 10;
 const BODY_PAD_BOTTOM = 20; // 18px + 2px outer border cushion
 const BODY_GAP = 12;
@@ -75,6 +75,39 @@ function getWaveColor(
   if (options.accent) return options.accent;
   if (data.languages[0]?.color) return data.languages[0].color;
   return effectiveMode === "dark" ? "#1b1938" : "#155555";
+}
+
+function getSecondaryWaveColor(waveColor: string): string {
+  const clean = waveColor.trim().replace(/^#/, "");
+  if (clean.toLowerCase() === "1db954") {
+    return "rgba(7, 85, 114, 1)";
+  }
+  const full =
+    clean.length === 3
+      ? clean
+          .split("")
+          .map((c) => c + c)
+          .join("")
+      : clean.slice(0, 6);
+  if (!/^[0-9a-fA-F]{6}$/.test(full)) {
+    return "rgba(7, 85, 114, 1)";
+  }
+  const num = Number.parseInt(full, 16);
+  const r = (num >> 16) & 255;
+  const g = (num >> 8) & 255;
+  const b = num & 255;
+  const r2 = Math.round(r * 0.25);
+  const g2 = Math.round(g * 0.46);
+  const b2 = Math.min(255, Math.round(b * 0.5 + 72));
+  return `rgba(${r2}, ${g2}, ${b2}, 1)`;
+}
+
+function buildWaveSvgBase64(fill: string): string {
+  const svg = `<svg width="360" height="21" viewBox="0 0 360 21" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 20.7327V7.5817C0 7.5817 47.5312 -1.46932 106.734 1.23824C169.312 2.39863 191.672 13.6508 271.969 14.544C325.828 14.544 360 7.73642 360 7.73642V20.7327H0Z" fill="${fill}"></path></svg>`;
+  if (typeof btoa === "function") {
+    return btoa(svg);
+  }
+  return Buffer.from(svg, "utf8").toString("base64");
 }
 
 function getWaveBodyPalette(waveColor: string): EditorialPalette {
@@ -161,6 +194,9 @@ export function WaveCard({ data, options: rawOptions, error }: CardProps) {
 
   const effectiveMode = resolveEffectiveMode(options.mode, options.bg, options.gradient);
   const waveColor = getWaveColor(data, options, effectiveMode);
+  const secondaryWaveColor = getSecondaryWaveColor(waveColor);
+  const frontWaveB64 = buildWaveSvgBase64(waveColor);
+  const backWaveB64 = buildWaveSvgBase64(secondaryWaveColor);
   const bodyPalette = getWaveBodyPalette(waveColor);
   const headerHeight = resolveWaveHeaderHeight(sec.showHeader, sec.kpiCount > 0, error);
 
@@ -173,7 +209,7 @@ ${styled.css}
 }
 .wt-wave-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .wt-wave-kpis { display: flex; align-items: baseline; gap: 14px; font-size: 12px; white-space: nowrap; overflow: hidden; }
-.wt-wave-svg-wrap { width: 100%; height: 40px; overflow: hidden; line-height: 0; }
+.wt-wave-svg-wrap { position: relative; width: 100%; height: 21px; overflow: hidden; line-height: 0; }
 .wt-wave-body {
   flex: 1; padding: 10px 20px 18px; display: flex; flex-direction: column; gap: 12px;
 }
@@ -184,20 +220,37 @@ ${styled.css}
 .wt-status-msg { font-size: 12px; line-height: 17px; }
 ${LANGUAGE_CHART_CSS}
 ${PROJECTS_GRID_CSS}
-${
-  options.animated
-    ? `
-@keyframes wtWaveSlide {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .wt-wave-drift {
-    animation: wtWaveSlide 10s linear infinite;
+@-webkit-keyframes wave {
+  0% {
+    background-position-x: 360px;
+  }
+  100% {
+    background-position-x: 0;
   }
 }
-`
-    : ""
+@keyframes wave {
+  0% {
+    background-position-x: 360px;
+  }
+  100% {
+    background-position-x: 0;
+  }
+}
+@-webkit-keyframes wave-reverse {
+  0% {
+    background-position-x: -360px;
+  }
+  100% {
+    background-position-x: 0;
+  }
+}
+@keyframes wave-reverse {
+  0% {
+    background-position-x: -360px;
+  }
+  100% {
+    background-position-x: 0;
+  }
 }
 `;
 
@@ -288,18 +341,31 @@ ${
         </header>
 
         <div className="wt-wave-svg-wrap" aria-hidden="true">
-          <svg
-            width={size.width * 2}
-            height={WAVE_SVG_HEIGHT}
-            viewBox={`0 0 ${size.width * 2} 40`}
-            preserveAspectRatio="none"
-            className={options.animated ? "wt-wave-drift" : undefined}
-          >
-            <path
-              d={`M 0 18 Q ${size.width * 0.25} 2 ${size.width * 0.5} 18 T ${size.width} 18 T ${size.width * 1.5} 18 T ${size.width * 2} 18 L ${size.width * 2} 40 L 0 40 Z`}
-              fill={waveColor}
-            />
-          </svg>
+          <div
+            style={{
+              position: "absolute",
+              background: `url(data:image/svg+xml;base64,${frontWaveB64})`,
+              WebkitAnimation: options.animated ? "wave 8s linear infinite" : undefined,
+              animation: options.animated ? "wave 8s linear infinite" : undefined,
+              WebkitAnimationDelay: "0s",
+              animationDelay: "0s",
+              width: "100%",
+              height: "21px",
+              zIndex: 1,
+            }}
+          />
+          <div
+            style={{
+              position: "absolute",
+              background: `url(data:image/svg+xml;base64,${backWaveB64})`,
+              WebkitAnimation: options.animated ? "wave-reverse 8s linear infinite" : undefined,
+              animation: options.animated ? "wave-reverse 8s linear infinite" : undefined,
+              WebkitAnimationDelay: "0s",
+              animationDelay: "0s",
+              width: "100%",
+              height: "21px",
+            }}
+          />
         </div>
 
         <div
