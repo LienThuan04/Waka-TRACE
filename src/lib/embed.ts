@@ -2,6 +2,7 @@ import { getTheme } from "@/card/theme-registry";
 import type { CardSize } from "@/card/types";
 import {
   DEFAULT_OPTIONS,
+  getThemeDefaultWidth,
   OPTION_NAMES,
   parseOptions,
   type OptionName,
@@ -24,11 +25,12 @@ function serializeOptionEntries(
 ): URLSearchParams {
   const params = new URLSearchParams();
   const theme = getTheme(options.theme);
+  const themeDefaultWidth = getThemeDefaultWidth(theme.name);
 
   for (const key of OPTION_NAMES) {
     if (allowedKeys && !allowedKeys.has(key)) continue;
     const value = key === "theme" ? theme.name : options[key];
-    const fallback = DEFAULT_OPTIONS[key];
+    const fallback = key === "width" ? themeDefaultWidth : DEFAULT_OPTIONS[key];
     if (value === null || JSON.stringify(value) === JSON.stringify(fallback)) continue;
     if (Array.isArray(value)) {
       if (value.length < 2) continue;
@@ -110,6 +112,10 @@ function escapeAttr(value: string): string {
     .replace(/>/g, "&gt;");
 }
 
+function escapeMarkdownUrl(value: string): string {
+  return value.replace(/\(/g, "%28").replace(/\)/g, "%29");
+}
+
 export interface EmbedSnippets {
   svgUrl: string;
   liveUrl: string;
@@ -150,10 +156,10 @@ export function buildEmbed(
     svgUrl,
     liveUrl,
     jsonUrl,
-    markdown: `[![Coding Activity](${svgUrl})](${profileUrl})`,
+    markdown: `[![Coding Activity](${escapeMarkdownUrl(svgUrl)})](${escapeMarkdownUrl(profileUrl)})`,
     html: `<img src="${escapeAttr(svgUrl)}" alt="Coding Activity" ${dimensions} />`,
     picture: `<picture>\n  <source media="(prefers-color-scheme: dark)" srcset="${escapeAttr(darkUrl)}" />\n  <source media="(prefers-color-scheme: light)" srcset="${escapeAttr(lightUrl)}" />\n  <img src="${escapeAttr(svgUrl)}" alt="Coding Activity" ${dimensions} />\n</picture>`,
-    iframe: `<iframe id="${frameId}" src="${escapeAttr(liveUrl)}" title="Live Coding Activity" ${dimensions} style="border:0;width:100%;max-width:${w}px" loading="lazy"></iframe>\n<script>\n  (() => {\n    const frame = document.getElementById("${frameId}");\n    if (!frame) return;\n    window.addEventListener("message", (event) => {\n      if (event.origin !== new URL(frame.src).origin || event.source !== frame.contentWindow) return;\n      const { type, height } = event.data || {};\n      if (type === "wt:height" && Number.isFinite(height) && height > 0 && height < 10000) {\n        frame.style.height = Math.ceil(height) + "px";\n      }\n    });\n  })();\n</script>`,
+    iframe: `<iframe id="${frameId}" src="${escapeAttr(liveUrl)}" title="Live Coding Activity" ${dimensions} style="border:0;width:100%;max-width:${w}px;background:transparent" loading="lazy"></iframe>\n<script>\n  (() => {\n    const frame = document.getElementById("${frameId}");\n    if (!frame) return;\n    window.addEventListener("message", (event) => {\n      if (event.origin !== new URL(frame.src).origin || event.source !== frame.contentWindow) return;\n      const { type, height } = event.data || {};\n      if (type === "wt:height" && Number.isFinite(height) && height > 0 && height < 10000) {\n        frame.style.height = Math.ceil(height) + "px";\n      }\n    });\n  })();\n</script>`,
     url: svgUrl,
   };
 }

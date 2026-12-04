@@ -131,7 +131,7 @@ describe("all 8 themes matrix", () => {
     });
   }
 
-  it("switches wave body text to dark ink (#1b1938) on bright language colors like JavaScript", () => {
+  it("switches wave body text to dark ink (#1b1938) on bright language colors like JavaScript and renders dual 21px wave ribbons that follow accent hue", () => {
     const jsData = normalizeStats(
       {
         ...activeFixture.data,
@@ -150,6 +150,21 @@ describe("all 8 themes matrix", () => {
     const opts = parseOptions(new URLSearchParams({ theme: "wave", mode: "dark" }));
     const svg = renderSvg(jsData, opts);
     expect(svg).toContain("background-color:#f1e05a;color:#1b1938");
+    expect(svg).toContain("wt-wave-front-anim");
+    expect(svg).toContain("wt-wave-back-anim");
+    expect(svg).toContain("data:image/svg+xml;base64,");
+    expect(getTheme("wave").measure(activeData, opts).height).toBe(341);
+
+    const pinkOpts = parseOptions(
+      new URLSearchParams({ theme: "wave", mode: "dark", accent: "ff6188" }),
+    );
+    const pinkSvg = renderSvg(activeData, pinkOpts);
+    const matches = [...pinkSvg.matchAll(/data:image\/svg\+xml;base64,([A-Za-z0-9+/=]+)/g)];
+    expect(matches.length).toBe(2);
+    const decodedFront = Buffer.from(matches[0]![1]!, "base64").toString("utf8");
+    const decodedBack = Buffer.from(matches[1]![1]!, "base64").toString("utf8");
+    expect(decodedFront).toContain('fill="#ff6188"');
+    expect(decodedBack).toContain('fill="rgba(255, 97, 136, 0.42)"');
   });
 
   it("never duplicates Waka-TRACE in error footers and grows measure() cleanly for wrapped errors, projects, and 8-lang ring charts", () => {

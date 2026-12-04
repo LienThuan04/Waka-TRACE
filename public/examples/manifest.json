@@ -697,9 +697,9 @@
       "theme": "wave",
       "mode": "dark",
       "width": 460,
-      "height": 360,
-      "bytes": 14658,
-      "sha256": "d32b7baead431c38eda3ce4f2b4336094d42091cf6e543a55566c66da3a8a28e"
+      "height": 341,
+      "bytes": 16166,
+      "sha256": "ccb75694b673517b96a8bbb1f44c5fa6f12bf70bc5007e76aa1604d0edb63647"
     },
     {
       "relPath": "wave-js-contrast-dark.svg",
@@ -707,9 +707,9 @@
       "theme": "wave",
       "mode": "dark",
       "width": 460,
-      "height": 304,
-      "bytes": 13598,
-      "sha256": "00b6b414b80342772a7ba69fad44b36eeb6e989da2023695a24c5c9ecfa056c6"
+      "height": 285,
+      "bytes": 15106,
+      "sha256": "f3f9b4862bd332c7c7950c952582010040762fb93a309b4a392ca30c8172ef70"
     },
     {
       "relPath": "wave-light.svg",
@@ -717,9 +717,9 @@
       "theme": "wave",
       "mode": "light",
       "width": 460,
-      "height": 360,
-      "bytes": 14666,
-      "sha256": "e8703468615c1388f96d99e412c50aaa8f0132e985f708610e7c64655cbec6dd"
+      "height": 341,
+      "bytes": 16174,
+      "sha256": "357614678e0d44934c75c30ab4985e09c15ffd9531a2799955944f2d110e114e"
     }
   ]
 }

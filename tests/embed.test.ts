@@ -98,5 +98,20 @@ describe("embed builder", () => {
     expect(embed.iframe).toContain('type === "wt:height"');
     expect(embed.iframe).toContain("event.origin !== new URL(frame.src).origin");
     expect(embed.jsonUrl).toContain("/api/66e506fe-4593-425e-9957-fefffdd20a83/stats");
+
+    const bentoDefault = parseCardOptions({ theme: "bento" });
+    expect(bentoDefault.width).toBe(480);
+    expect(serializeOptions(bentoDefault).has("width")).toBe(false);
+
+    const withParens = parseCardOptions({
+      theme: "tokyo_night",
+      title: "LianHarman(LienThuan04) Coding",
+    });
+    const parensEmbed = buildEmbed("https://waka-trace.vercel.app", "LianHarman", withParens, {
+      width: 480,
+      height: 318,
+    });
+    expect(parensEmbed.markdown).toContain("%28LienThuan04%29");
+    expect(parensEmbed.markdown).not.toContain("(LienThuan04)");
   });
 });

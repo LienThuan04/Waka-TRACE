@@ -90,16 +90,13 @@ function getSecondaryWaveColor(waveColor: string): string {
           .join("")
       : clean.slice(0, 6);
   if (!/^[0-9a-fA-F]{6}$/.test(full)) {
-    return "rgba(7, 85, 114, 1)";
+    return waveColor;
   }
   const num = Number.parseInt(full, 16);
   const r = (num >> 16) & 255;
   const g = (num >> 8) & 255;
   const b = num & 255;
-  const r2 = Math.round(r * 0.25);
-  const g2 = Math.round(g * 0.46);
-  const b2 = Math.min(255, Math.round(b * 0.5 + 72));
-  return `rgba(${r2}, ${g2}, ${b2}, 1)`;
+  return `rgba(${r}, ${g}, ${b}, 0.42)`;
 }
 
 function buildWaveSvgBase64(fill: string): string {
@@ -252,6 +249,20 @@ ${PROJECTS_GRID_CSS}
     background-position-x: 0;
   }
 }
+@media (prefers-reduced-motion: no-preference) {
+  .wt-wave-front-anim {
+    -webkit-animation: wave 8s linear infinite;
+    animation: wave 8s linear infinite;
+    -webkit-animation-delay: 0s;
+    animation-delay: 0s;
+  }
+  .wt-wave-back-anim {
+    -webkit-animation: wave-reverse 8s linear infinite;
+    animation: wave-reverse 8s linear infinite;
+    -webkit-animation-delay: 0s;
+    animation-delay: 0s;
+  }
+}
 `;
 
   return (
@@ -342,26 +353,20 @@ ${PROJECTS_GRID_CSS}
 
         <div className="wt-wave-svg-wrap" aria-hidden="true">
           <div
+            className={options.animated ? "wt-wave-front-anim" : undefined}
             style={{
               position: "absolute",
               background: `url(data:image/svg+xml;base64,${frontWaveB64})`,
-              WebkitAnimation: options.animated ? "wave 8s linear infinite" : undefined,
-              animation: options.animated ? "wave 8s linear infinite" : undefined,
-              WebkitAnimationDelay: "0s",
-              animationDelay: "0s",
               width: "100%",
               height: "21px",
               zIndex: 1,
             }}
           />
           <div
+            className={options.animated ? "wt-wave-back-anim" : undefined}
             style={{
               position: "absolute",
               background: `url(data:image/svg+xml;base64,${backWaveB64})`,
-              WebkitAnimation: options.animated ? "wave-reverse 8s linear infinite" : undefined,
-              animation: options.animated ? "wave-reverse 8s linear infinite" : undefined,
-              WebkitAnimationDelay: "0s",
-              animationDelay: "0s",
               width: "100%",
               height: "21px",
             }}

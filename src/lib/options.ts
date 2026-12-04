@@ -243,6 +243,24 @@ function parseGradient(raw: string | undefined): string[] {
   return stops.length >= 2 ? stops : [];
 }
 
+const THEME_480_SET: ReadonlySet<string> = new Set([
+  "bento",
+  "terminal",
+  "blueprint",
+  "github",
+  "tokyo_night",
+  "dracula",
+  "catppuccin",
+  "nord",
+  "gruvbox",
+  "monokai",
+  "one_dark",
+]);
+
+export function getThemeDefaultWidth(themeName: string): number {
+  return THEME_480_SET.has(themeName) ? 480 : DEFAULT_OPTIONS.width;
+}
+
 /** Parse query parameters into a safe, clamped `WakaCardOptions` object. */
 export function parseOptions(input: QueryInput): WakaCardOptions {
   const themeRaw = readFirst(input, "theme");
@@ -250,6 +268,7 @@ export function parseOptions(input: QueryInput): WakaCardOptions {
     themeRaw && /^[a-z0-9_-]{1,32}$/i.test(themeRaw.trim())
       ? themeRaw.trim().toLowerCase()
       : DEFAULT_OPTIONS.theme;
+  const defaultWidth = getThemeDefaultWidth(theme);
 
   return {
     theme,
@@ -266,7 +285,7 @@ export function parseOptions(input: QueryInput): WakaCardOptions {
       DEFAULT_OPTIONS.gradient_angle,
     ),
     radius: parseClampedInt(readFirst(input, "radius"), 0, 48, DEFAULT_OPTIONS.radius),
-    width: parseClampedInt(readFirst(input, "width"), 300, 900, DEFAULT_OPTIONS.width),
+    width: parseClampedInt(readFirst(input, "width"), 300, 900, defaultWidth),
     animated: parseBoolean(readFirst(input, "animated"), DEFAULT_OPTIONS.animated),
     chart_style: parseEnum(
       readFirst(input, "chart_style"),

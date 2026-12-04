@@ -73,6 +73,12 @@ Cập nhật: 2026-12-04 · **Tái thiết kế kiến trúc độc lập cho 8 
     - Đồng bộ chiều rộng truyền vào `<ProjectsGrid />` và `measureProjectsGrid()` trong `MeshCard` (`width - 10`) và `TokyoNightCard` (`size.width`), đồng thời đặt `display: "block"` cho lưới SVG nền và `SCHEMATIC_PAD_Y = 28` trong `BlueprintCard`, triệt tiêu hoàn toàn hiện tượng lệch chiều cao ở ngưỡng `width = 360px` khi bật đồng thời `Projects` + `Categories` (kiểm chứng tự động 432 tổ hợp `18 themes × 4 widths × 6 chart_style` trên trình duyệt thực tế với **0 lỗi tràn khung**).
     - Đồng bộ toàn bộ tài liệu ([README.md](../README.md), [wiki/Home.md](../wiki/Home.md), [docs/PROJECT.md](PROJECT.md), [docs/THEME-CONTRACT.md](THEME-CONTRACT.md), [docs/superpowers/specs/2026-12-01-waka-trace-design.md](superpowers/specs/2026-12-01-waka-trace-design.md)) và sinh lại **72 SVG mẫu** trong `public/examples/`.
 
+- **Đồng bộ kiến trúc Dual-Layer `Wave` (`21px`), Màu sóng phụ theo `Accent`, Chuẩn hóa mã nhúng README & Khắc phục kiểm thử CI `tests/examples.test.ts` — 2026-12-04:**
+  - Chuẩn hóa dải sóng đôi `21px` ngược chiều (`wave` + `wave-reverse` 8s, base64 inline SVG `360×21`) trong [wave.tsx](../src/card/themes/wave.tsx), bọc hiệu ứng chuyển động trong `@media (prefers-reduced-motion: no-preference)` (`.wt-wave-front-anim` / `.wt-wave-back-anim`) và sửa `getSecondaryWaveColor()` dùng `rgba(r, g, b, 0.42)` từ chính `waveColor` (thay vì cộng lệch kênh xanh dương `+72`) để lớp sóng phía sau luôn đổi đúng tông màu `Accent` hoặc ngôn ngữ top `#1` cả trên nền tối lẫn nền sáng.
+  - Chuẩn hóa `getThemeDefaultWidth()` trong [options.ts](../src/lib/options.ts) và [embed.ts](../src/lib/embed.ts) để các theme có chiều rộng chuẩn `480px` (`bento`, `terminal`, `blueprint`, `github` và 7 theme VS Code) tự nhận mặc định `480px` ngay cả khi nhúng URL rút gọn không kèm `&width=480`, đồng thời bổ sung `escapeMarkdownUrl()` mã hóa `(` / `)` thành `%28` / `%29` trong snippet **Markdown** để các `title` hoặc `display_name` có dấu ngoặc đơn (như `LianHarman(LienThuan04)`) không bao giờ làm vỡ cú pháp `[![...](url)](link)` trên GitHub README.
+  - Chạy lại `npm run examples` để đồng bộ toàn bộ **72 SVG mẫu** (`wave-dark.svg` `460×341px`, `wave-light.svg` `460×341px`, `wave-js-contrast-dark.svg` `460×285px`), `public/examples/index.html` và `public/examples/manifest.json` trên đĩa khớp 100% với SHA-256 của generator trong CI (`tests/examples.test.ts`).
+  - Cập nhật đồng bộ toàn bộ tài liệu Markdown ([README.md](../README.md), [wiki/Home.md](../wiki/Home.md), [docs/PROJECT.md](PROJECT.md), [docs/THEME-CONTRACT.md](THEME-CONTRACT.md), [docs/superpowers/specs/2026-12-01-waka-trace-design.md](superpowers/specs/2026-12-01-waka-trace-design.md)) và bổ sung kiểm thử trong [tests/themes.test.tsx](../tests/themes.test.tsx) và [tests/embed.test.ts](../tests/embed.test.ts).
+
 ## Trạng thái xác minh hiện tại
 
 - `npm run examples`: exit 0, sinh **72 SVG offline** vào `public/examples/`.
@@ -85,5 +91,3 @@ Cập nhật: 2026-12-04 · **Tái thiết kế kiến trúc độc lập cho 8 
 ## Bước tiếp theo
 
 Chờ người dùng kiểm tra giao diện thực tế trên trình duyệt và chỉ định khi nào cần `git commit` / `git push` / deploy.
-
-

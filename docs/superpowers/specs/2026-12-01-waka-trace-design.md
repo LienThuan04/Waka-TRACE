@@ -31,8 +31,8 @@ Like `Discord-PULSE`, one pure React card tree drives two output modes plus an i
 - **UI & Language:** React `19.3.1`, TypeScript `6.0.3` (`strict: true`)
 - **Validation:** Zod `4.6.7`
 - **Styling:** Plain CSS Modules + CSS variables (no Tailwind CSS, no external UI component kit); Inter Variable loaded via `next/font/google` (`latin` + `vietnamese` subsets) for Card Studio
-- **Testing & Linting:** Vitest `4.1.12`, ESLint `9.39.5` flat config (`eslint-config-next`), `@xmldom/xmldom` `0.9.12` for SVG XML assertions
-- **Tooling:** `pnpm@11.22.0`, Node `24.x`, `tsx` for offline example generation
+- **Testing & Linting:** Vitest `5.1.2`, ESLint `9.39.5` flat config (`eslint-config-next`), `@xmldom/xmldom` `0.9.12` for SVG XML assertions
+- **Tooling:** `pnpm@12.21.0`, Node `>=22.0.0` (`24.x`), `tsx` for offline example generation
 - **Dual Deployment:**
   - Primary: **Vercel** (Next.js preset, Corepack enabled)
   - Secondary: **Cloudflare Workers** via `@opennextjs/cloudflare` (`1.20.16`) + `wrangler` (`4.160.1`), with `wrangler.jsonc`, `open-next.config.ts`, and `pnpm-workspace.yaml` (`packages: ["."]`, `allowBuilds` for `esbuild` and `workerd`)
@@ -129,7 +129,7 @@ URL query params ────────► parseOptions() ─► WakaCardOptio
   2. `bento` — Asymmetric modular multi-tile dashboard separating Total Time hero, Daily Avg / Best Day sub-tiles, Top Languages, and split footer pills.
   3. `terminal` — Monospace CLI `waka --stats` readout with prompt header, traffic-light window chrome, and GitHub-matched dark/light surfaces.
   4. `glass` — VisionOS split-pane frosted sidebar (`Total` / `Avg` / `Best` beside languages) over subtle atmospheric gradient wash.
-  5. `wave` — Header identity bar + rising liquid wave surface colored by the top language with automatic WCAG text contrast.
+  5. `wave` — Header identity bar + dual-layer (`21px`) counter-scrolling liquid wave surface colored by the top language with automatic WCAG text contrast (`460×341`).
   6. `compact` — Slim `100px` horizontal strip for narrow README columns or side-by-side placements.
   7. `neon` — Cyberpunk HUD telemetry console with top beam gradient, corner reticles, and vertical accent readout strip.
   8. `badge` — Ultra-compact `32px` shields-style pill showing handle + total coding time + top language for inline README badges.
