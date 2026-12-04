@@ -51,7 +51,7 @@ Card Studio runs at the root route `/` of your Waka-TRACE deployment. It renders
    - **Data mode:** switch between **Live API** (fetches `/api/{username}/stats` with a 5-minute refresh interval) and **Sample Data** (offline rich fixture data for exploring layouts even if a new WakaTime account has `0` aggregated seconds yet).
    - **Render target:** switch between **Card** (direct React render) and **SVG URL** (rendered as a standalone SVG image from `/api/{username}`).
    - **Stage backdrop:** test how `bg=transparent` and glow borders behave over `dark`, `light`, or `checker` backgrounds.
-   - **Embed tabs:** copy **Markdown**, **HTML**, **Picture** (`<picture>` dark/light media query), **Live iframe** (includes safe `wt:height` auto-resize script), **SVG URL**, or **JSON** (`/api/{username}/stats`). Studio omits options equal to their defaults so URLs stay concise. **Reset** clears Username, Display name, Title, and restores `DEFAULT_OPTIONS`.
+   - **Embed tabs:** copy **Markdown** (automatically encodes parentheses as `%28`/`%29` so custom `title` or `display_name` values like `LianHarman(LienThuan04)` never break GitHub Markdown image links), **HTML**, **Picture** (`<picture>` dark/light media query), **Live iframe** (includes safe `wt:height` auto-resize script and `background:transparent`), **SVG URL**, or **JSON** (`/api/{username}/stats`). Studio omits options equal to their defaults (including per-theme default widths `460px` / `480px`) so URLs stay concise. **Reset** clears Username, Display name, Title, and restores `DEFAULT_OPTIONS`.
 
 [↑ Back to contents](#contents)
 
@@ -65,7 +65,7 @@ All 18 built-in themes implement [`docs/THEME-CONTRACT.md`](https://github.com/L
 | `bento` | Asymmetric bento dashboard featuring a dark indigo hero tile + stacked sub-tiles + split footer pills | `300–900` (default `480`) | `480×388` |
 | `terminal` | Monospace command-line telemetry frame with traffic-light prompt chrome | `300–900` (default `480`; defaults to `mono` font) | `480×330` |
 | `glass` | VisionOS frosted split-pane sidebar (`Total` / `Avg` / `Best` beside languages) & specular icon well | `300–900` (default `460`) | `460×314` |
-| `wave` | Liquid curved banner colored by your #1 language with automatic ink contrast | `300–900` (default `460`) | `460×360` |
+| `wave` | Dual-layer (`21px`) counter-scrolling liquid wave banner colored by your #1 language with automatic ink contrast | `300–900` (default `460`) | `460×341` |
 | `compact` | Slim `100px` README strip highlighting primary language, total time, and bar | `300–900` (default `460`) | `460×100` (`88` high on error notice) |
 | `neon` | Cyberpunk HUD console with top gradient beam, corner reticles, and vertical-bar readout strip | `300–900` (default `460`) | `460×392` |
 | `badge` | Compact `32px` shields-style pill showing handle, total time, and top language | `180–520` auto-sized; ignores `width`; fixed `32` high | `362×32` |
@@ -365,7 +365,7 @@ When you clone or fork **Waka-TRACE** to run your own deployment:
 
 - **Always returns HTTP `200`:** Even when a profile is private (`401`/`403`), still compiling (`202`), missing (`404`), invalid, or has `0` aggregated seconds yet, `/api/{username}` renders a styled notice card matching your chosen `theme`, `mode`, and `bg` with HTTP `200` so GitHub READMEs never display broken image icons.
 - **Security headers:** Responds with `Content-Type: image/svg+xml; charset=utf-8` and `X-Content-Type-Options: nosniff`.
-- **Self-contained rendering:** Card layouts render cleanly into SVG `<foreignObject>` alongside inline vector pattern `<defs>`, mask fades, `<IdeMark />`, `<LanguageMarker />`, and scoped CSS `@keyframes` (`wtGrow`, `wtWaveSlide`). Zero external images, stylesheets, or `@font-face` URLs are requested when viewing the SVG.
+- **Self-contained rendering:** Card layouts render cleanly into SVG `<foreignObject>` alongside inline vector pattern `<defs>`, mask fades, `<IdeMark />`, `<LanguageMarker />`, and scoped CSS `@keyframes` (`wtGrow`, `wtPopIn`, `wtRingSpin`, `wave`, `wave-reverse`). Zero external images, stylesheets, or `@font-face` URLs are requested when viewing the SVG.
 - **Motion accessibility:** CSS animations only emit when `animated=true` (default) and automatically disable inside `@media (prefers-reduced-motion: reduce)`. Pass `animated=false` for completely static SVG output.
 
 [↑ Back to contents](#contents)
