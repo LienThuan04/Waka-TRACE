@@ -62,23 +62,23 @@ All 18 built-in themes implement [`docs/THEME-CONTRACT.md`](https://github.com/L
 | Theme | Aesthetic / Use case | Width range & default | Sample dark size |
 |---|---|---|---|
 | `editorial` | Signature deep indigo & warm alabaster paper surface with crisp hierarchy | `300–900` (default `460`) | `460×364` (`460×456` with projects) |
-| `bento` | Asymmetric bento dashboard featuring a dark indigo hero tile + stacked sub-tiles + split footer pills | `320–900` (default `480`) | `480×388` |
-| `terminal` | Monospace command-line telemetry frame with traffic-light prompt chrome | `320–900` (default `480`; defaults to `mono` font) | `480×330` |
+| `bento` | Asymmetric bento dashboard featuring a dark indigo hero tile + stacked sub-tiles + split footer pills | `300–900` (default `480`) | `480×388` |
+| `terminal` | Monospace command-line telemetry frame with traffic-light prompt chrome | `300–900` (default `480`; defaults to `mono` font) | `480×330` |
 | `glass` | VisionOS frosted split-pane sidebar (`Total` / `Avg` / `Best` beside languages) & specular icon well | `300–900` (default `460`) | `460×314` |
 | `wave` | Liquid curved banner colored by your #1 language with automatic ink contrast | `300–900` (default `460`) | `460×360` |
 | `compact` | Slim `100px` README strip highlighting primary language, total time, and bar | `300–900` (default `460`) | `460×100` (`88` high on error notice) |
 | `neon` | Cyberpunk HUD console with top gradient beam, corner reticles, and vertical-bar readout strip | `300–900` (default `460`) | `460×392` |
 | `badge` | Compact `32px` shields-style pill showing handle, total time, and top language | `180–520` auto-sized; ignores `width`; fixed `32` high | `362×32` |
 | `mesh` | Hero-first studio poster with `32px` total typography directly on 4-corner mesh & floating sheet | `300–900` (default `460`) | `460×404` |
-| `blueprint` | Authentic CAD engineering spec sheet (`DWG WT-01` title block, joined spec table, `[FIG. 01]` frame) | `320–900` (default `480`) | `480×402` |
-| `github` | GitHub Primer repository card with `user / wakatime-stats` header, `Public` pill, 5-level contribution heatmap squares, and Primer counter grid | `320–900` (default `480`) | `480×394` |
-| `tokyo_night` | VS Code Tokyo Night Storm/Night & Day workbench with active editor tab, breadcrumb bar (`telemetry.tokyo.ts`), syntax-token KPIs (`const`/`let`/`export`), and status bar | `320–900` (default `480`) | `480×402` |
-| `dracula` | VS Code Dracula dark (`#282a36` / `#ff79c6` / `#bd93f9`) & Alucard light workbench (`activity.dracula.ts`) | `320–900` (default `480`) | `480×402` |
-| `catppuccin` | Catppuccin Mocha (`#1e1e2e` / `#cba6f7`) & Latte (`#eff1f5` / `#8839ef`) pastel workbench (`pulse.mocha.ts`) | `320–900` (default `480`) | `480×402` |
-| `nord` | Arctic Nord Polar Night (`#2e3440` / `#88c0d0`) & Snow Storm (`#eceff4` / `#5e81ac`) workbench (`arctic.nord.ts`) | `320–900` (default `480`) | `480×402` |
-| `gruvbox` | Retro Gruvbox warm groove dark (`#282828` / `#fe8019` / `#fabd2f`) & cream light (`#fbf1c7`) editor (`groove.gruvbox.rs`) | `320–900` (default `480`) | `480×402` |
-| `monokai` | Monokai Pro spectrum dark (`#2d2a2e` / `#ff6188` / `#ffd866`) & light workbench (`spectrum.monokai.ts`) | `320–900` (default `480`) | `480×402` |
-| `one_dark` | Atom & VS Code One Dark Pro (`#282c34` / `#61afef` / `#c678dd`) & One Light workbench (`index.onedark.tsx`) | `320–900` (default `480`) | `480×402` |
+| `blueprint` | Authentic CAD engineering spec sheet (`DWG WT-01` title block, joined spec table, `[FIG. 01]` frame) | `300–900` (default `480`) | `480×404` |
+| `github` | GitHub Primer repository card with `user / wakatime-stats` header, `Public` pill, multi-row contribution calendar matrix (`4×8` / `4×15`), and `Verified` footer badge | `300–900` (default `480`) | `480×421` |
+| `tokyo_night` | VS Code Tokyo Night workbench with left vertical Activity Bar (`30px`) + split Explorer tree (`▾ EXPLORER` with `const`/`let`/`export` nodes) beside `editor.languages.ts` | `300–900` (default `480`) | `480×318` |
+| `dracula` | Neovim Lua buffer (`NVIM` tabline, numbered gutter lines `01..04` with `vim.g.*` assignments & virtual `-- comments`, `╭─ Telescope Languages ❯` float, and `NORMAL` LuaLine) | `300–900` (default `480`) | `480×420` |
+| `catppuccin` | Cozy macOS pastel window with traffic-light dots, centered address pill, asymmetric hero bento (`1.35fr 1fr`, `✿ Total Coding Time` + stacked pills), and bottom dock capsule | `300–900` (default `480`) | `480×429` |
+| `nord` | Arctic Swiss minimalist layout with borderless typographic header, full-bleed segmented `Frost Spectrum` bar, and hairline-divided ledger (`01 / TOTAL DURATION`, `02 / DAILY PACE`, `03 / PEAK OUTPUT`) | `300–900` (default `480`) | `480×398` |
+| `gruvbox` | Retro TUI multiplexer (`btop` / `lazygit`) with box-drawing frame headers (`┌─[ Coding Activity ]`, `├─[ 01: TELEMETRY GAUGES ]`), 10-cell ASCII VU meter (`■■■■■■■■□□`), and `F1` keycap bar | `300–900` (default `480`) | `480×413` |
+| `monokai` | Sublime Text workbench with active tab close `×`, JSON property cards (`"total_time"`, `"daily_avg"`, `"peak_day"`), and right-hand vertical Sublime Minimap rail (`36px`) | `300–900` (default `480`) | `480×376` |
+| `one_dark` | Atom / JetBrains Fleet toolbar (`⌘ user`, `▶ wakatime`) with reverse split layout (`1fr 152px`) placing `Workspace · Languages` on the left and a vertical `INSPECTOR` column (`✓ OK`) on the right | `300–900` (default `480`) | `480×316` |
 
 ### Dark and light previews
 
@@ -529,11 +529,11 @@ curl -sI "https://your-deployment.vercel.app/api/YOUR_WAKATIME_USERNAME?theme=ed
 
 Every Waka-TRACE theme renders clean vector primitives and CSS variables without base64 bitmaps or embedded webfont blobs. Measured offline example sizes ([`public/examples/manifest.json`](https://github.com/LienThuan04/Waka-TRACE/blob/main/public/examples/manifest.json)):
 
-- `badge` pill: **~6.0 KB** (`5,971 B`)
-- `compact` strip: **~8.1 KB** (`8,060 B`)
-- `terminal` card: **~13.6 KB** (`13,627 B`)
-- Standard full themes (`editorial`, `bento`, `glass`, `wave`, `neon`, `mesh`, `blueprint`, `github`, and the 7 VS Code workbench themes `tokyo_night`, `dracula`, `catppuccin`, `nord`, `gruvbox`, `monokai`, `one_dark`): **~13.9–17.3 KB**
-- `editorial` with `lang_icon=svg` (5 inline `thesvg` language vectors): **~20.4 KB** (`20,385 B`)
+- `badge` pill: **~6.5 KB** (`6,689 B`)
+- `compact` strip: **~8.6 KB** (`8,814 B`)
+- `terminal` card: **~14.0 KB** (`14,345 B`)
+- Standard full themes (`editorial`, `bento`, `glass`, `wave`, `neon`, `mesh`, `blueprint`, `github`, and the 7 VS Code workbench themes `tokyo_night`, `dracula`, `catppuccin`, `nord`, `gruvbox`, `monokai`, `one_dark`): **~14.3–19.1 KB**
+- `editorial` with `lang_icon=svg` (5 inline `thesvg` language vectors): **~20.6 KB** (`21,139 B`)
 
 **Practical tips for fast README loads:**
 - Keep **`lang_icon=dot`** (default) when embedding several full cards side by side, or use **`lang_icon=svg`** selectively on your hero card (still ~20 KB, well inside GitHub Camo limits).
@@ -569,10 +569,11 @@ Every Waka-TRACE theme renders clean vector primitives and CSS variables without
 - WakaTime calculates statistics lazily when an uncached range is requested for the first time.
 - Wait 1–2 minutes and refresh. Self-hosters who configure Upstash Redis (`KV_REST_API_URL` / `KV_REST_API_TOKEN`) automatically serve the previous cached snapshot while WakaTime finishes compiling.
 
-### Time range mismatch
+### Time range mismatch & projects visibility by range
 
 - WakaTime returns HTTP `400` if `?range=last_30_days` (or another explicit range) is requested while your WakaTime public settings only expose a different window (for instance `last_7_days` or `all_time`).
 - Waka-TRACE detects `"time range"` HTTP `400` responses automatically and retries `/users/{username}/stats` (`range=auto`), returning your configured public window seamlessly. To show another range on public profiles, change the public range inside WakaTime Settings.
+- **Projects by range:** WakaTime's public `/users/{username}/stats` endpoint intentionally omits the `projects` array to protect repository names, whereas `/users/current/status_bar/today` (authenticated with your server-side `WAKATIME_API_KEY`) and Wakapi's `/stats/{range}` endpoint include `projects` for that exact range. Waka-TRACE strictly scopes `projects` to the active time range and never mixes `today` projects into historical ranges (`last_7_days`, `last_30_days`, `all_time`, etc.). In **Sample Data** mode, every time range displays its own distinct project roster and durations so you can preview how any range renders.
 
 ### Today range missing in Card Studio
 

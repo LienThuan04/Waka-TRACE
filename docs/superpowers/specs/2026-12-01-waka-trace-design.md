@@ -136,14 +136,14 @@ URL query params ────────► parseOptions() ─► WakaCardOptio
 - **Phase 3+ Extensions (Studio Mesh, CAD Blueprint, GitHub Primer & 7 VS Code Workbenches):**
   9. `mesh` — Hero-first studio poster (`32px` total time directly over a 4-corner mesh wash + floating sheet for languages/projects).
   10. `blueprint` — CAD engineering spec sheet (`DWG WT-01` title block, joined 1px spec table, `[FIG. 01]` frame, `REV 1.0` stamp).
-  11. `github` — GitHub Primer repository card (`user / wakatime-stats`, `Public` badge, 5-level contribution heatmap squares, Primer counter grid, `#0d1117`/`#161b22` dark & `#ffffff`/`#f6f8fa` light).
-  12. `tokyo_night` — VS Code Tokyo Night Storm/Night & Day workbench with active top-bordered editor tab, breadcrumb bar (`telemetry.tokyo.ts`), syntax-token KPI cards (`const`/`let`/`export`), and status bar (`main*`).
-  13. `dracula` — VS Code Dracula dark (`#282a36` / `#ff79c6` / `#bd93f9`) & Alucard light workbench (`activity.dracula.ts`).
-  14. `catppuccin` — Catppuccin Mocha (`#1e1e2e` / `#cba6f7`) & Latte (`#eff1f5` / `#8839ef`) pastel workbench (`pulse.mocha.ts`).
-  15. `nord` — Arctic Nord Polar Night (`#2e3440` / `#88c0d0`) & Snow Storm (`#eceff4` / `#5e81ac`) workbench (`arctic.nord.ts`).
-  16. `gruvbox` — Retro Gruvbox warm groove dark (`#282828` / `#fe8019` / `#fabd2f`) & cream light (`#fbf1c7`) editor (`groove.gruvbox.rs`).
-  17. `monokai` — Monokai Pro spectrum dark (`#2d2a2e` / `#ff6188` / `#ffd866`) & light workbench (`spectrum.monokai.ts`).
-  18. `one_dark` — Atom & VS Code One Dark Pro (`#282c34` / `#61afef` / `#c678dd`) & One Light workbench (`index.onedark.tsx`).
+  11. `github` — GitHub Primer repository card (`user / wakatime-stats`, `Public` badge, 2-column Primer KPI cells paired with a 4-row multi-week contribution calendar matrix, diff-stat squares in the Languages bar, and a `Verified` commit footer).
+  12. `tokyo_night` — VS Code Tokyo Night Storm/Night & Day workbench with a vertical left Activity Bar (`30px`), collapsible Split Explorer Tree (`▾ EXPLORER` with `▸ const totalTime`, `▸ let dailyAvg`, `▸ export peakDay`) beside `editor.languages.ts`, and a bottom status bar (`main*`).
+  13. `dracula` — Neovim Lua Buffer (`NVIM` tabline, `init.lua [+]`, line-numbered gutter `01..04` with `vim.g.total_time` / `vim.g.daily_avg` / `vim.g.peak_day` assignments + `-- virtual-text` comments, floating `╭─ Telescope Languages ❯` window, and `NORMAL` LuaLine status bar).
+  14. `catppuccin` — Catppuccin Mocha (`#1e1e2e` / `#cba6f7`) & Latte (`#eff1f5` / `#8839ef`) macOS rounded window with traffic-light dots (`#f38ba8`, `#f9e2af`, `#a6e3a1`), centered pill address bar, asymmetric pastel Bento (`1.35fr 1fr`) pairing a `✿ Total Coding Time` hero card with stacked side pills, and a bottom capsule dock.
+  15. `nord` — Arctic Swiss Horizon editorial layout (`#2e3440` / `#88c0d0` Polar Night & `#eceff4` / `#5e81ac` Snow Storm) with open header typography, a full-width segmented Frost Spectrum bar, and a borderless 3-column hairline ledger (`01 / TOTAL DURATION`, `02 / DAILY PACE`, `03 / PEAK OUTPUT`).
+  16. `gruvbox` — Retro TUI Multiplexer (`btop` / `lazygit` inspired) with box-drawing frame headers (`┌─[ Coding Activity ]`, `├─[ 01: TELEMETRY GAUGES ]`, `├─[ 02: LANGUAGE ALLOCATION ]`), 10-segment ASCII VU meter bars (`■■■■■■■■□□`), and a bottom `F1` function-key bar.
+  17. `monokai` — Sublime Text workbench (`#2d2a2e` / `#ff6188` / `#ffd866`) with active tab + `×` close glyph, JSON-key metric strip (`"total_time"`, `"daily_avg"`, `"peak_day"`), and a vertical right-hand **Sublime Minimap** rail (`36px`) with a viewport slider box and 18 multi-colored code micro-bars.
+  18. `one_dark` — Atom / JetBrains Fleet workbench (`#282c34` / `#61afef` / `#c678dd`) with a breadcrumb run toolbar (`⌘ user`, `▶ wakatime`) and an inverted split (`1fr 152px`) placing `Workspace · Languages` on the left and a docked `INSPECTOR` column (`✓ OK`) with status-dot metric cards on the right.
 
 ### 6.2 Style Axes & PatternCraft Layers
 

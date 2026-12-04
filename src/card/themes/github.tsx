@@ -24,12 +24,13 @@ import { isLightHex } from "@/lib/waka/colors";
 import type { WakaCardData, WakaErrorInfo } from "@/lib/waka/types";
 import { getCommonSections } from "./editorial";
 
-const OUTER_PAD_Y = 44; // 19px*2 + 2px border + 4px cushion
-const REPO_HEADER_HEIGHT = 54;
-const SECTION_GAP = 12;
-const PRIMER_STATS_HEIGHT = 54;
+const OUTER_PAD_Y = 42; // 18px*2 + 2px border + 4px cushion
+const REPO_HEADER_HEIGHT = 56;
+const SECTION_GAP = 11;
+const CONTRIB_MATRIX_HEIGHT = 82;
+const COMPACT_KPI_HEIGHT = 54;
 const PANEL_PAD_Y = 24;
-const SECTION_TITLE_HEIGHT = 20;
+const SECTION_TITLE_HEIGHT = 22;
 const FOOTER_HEIGHT = 28;
 
 function getGithubPalette(options: WakaCardOptions): EditorialPalette & {
@@ -49,7 +50,7 @@ function getGithubPalette(options: WakaCardOptions): EditorialPalette & {
     const accent = options.accent ?? "#0969da";
     return {
       surface,
-      surfaceSoft: useTranslucentPanels ? "rgba(246, 248, 250, 0.74)" : "#f6f8fa",
+      surfaceSoft: useTranslucentPanels ? "rgba(246, 248, 250, 0.76)" : "#f6f8fa",
       ink: "#292827",
       inkMute: "#59636e",
       inkFaint: "#656d76",
@@ -66,7 +67,7 @@ function getGithubPalette(options: WakaCardOptions): EditorialPalette & {
   const accent = options.accent ?? "#58a6ff";
   return {
     surface,
-    surfaceSoft: useTranslucentPanels ? "rgba(22, 27, 34, 0.56)" : "#161b22",
+    surfaceSoft: useTranslucentPanels ? "rgba(22, 27, 34, 0.58)" : "#161b22",
     ink: "#f0f6fc",
     inkMute: "#8b949e",
     inkFaint: "#6e7681",
@@ -78,6 +79,27 @@ function getGithubPalette(options: WakaCardOptions): EditorialPalette & {
     contribLevels: ["#161b22", "#0e4429", "#006d32", "#26a641", "#39d353"],
     badgeBorder: "#30363d",
   };
+}
+
+function buildContributionGrid(data: WakaCardData, cols: number, rows: number): number[] {
+  const totalCells = cols * rows;
+  const seedStr = `${data.username}-${data.totalSeconds}-${data.languages.map((l) => l.name).join(",")}`;
+  let hash = 2166136261;
+  for (let i = 0; i < seedStr.length; i++) {
+    hash ^= seedStr.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  const cells: number[] = [];
+  for (let idx = 0; idx < totalCells; idx++) {
+    hash ^= idx + 17;
+    hash = Math.imul(hash, 16777619);
+    const unsigned = hash >>> 0;
+    const colWeight = (idx % cols) / Math.max(1, cols - 1);
+    const rawLevel = ((unsigned % 100) + colWeight * 35) / 27;
+    const level = Math.max(1, Math.min(4, Math.floor(rawLevel)));
+    cells.push(unsigned % 7 === 0 ? 0 : level);
+  }
+  return cells;
 }
 
 export function githubMeasure(
@@ -93,7 +115,9 @@ export function githubMeasure(
   if (error) {
     blocks.push(measureStatusNotice(error, width, 72));
   } else {
-    if (sec.kpiCount > 0) blocks.push(PRIMER_STATS_HEIGHT);
+    if (sec.kpiCount > 0) {
+      blocks.push(width >= 410 ? CONTRIB_MATRIX_HEIGHT : COMPACT_KPI_HEIGHT);
+    }
     if (sec.showLangs) {
       blocks.push(
         PANEL_PAD_Y +
@@ -123,15 +147,19 @@ export function GithubCard({ data, options: rawOptions, error }: CardProps) {
   const effectiveMode = resolveEffectiveMode(options.mode, options.bg, options.gradient);
 
   const titleText = truncateText(options.title ?? "Coding Activity", 60);
-  const handleText = truncateText(data.displayName, 26);
+  const handleText = truncateText(data.displayName, 24);
   const rangeLabel = truncateText(data.rangeLabel, 24);
+  const showContribMatrix = size.width >= 410;
+  const heatmapCols = size.width >= 600 ? 15 : size.width >= 460 ? 8 : 6;
+  const heatmapRows = 4;
+  const heatmapCells = buildContributionGrid(data, heatmapCols, heatmapRows);
 
   const css = `
 ${styled.css}
 ${LANGUAGE_CHART_CSS}
 ${PROJECTS_GRID_CSS}
 .wt-gh-inner {
-  padding: 19px 20px;
+  padding: 18px 20px;
   display: flex;
   flex-direction: column;
   gap: ${SECTION_GAP}px;
@@ -139,8 +167,8 @@ ${PROJECTS_GRID_CSS}
 }
 .wt-gh-header {
   height: ${REPO_HEADER_HEIGHT}px;
-  padding: 9px 12px;
-  border-radius: 8px;
+  padding: 8px 12px;
+  border-radius: 6px;
   border: 1px solid ${palette.hairline};
   background: ${palette.surfaceSoft};
   display: flex;
@@ -158,7 +186,7 @@ ${PROJECTS_GRID_CSS}
 .wt-gh-repo-stack {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
   min-width: 0;
 }
 .wt-gh-repo-title-row {
@@ -168,9 +196,9 @@ ${PROJECTS_GRID_CSS}
   min-width: 0;
 }
 .wt-gh-title {
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 600;
-  line-height: 1.25;
+  line-height: 1.2;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -178,7 +206,7 @@ ${PROJECTS_GRID_CSS}
 .wt-gh-public-badge {
   font-size: 10px;
   font-weight: 600;
-  padding: 1px 6px;
+  padding: 1px 7px;
   border-radius: 999px;
   border: 1px solid ${palette.badgeBorder};
   color: ${palette.inkMute};
@@ -190,12 +218,15 @@ ${PROJECTS_GRID_CSS}
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 .wt-gh-header-right {
   display: flex;
-   flex-direction: column;
+  flex-direction: column;
   align-items: flex-end;
-  gap: 5px;
+  gap: 4px;
   flex-shrink: 0;
 }
 .wt-gh-range-pill {
@@ -205,9 +236,45 @@ ${PROJECTS_GRID_CSS}
   border-radius: 999px;
   white-space: nowrap;
 }
-.wt-gh-contrib {
+.wt-gh-star-pill {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 4px;
+  border: 1px solid ${palette.hairline};
+  color: ${palette.inkMute};
+  white-space: nowrap;
+}
+.wt-github-contrib-grid {
+  height: ${CONTRIB_MATRIX_HEIGHT}px;
+  border-radius: 6px;
+  border: 1px solid ${palette.hairline};
+  background: ${palette.surfaceSoft};
+  display: grid;
+  grid-template-columns: auto 1fr;
+  overflow: hidden;
+}
+.wt-gh-heatmap-pane {
+  padding: 8px 10px;
+  border-right: 1px solid ${palette.hairline};
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 5px;
+}
+.wt-gh-heatmap-head {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 9.5px;
+  font-weight: 600;
+}
+.wt-gh-heatmap-matrix {
+  display: grid;
+  grid-template-rows: repeat(${heatmapRows}, 8px);
+  grid-auto-flow: column;
+  grid-auto-columns: 8px;
   gap: 3px;
 }
 .wt-gh-cell {
@@ -216,34 +283,38 @@ ${PROJECTS_GRID_CSS}
   border-radius: 2px;
   border: 1px solid rgba(27, 31, 36, 0.08);
 }
+.wt-gh-kpis-pane {
+  display: grid;
+  min-width: 0;
+}
 .wt-gh-stats {
-  height: ${PRIMER_STATS_HEIGHT}px;
-  border-radius: 8px;
+  height: ${COMPACT_KPI_HEIGHT}px;
+  border-radius: 6px;
   border: 1px solid ${palette.hairline};
   background: ${palette.surfaceSoft};
   display: grid;
   overflow: hidden;
 }
 .wt-gh-stat-cell {
-  padding: 8px 12px;
+  padding: 7px 9px;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 2px;
+  gap: 3px;
   min-width: 0;
 }
 .wt-gh-stat-cell + .wt-gh-stat-cell {
   border-left: 1px solid ${palette.hairline};
 }
 .wt-gh-stat-label {
-  font-size: 10.5px;
+  font-size: 9.5px;
   font-weight: 500;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .wt-gh-stat-val {
-  font-size: 14.5px;
+  font-size: 12.5px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -252,7 +323,7 @@ ${PROJECTS_GRID_CSS}
 }
 .wt-gh-panel {
   padding: 11px 13px;
-  border-radius: 8px;
+  border-radius: 6px;
   border: 1px solid ${palette.hairline};
   background: ${palette.surfaceSoft};
 }
@@ -261,9 +332,20 @@ ${PROJECTS_GRID_CSS}
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 10px;
   padding-bottom: 6px;
   font-size: 11px;
   font-weight: 600;
+}
+.wt-gh-diff-squares {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.wt-gh-diff-sq {
+  width: 7px;
+  height: 7px;
+  border-radius: 1.5px;
 }
 .wt-gh-footer {
   height: ${FOOTER_HEIGHT}px;
@@ -279,6 +361,18 @@ ${PROJECTS_GRID_CSS}
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.wt-gh-verified {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1px solid ${palette.contribLevels[3]};
+  color: ${palette.contribLevels[4]};
+  flex-shrink: 0;
 }
 `;
 
@@ -317,12 +411,14 @@ ${PROJECTS_GRID_CSS}
               <div className="wt-gh-repo-stack">
                 <div className="wt-gh-repo-title-row">
                   <span className="wt-gh-title" style={{ color: palette.accent }}>
-                    {titleText}
+                    {handleText} / {titleText}
                   </span>
                   <span className="wt-gh-public-badge">Public</span>
                 </div>
                 <div className="wt-gh-subtitle" style={{ color: palette.inkMute }}>
-                  {handleText} / {data.source === "wakapi" ? "wakapi-telemetry" : "wakatime-stats"}
+                  <span>⎇ main</span>
+                  <span>·</span>
+                  <span>{data.source === "wakapi" ? "wakapi-compat" : "wakatime-telemetry"}</span>
                 </div>
               </div>
             </div>
@@ -333,15 +429,9 @@ ${PROJECTS_GRID_CSS}
               >
                 {rangeLabel}
               </span>
-              <div className="wt-gh-contrib" aria-hidden="true">
-                {palette.contribLevels.map((lvl, idx) => (
-                  <span
-                    key={`${lvl}-${idx}`}
-                    className="wt-gh-cell"
-                    style={{ backgroundColor: lvl }}
-                  />
-                ))}
-              </div>
+              <span className="wt-gh-star-pill">
+                ★ {data.languages.length} langs
+              </span>
             </div>
           </header>
         )}
@@ -350,49 +440,111 @@ ${PROJECTS_GRID_CSS}
           <StatusNotice error={error} palette={palette} width={size.width} horizontalInset={72} />
         ) : (
           <>
-            {sec.kpiCount > 0 && (
-              <div
-                className="wt-gh-stats"
-                style={{ gridTemplateColumns: `repeat(${sec.kpiCount}, minmax(0, 1fr))` }}
-              >
-                {sec.showTotal && (
-                  <div className="wt-gh-stat-cell">
-                    <span className="wt-gh-stat-label" style={{ color: palette.inkMute }}>
-                      Total commits time
-                    </span>
-                    <span className="wt-gh-stat-val" style={{ color: palette.ink }}>
-                      {truncateText(data.totalText, 18)}
-                    </span>
+            {sec.kpiCount > 0 &&
+              (showContribMatrix ? (
+                <div className="wt-github-contrib-grid">
+                  <div className="wt-gh-heatmap-pane">
+                    <div className="wt-gh-heatmap-head" style={{ color: palette.inkMute }}>
+                      <span>Contributions</span>
+                      <span style={{ color: palette.contribLevels[4] }}>Active</span>
+                    </div>
+                    <div className="wt-gh-heatmap-matrix" aria-hidden="true">
+                      {heatmapCells.map((lvl, idx) => (
+                        <span
+                          key={idx}
+                          className="wt-gh-cell"
+                          style={{ backgroundColor: palette.contribLevels[lvl] }}
+                        />
+                      ))}
+                    </div>
                   </div>
-                )}
-                {sec.showDailyAvg && (
-                  <div className="wt-gh-stat-cell">
-                    <span className="wt-gh-stat-label" style={{ color: palette.inkMute }}>
-                      Daily average
-                    </span>
-                    <span className="wt-gh-stat-val" style={{ color: palette.accent }}>
-                      {truncateText(data.dailyAvgText, 18)}
-                    </span>
+                  <div
+                    className="wt-gh-kpis-pane"
+                    style={{ gridTemplateColumns: `repeat(${sec.kpiCount}, minmax(0, 1fr))` }}
+                  >
+                    {sec.showTotal && (
+                      <div className="wt-gh-stat-cell">
+                        <span className="wt-gh-stat-label" style={{ color: palette.inkMute }}>
+                          Total time
+                        </span>
+                        <span className="wt-gh-stat-val" style={{ color: palette.ink }}>
+                          {truncateText(data.totalText, 16)}
+                        </span>
+                      </div>
+                    )}
+                    {sec.showDailyAvg && (
+                      <div className="wt-gh-stat-cell">
+                        <span className="wt-gh-stat-label" style={{ color: palette.inkMute }}>
+                          Daily average
+                        </span>
+                        <span className="wt-gh-stat-val" style={{ color: palette.accent }}>
+                          {truncateText(data.dailyAvgText, 16)}
+                        </span>
+                      </div>
+                    )}
+                    {sec.showBestDay && data.bestDay && (
+                      <div className="wt-gh-stat-cell">
+                        <span className="wt-gh-stat-label" style={{ color: palette.inkMute }}>
+                          Peak commit day
+                        </span>
+                        <span className="wt-gh-stat-val" style={{ color: palette.ink }}>
+                          {truncateText(data.bestDay.text, 16)}
+                        </span>
+                      </div>
+                    )}
                   </div>
-                )}
-                {sec.showBestDay && data.bestDay && (
-                  <div className="wt-gh-stat-cell">
-                    <span className="wt-gh-stat-label" style={{ color: palette.inkMute }}>
-                      Peak activity
-                    </span>
-                    <span className="wt-gh-stat-val" style={{ color: palette.ink }}>
-                      {truncateText(data.bestDay.text, 18)}
-                    </span>
-                  </div>
-                )}
-              </div>
-            )}
+                </div>
+              ) : (
+                <div
+                  className="wt-gh-stats"
+                  style={{ gridTemplateColumns: `repeat(${sec.kpiCount}, minmax(0, 1fr))` }}
+                >
+                  {sec.showTotal && (
+                    <div className="wt-gh-stat-cell">
+                      <span className="wt-gh-stat-label" style={{ color: palette.inkMute }}>
+                        Total time
+                      </span>
+                      <span className="wt-gh-stat-val" style={{ color: palette.ink }}>
+                        {truncateText(data.totalText, 18)}
+                      </span>
+                    </div>
+                  )}
+                  {sec.showDailyAvg && (
+                    <div className="wt-gh-stat-cell">
+                      <span className="wt-gh-stat-label" style={{ color: palette.inkMute }}>
+                        Daily average
+                      </span>
+                      <span className="wt-gh-stat-val" style={{ color: palette.accent }}>
+                        {truncateText(data.dailyAvgText, 18)}
+                      </span>
+                    </div>
+                  )}
+                  {sec.showBestDay && data.bestDay && (
+                    <div className="wt-gh-stat-cell">
+                      <span className="wt-gh-stat-label" style={{ color: palette.inkMute }}>
+                        Peak activity
+                      </span>
+                      <span className="wt-gh-stat-val" style={{ color: palette.ink }}>
+                        {truncateText(data.bestDay.text, 18)}
+                      </span>
+                    </div>
+                  )}
+                </div>
+              ))}
 
             {sec.showLangs && (
               <section className="wt-gh-panel">
                 <div className="wt-gh-section-head" style={{ color: palette.inkMute }}>
-                  <span>Languages</span>
-                  <span style={{ color: palette.inkFaint }}>{data.languages.length} tracked</span>
+                  <span>Language breakdown</span>
+                  <span className="wt-gh-diff-squares" aria-hidden="true">
+                    {data.languages.slice(0, 5).map((lang) => (
+                      <span
+                        key={lang.name}
+                        className="wt-gh-diff-sq"
+                        style={{ backgroundColor: lang.color }}
+                      />
+                    ))}
+                  </span>
                 </div>
                 <LanguageChart
                   languages={data.languages}
@@ -426,7 +578,8 @@ ${PROJECTS_GRID_CSS}
         {sec.showFooter && (
           <footer className="wt-gh-footer">
             <span className="wt-gh-footer-left" style={{ color: palette.inkMute }}>
-              {sec.footerItems.join("  ·  ")}
+              <span className="wt-gh-verified">Verified</span>
+              <span>{sec.footerItems.join("  ·  ")}</span>
             </span>
             <span style={{ color: palette.inkFaint, flexShrink: 0 }}>
               {data.fromCache ? "Cached · Waka-TRACE" : "Waka-TRACE"}

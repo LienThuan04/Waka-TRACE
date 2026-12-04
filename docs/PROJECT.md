@@ -1,7 +1,7 @@
 # Waka-TRACE — Telemetry Render & Activity Coding Engine (Coding Activity Card & Card Studio)
 
 - Repo: `github.com/LienThuan04/Waka-TRACE` (branch **`main`**), phát triển và duy trì bởi `LianHarman(LienThuan04)`. Giấy phép: `LICENSE` (MIT).
-- Trạng thái hiện tại: **Đã hoàn thiện Pha 0–5 & mở rộng lên 18 Themes + 14 PatternCraft Patterns** (UI Studio, 18 themes bao gồm GitHub Primer & 7 theme VS Code Workbench, 14 background patterns sắc nét, 31 logo IDE hoạt động & 57 logo ngôn ngữ `thesvg`, gating phạm vi API key chủ host, 72 SVG mẫu offline, 112 unit tests, tài liệu README / Wiki / Cloudflare Deploy Guide). Chưa commit/push khi chưa được người dùng yêu cầu.
+- Trạng thái hiện tại: **Đã hoàn thiện Pha 0–5 & mở rộng lên 18 Themes (8 kiến trúc độc lập cho GitHub & VS Code) + 14 PatternCraft Patterns** (UI Studio, 18 themes với bố cục & `measure()` độc lập, 14 background patterns sắc nét, 31 logo IDE hoạt động & 57 logo ngôn ngữ `thesvg`, tách biệt nghiêm ngặt dữ liệu `projects` theo từng mốc `Time range`, gating phạm vi API key chủ host, 72 SVG mẫu offline, 115 unit tests, tài liệu README / Wiki / Cloudflare Deploy Guide). Chưa commit/push khi chưa được người dùng yêu cầu.
 - Stack (đồng bộ với `Discord-PULSE`): Next.js `16.4.6` (App Router, `src/`), React `19.3.1`, TypeScript `6.0.3` (strict), Zod `4.6.7`, CSS Modules + CSS variables (không Tailwind, không UI kit), Vitest `5.1.2`, ESLint `9.39.5` flat config, `pnpm@12.21.0`, Node `>=22.0.0` (`24.x`). Sẵn sàng dual deploy lên Vercel và Cloudflare Workers (`@opennextjs/cloudflare` + `wrangler`).
 
 ## Hệ sinh thái 3 card Live Presence

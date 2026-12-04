@@ -218,4 +218,38 @@ describe("fetchWakaStats", () => {
     expect(storeFallback.complete).toBe(false);
     expect(storeFallback.data.fromCache).toBe(true);
   });
+
+  it("keeps range projects strictly scoped to the requested range without mixing today projects into historical ranges", async () => {
+    const requestedUrls: string[] = [];
+    const fetchStrictRange: typeof fetch = async (input) => {
+      const url = String(input);
+      requestedUrls.push(url);
+      return mockJsonResponse(200, activeFixture);
+    };
+
+    const res = await fetchWakaStats("66e506fe-4593-425e-9957-fefffdd20a83", {
+      source: "wakatime",
+      range: "last_7_days",
+      displayName: "LianHarman",
+      maxLangs: 5,
+      maxProjects: 3,
+      hideOther: false,
+      fetchImpl: fetchStrictRange,
+      env: {
+        WAKATIME_API_KEY: "waka_secret_test",
+        WAKATIME_OWNER_USERNAME: "66e506fe-4593-425e-9957-fefffdd20a83",
+      },
+    });
+
+    expect(requestedUrls).toEqual([
+      "https://wakatime.com/api/v1/users/66e506fe-4593-425e-9957-fefffdd20a83/stats/last_7_days",
+    ]);
+    expect(res.status).toBe("ok");
+    expect(res.data.projects.map((p) => p.name)).toEqual([
+      "Waka-TRACE",
+      "Discord-PULSE",
+      "Spotify-SPARK",
+    ]);
+  });
 });
+

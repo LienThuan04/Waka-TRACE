@@ -29,7 +29,7 @@ const OUTER_PAD_Y = 44; // 19px*2 + 2px border + 4px cushion
 const TITLE_BLOCK_HEIGHT = 64;
 const SECTION_GAP = 12;
 const SPEC_TABLE_HEIGHT = 50;
-const SCHEMATIC_PAD_Y = 26; // 11px*2 + 2px border + 2px cushion
+const SCHEMATIC_PAD_Y = 28; // 11px*2 + 2px border + 4px frame-head cushion
 const SECTION_TITLE_HEIGHT = 20;
 const FOOTER_HEIGHT = 28;
 
@@ -220,7 +220,7 @@ ${PROJECTS_GRID_CSS}
       <style>{css}</style>
       {showNativeBlueprint && (
         <div className="wt-style-bg" aria-hidden="true">
-          <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} fill="none">
+          <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} fill="none" style={{ display: "block" }}>
             <defs>
               <pattern id={bpPatternId} width="40" height="40" patternUnits="userSpaceOnUse">
                 <path

@@ -46,14 +46,14 @@ const THEME_BLURBS: Readonly<Record<string, string>> = {
   badge: "Compact 32px shields pill",
   mesh: "Hero typography over mesh wash",
   blueprint: "CAD title-block & spec sheet",
-  github: "GitHub Primer repo & contrib strip",
-  tokyo_night: "VS Code Tokyo Night workbench",
-  dracula: "VS Code Dracula dark & Alucard",
-  catppuccin: "Catppuccin Mocha & Latte workbench",
-  nord: "Arctic Nord Polar & Snow Storm",
-  gruvbox: "Retro Gruvbox warm groove editor",
-  monokai: "Monokai Pro spectrum workbench",
-  one_dark: "Atom & VS Code One Dark Pro",
+  github: "Repo card & contribution heatmap matrix",
+  tokyo_night: "Activity bar & split explorer tree",
+  dracula: "Neovim Lua buffer & Telescope floating",
+  catppuccin: "Cozy macOS window & pastel pill bento",
+  nord: "Arctic Swiss ledger & frost spectrum",
+  gruvbox: "Retro TUI box frame & VU block gauges",
+  monokai: "Sublime tabs & live code minimap strip",
+  one_dark: "Atom toolbar & right inspector dock",
 };
 
 const ACCENT_SWATCHES: readonly ColorSwatch[] = [
@@ -844,6 +844,42 @@ export function CardStudio({
                       );
                     })}
                 </div>
+
+                {dataMode === "live" &&
+                  !effectiveError &&
+                  effectiveOptions.source === "wakatime" &&
+                  ((!options.hide_projects && effectiveData.projects.length === 0) ||
+                    (!options.hide_best_day && !effectiveData.bestDay) ||
+                    (effectiveOptions.range !== "auto" &&
+                      effectiveOptions.range !== "today" &&
+                      effectiveData.range !== effectiveOptions.range)) && (
+                    <p
+                      style={{
+                        margin: "12px 0 0",
+                        padding: "10px 12px",
+                        borderRadius: "8px",
+                        backgroundColor: "rgba(21, 85, 85, 0.08)",
+                        border: "1px solid rgba(21, 85, 85, 0.22)",
+                        fontSize: "12px",
+                        lineHeight: "17px",
+                        color: "#3e3c3a",
+                      }}
+                    >
+                      <strong>WakaTime Public API note:</strong>{" "}
+                      {effectiveOptions.range !== "auto" &&
+                      effectiveOptions.range !== "today" &&
+                      effectiveData.range !== effectiveOptions.range
+                        ? `WakaTime locks public "/stats/{range}" requests to your profile's configured public range (${effectiveData.rangeLabel}). `
+                        : ""}
+                      {!options.hide_projects && effectiveData.projects.length === 0
+                        ? 'WakaTime public "/stats" does not expose project breakdowns (only "today" via plugin API key or Wakapi returns range projects). '
+                        : ""}
+                      {!options.hide_best_day && !effectiveData.bestDay
+                        ? 'This range payload has no "best_day" record from WakaTime. '
+                        : ""}
+                      Switch to <strong>Sample Data</strong> to preview how every range and section renders.
+                    </p>
+                  )}
               </div>
             </div>
 

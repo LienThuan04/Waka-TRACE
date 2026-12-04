@@ -11,7 +11,7 @@ The shared card tree renders both the GitHub README SVG snapshot (`/api/[usernam
 - `src/card/types.ts`: `CardProps`, `CardSize`, `CardError`, `ThemeDefinition`.
 - `src/card/theme-registry.ts`: `themes`, `THEME_NAMES`, `THEME_WIDTHS`, and `getTheme(name)` (falls back to `editorial`).
 - `src/card/parts/`: Shared header, summary metrics, language charts, editor/OS/project strips, and error/private/compiling fallbacks.
-- `src/card/themes/<name>.tsx` (plus `src/card/themes/vscode-themes.tsx` for the shared VS Code workbench layout used by `tokyo_night`, `dracula`, `catppuccin`, `nord`, `gruvbox`, `monokai`, `one_dark`): Theme component, deterministic layout calculator, and `ThemeDefinition`. CSS is scoped under `.wt-<name>` (or `.wt-vscode-workbench`) with `wt-` prefixed keyframes.
+- `src/card/themes/<name>.tsx` (plus `src/card/themes/vscode-themes.tsx` which implements 7 distinct editor-inspired layout architectures and dedicated `measure()` calculators for `tokyo_night`, `dracula`, `catppuccin`, `nord`, `gruvbox`, `monokai`, and `one_dark`): Theme component, deterministic layout calculator, and `ThemeDefinition`. CSS is scoped under `.wt-<name>` with `wt-` prefixed keyframes.
 - `src/lib/svg/render.tsx`: Synchronous `renderSvg(data, options, error?)` wrapping `renderToStaticMarkup` (`react-dom/server.edge`) inside `<svg><foreignObject><div xmlns="http://www.w3.org/1999/xhtml">...`.
 
 ```ts

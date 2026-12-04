@@ -219,6 +219,7 @@ export function LanguageChart({
   palette,
 }: LanguageChartProps) {
   if (languages.length === 0) return null;
+  const animKey = animated ? "anim" : "static";
 
   if (chartStyle === "stacked") {
     const totalPercent = languages.reduce((sum, l) => sum + l.percent, 0) || 1;
@@ -235,7 +236,7 @@ export function LanguageChart({
             const widthPct = Math.max(2, (lang.percent / totalPercent) * 100);
             return (
               <div
-                key={lang.name}
+                key={`${lang.name}-${animKey}`}
                 className={animated ? "wt-bar-fill wt-bar-animated" : "wt-bar-fill"}
                 style={{
                   width: `${widthPct.toFixed(2)}%`,
@@ -276,8 +277,8 @@ export function LanguageChart({
       <div className="wt-pills-grid">
         {languages.map((lang) => (
           <div
-            key={lang.name}
-            className="wt-lang-pill"
+            key={`${lang.name}-${animKey}`}
+            className={animated ? "wt-lang-pill wt-pop-animated" : "wt-lang-pill"}
             style={{
               backgroundColor: palette.surfaceSoft,
               borderColor: palette.hairline,
@@ -325,7 +326,15 @@ export function LanguageChart({
 
     return (
       <div className="wt-ring-wrap">
-        <svg width="88" height="88" viewBox="0 0 88 88" aria-hidden="true" style={{ flexShrink: 0 }}>
+        <svg
+          key={animKey}
+          className={animated ? "wt-ring-animated" : undefined}
+          width="88"
+          height="88"
+          viewBox="0 0 88 88"
+          aria-hidden="true"
+          style={{ flexShrink: 0 }}
+        >
           <circle
             cx="44"
             cy="44"
@@ -381,7 +390,7 @@ export function LanguageChart({
         {languages.map((lang) => {
           const litCount = Math.max(1, Math.min(10, Math.round(lang.percent / 10)));
           return (
-            <div key={lang.name} className="wt-lang-segment-row">
+            <div key={`${lang.name}-${animKey}`} className="wt-lang-segment-row">
               <div className="wt-lang-label">
                 <LanguageMarker
                   name={lang.name}
@@ -397,7 +406,10 @@ export function LanguageChart({
                 </span>
               </div>
               <div style={{ display: "flex", alignItems: "center", gap: "8px", flexShrink: 0 }}>
-                <div className="wt-segments" aria-hidden="true">
+                <div
+                  className={animated ? "wt-segments wt-pop-animated" : "wt-segments"}
+                  aria-hidden="true"
+                >
                   {Array.from({ length: 10 }, (_, idx) => (
                     <span
                       key={idx}
@@ -447,6 +459,7 @@ export function LanguageChart({
             </div>
             <div className="wt-bar-track" style={{ backgroundColor: palette.barTrack }}>
               <div
+                key={animKey}
                 className={animated ? "wt-bar-fill wt-bar-animated" : "wt-bar-fill"}
                 style={{
                   width: `${barWidth}%`,

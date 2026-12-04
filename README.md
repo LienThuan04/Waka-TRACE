@@ -44,14 +44,14 @@ Every theme supports `dark` and `light` modes, deterministic height measurement 
 | `badge` · compact 32px shields pill | <img src="public/examples/badge-dark.svg" width="280" alt="Badge theme" /> |
 | `mesh` · hero typography over mesh wash | <img src="public/examples/mesh-dark.svg" width="380" alt="Mesh theme" /> |
 | `blueprint` · CAD title-block & spec sheet | <img src="public/examples/blueprint-dark.svg" width="380" alt="Blueprint theme" /> |
-| `github` · GitHub Primer repo & contribution strip | <img src="public/examples/github-dark.svg" width="380" alt="GitHub theme" /> |
-| `tokyo_night` · VS Code Tokyo Night workbench | <img src="public/examples/tokyo_night-dark.svg" width="380" alt="Tokyo Night theme" /> |
-| `dracula` · VS Code Dracula dark & Alucard | <img src="public/examples/dracula-dark.svg" width="380" alt="Dracula theme" /> |
-| `catppuccin` · Catppuccin Mocha & Latte workbench | <img src="public/examples/catppuccin-dark.svg" width="380" alt="Catppuccin theme" /> |
-| `nord` · Arctic Nord Polar & Snow Storm | <img src="public/examples/nord-dark.svg" width="380" alt="Nord theme" /> |
-| `gruvbox` · Retro Gruvbox warm groove editor | <img src="public/examples/gruvbox-dark.svg" width="380" alt="Gruvbox theme" /> |
-| `monokai` · Monokai Pro spectrum workbench | <img src="public/examples/monokai-dark.svg" width="380" alt="Monokai Pro theme" /> |
-| `one_dark` · Atom & VS Code One Dark Pro | <img src="public/examples/one_dark-dark.svg" width="380" alt="One Dark Pro theme" /> |
+| `github` · Primer repo card & contribution matrix | <img src="public/examples/github-dark.svg" width="380" alt="GitHub theme" /> |
+| `tokyo_night` · Activity bar & split Explorer tree | <img src="public/examples/tokyo_night-dark.svg" width="380" alt="Tokyo Night theme" /> |
+| `dracula` · Neovim Lua buffer & Telescope float | <img src="public/examples/dracula-dark.svg" width="380" alt="Dracula theme" /> |
+| `catppuccin` · macOS window, bento capsules & dock | <img src="public/examples/catppuccin-dark.svg" width="380" alt="Catppuccin theme" /> |
+| `nord` · Arctic Swiss grid & frost spectrum | <img src="public/examples/nord-dark.svg" width="380" alt="Nord theme" /> |
+| `gruvbox` · Retro TUI multiplexer & VU gauges | <img src="public/examples/gruvbox-dark.svg" width="380" alt="Gruvbox theme" /> |
+| `monokai` · Sublime tab chrome & vertical minimap | <img src="public/examples/monokai-dark.svg" width="380" alt="Monokai Pro theme" /> |
+| `one_dark` · Atom toolbar & right-hand Inspector | <img src="public/examples/one_dark-dark.svg" width="380" alt="One Dark Pro theme" /> |
 | **Coming soon** · more themes in development | Have an idea? [Suggest a theme or feature](https://github.com/LienThuan04) |
 
 ## Options
@@ -106,7 +106,7 @@ All 34 snake_case parameters work on `/api/{username}` and `/live/{username}` wh
 
 - Every standard range (`auto`, `last_7_days`, `last_30_days`, `last_6_months`, `last_year`, `all_time`) uses WakaTime's unauthenticated public `/users/{username}/stats` API as long as the user turns on the two public checkboxes in WakaTime Profile Settings.
 - Users should **never** paste their personal WakaTime API key into third-party websites.
-- Only `range=today` (in-progress same-day activity before daily aggregation completes) or private profiles require a WakaTime API key.
+- Only `range=today` (in-progress same-day activity via `/users/current/status_bar/today`) uses the server-side `WAKATIME_API_KEY`. Note that WakaTime's public `/users/{username}/stats` endpoint intentionally omits `projects` (to protect repository names) and locks requests to the profile's configured public range, whereas `range=today` (with owner API key) and `source=wakapi` return range-scoped `projects`. Each time range strictly renders its own upstream payload without mixing `today` projects into historical ranges.
 - In Card Studio, `today` is **automatically hidden** from the **Time range** dropdown unless:
   1. `source` is `wakatime`, **and**
   2. `WAKATIME_API_KEY` + `WAKATIME_OWNER_USERNAME` are configured on the server, **and**

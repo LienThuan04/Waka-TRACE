@@ -69,4 +69,48 @@ describe("normalizeStats & helpers", () => {
     expect(formatDuration(3660)).toBe("1 hr 1 min");
     expect(formatDuration(7320)).toBe("2 hrs 2 mins");
   });
+
+  it("derives bestDay from raw.days when raw.best_day is omitted and keeps bestDay null when neither exists", () => {
+    const rawWithDays = {
+      ...activeFixture.data,
+      best_day: null,
+      days: [
+        { date: "2026-11-27", grand_total: { total_seconds: 7200, text: "2 hrs" } },
+        { date: "2026-11-28", grand_total: { total_seconds: 18000, text: "5 hrs" } },
+      ],
+    };
+
+    const data = normalizeStats(rawWithDays, {
+      username: "66e506fe-4593-425e-9957-fefffdd20a83",
+      displayName: "LianHarman",
+      source: "wakatime",
+      requestedRange: "last_7_days",
+      maxLangs: 5,
+      maxProjects: 3,
+      hideOther: false,
+    });
+
+    expect(data.bestDay).toEqual({
+      date: "2026-11-28",
+      totalSeconds: 18000,
+      text: "5 hrs",
+    });
+
+    const rawWithoutDays = {
+      ...activeFixture.data,
+      best_day: null,
+      days: [],
+    };
+    const dataNoBest = normalizeStats(rawWithoutDays, {
+      username: "66e506fe-4593-425e-9957-fefffdd20a83",
+      displayName: "LianHarman",
+      source: "wakatime",
+      requestedRange: "last_7_days",
+      maxLangs: 5,
+      maxProjects: 3,
+      hideOther: false,
+    });
+    expect(dataNoBest.bestDay).toBeNull();
+  });
 });
+

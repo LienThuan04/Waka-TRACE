@@ -68,12 +68,13 @@ function measureHeroHeight(
   showTotal: boolean,
   hasSubStats: boolean,
 ): number {
+  const eyebrowH = showHeader ? 18 + 6 : 0;
   if (showTotal) {
-    // Eyebrow (18) + Hero total (36) + optional inline stats (20) + 6px vertical gaps
-    return 18 + 6 + 36 + (hasSubStats ? 6 + 20 : 0);
+    // Optional eyebrow (18+6) + Hero total (36) + optional inline stats (20+6)
+    return eyebrowH + 36 + (hasSubStats ? 6 + 20 : 0);
   }
   if (hasSubStats) {
-    return (showHeader ? 18 + 6 : 0) + 22;
+    return eyebrowH + 22;
   }
   return showHeader ? 24 : 0;
 }
@@ -101,7 +102,7 @@ export function meshMeasure(
         ? SECTION_TITLE_HEIGHT + measureLanguageChart(data.languages, options.chart_style)
         : 0;
       const projH = sec.showProjects
-        ? SECTION_TITLE_HEIGHT + measureProjectsGrid(data.projects.length, width)
+        ? SECTION_TITLE_HEIGHT + measureProjectsGrid(data.projects.length, width - 10)
         : 0;
       const divider = sec.showLangs && sec.showProjects ? SHEET_INTERNAL_DIVIDER : 0;
       blocks.push(SHEET_PAD_Y + langH + divider + projH);
@@ -283,7 +284,7 @@ ${PROJECTS_GRID_CSS}
           <>
             {heroHeight > 0 && (
               <div className="wt-mesh-hero" style={{ height: `${heroHeight}px` }}>
-                {(sec.showHeader || sec.showTotal) && (
+                {sec.showHeader && (
                   <div
                     className="wt-mesh-eyebrow"
                     style={{ color: options.accent ? palette.accent : palette.inkMute }}

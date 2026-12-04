@@ -282,27 +282,25 @@ ${PROJECTS_GRID_CSS}
                   </div>
                 </div>
 
-                <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: "8px", minWidth: 0 }}>
-                  <div style={{ minWidth: 0 }}>
-                    <div
-                      style={{
-                        fontSize: "10px",
-                        textTransform: "uppercase",
-                        letterSpacing: "0.6px",
-                        color: headerMute,
-                        marginBottom: "2px",
-                      }}
-                    >
-                      {sec.showTotal ? "Total Coded" : topLang ? "Top Language" : "Activity"}
+                <div style={{ display: "flex", alignItems: "flex-end", justifyContent: sec.showTotal ? "space-between" : "flex-end", gap: "8px", minWidth: 0 }}>
+                  {sec.showTotal && (
+                    <div style={{ minWidth: 0 }}>
+                      <div
+                        style={{
+                          fontSize: "10px",
+                          textTransform: "uppercase",
+                          letterSpacing: "0.6px",
+                          color: headerMute,
+                          marginBottom: "2px",
+                        }}
+                      >
+                        Total Coded
+                      </div>
+                      <div className="wt-bento-hero-total" style={{ color: headerInk }}>
+                        {truncateText(data.totalText, 16)}
+                      </div>
                     </div>
-                    <div className="wt-bento-hero-total" style={{ color: headerInk }}>
-                      {sec.showTotal
-                        ? truncateText(data.totalText, 16)
-                        : topLang
-                          ? truncateText(topLang.name, 14)
-                          : "Active"}
-                    </div>
-                  </div>
+                  )}
                   <span
                     style={{
                       flexShrink: 0,
@@ -412,21 +410,23 @@ ${PROJECTS_GRID_CSS}
                   </div>
                 </div>
               </div>
-              <div style={{ textAlign: "right", flexShrink: 0 }}>
-                <div
-                  style={{
-                    fontSize: "10px",
-                    textTransform: "uppercase",
-                    letterSpacing: "0.6px",
-                    color: headerMute,
-                  }}
-                >
-                  Total Coded
+              {sec.showTotal && (
+                <div style={{ textAlign: "right", flexShrink: 0 }}>
+                  <div
+                    style={{
+                      fontSize: "10px",
+                      textTransform: "uppercase",
+                      letterSpacing: "0.6px",
+                      color: headerMute,
+                    }}
+                  >
+                    Total Coded
+                  </div>
+                  <div className="wt-bento-hero-total" style={{ color: headerInk }}>
+                    {truncateText(data.totalText, 16)}
+                  </div>
                 </div>
-                <div className="wt-bento-hero-total" style={{ color: headerInk }}>
-                  {truncateText(data.totalText, 16)}
-                </div>
-              </div>
+              )}
             </header>
           )
         ) : (

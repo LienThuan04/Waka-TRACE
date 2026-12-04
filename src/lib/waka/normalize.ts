@@ -144,14 +144,6 @@ export function normalizeStats(raw: RawWakaStatsData, ctx: NormalizeContext): Wa
       : raw.human_readable_daily_average_including_other_language ?? raw.human_readable_daily_average)?.trim() ||
     formatDuration(dailyAvgSeconds);
 
-  const bestDay: WakaBestDay | null = raw.best_day
-    ? {
-        date: raw.best_day.date,
-        totalSeconds: raw.best_day.total_seconds ?? 0,
-        text: raw.best_day.text?.trim() || formatDuration(raw.best_day.total_seconds ?? 0),
-      }
-    : null;
-
   const days: WakaDayPoint[] = (raw.days ?? [])
     .filter((d) => Boolean(d.grand_total))
     .map((d) => ({
@@ -159,6 +151,25 @@ export function normalizeStats(raw: RawWakaStatsData, ctx: NormalizeContext): Wa
       totalSeconds: d.grand_total?.total_seconds ?? 0,
       text: d.grand_total?.text?.trim() || formatDuration(d.grand_total?.total_seconds ?? 0),
     }));
+
+  const peakDayFromDays =
+    days.length > 0
+      ? days.reduce((best, curr) => (curr.totalSeconds > best.totalSeconds ? curr : best), days[0]!)
+      : null;
+
+  const bestDay: WakaBestDay | null = raw.best_day
+    ? {
+        date: raw.best_day.date,
+        totalSeconds: raw.best_day.total_seconds ?? 0,
+        text: raw.best_day.text?.trim() || formatDuration(raw.best_day.total_seconds ?? 0),
+      }
+    : peakDayFromDays && peakDayFromDays.totalSeconds > 0
+      ? {
+          date: peakDayFromDays.date,
+          totalSeconds: peakDayFromDays.totalSeconds,
+          text: peakDayFromDays.text,
+        }
+      : null;
 
   return {
     username: ctx.username,

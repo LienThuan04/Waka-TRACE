@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" width="480" height="394" viewBox="0 0 480 394" role="img" aria-label="LianHarman&#x27;s coding activity"><foreignObject x="0" y="0" width="480" height="394"><div xmlns="http://www.w3.org/1999/xhtml"><div class="wt-root wt-font-default wt-border-subtle wt-github wt-github-repo" style="width:480px;height:394px;background:#ffffff;color:#292827;border-radius:16px;border:1px solid #d0d7de;font-family:var(--font-inter), &quot;Inter&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif"><style>
+<?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" width="480" height="421" viewBox="0 0 480 421" role="img" aria-label="LianHarman&#x27;s coding activity"><foreignObject x="0" y="0" width="480" height="421"><div xmlns="http://www.w3.org/1999/xhtml"><div class="wt-root wt-font-default wt-border-subtle wt-github wt-github-repo" style="width:480px;height:421px;background:#ffffff;color:#292827;border-radius:16px;border:1px solid #d0d7de;font-family:var(--font-inter), &quot;Inter&quot;, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif"><style>
 .wt-root { position: relative; overflow: hidden; isolation: isolate; box-sizing: border-box; font-family: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
 .wt-font-default { font-family: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
 .wt-root *, .wt-root *::before, .wt-root *::after { box-sizing: border-box; }
@@ -10,9 +10,23 @@
   from { transform: scaleX(0); transform-origin: left center; }
   to { transform: scaleX(1); transform-origin: left center; }
 }
+@keyframes wtPopIn {
+  from { opacity: 0; transform: scale(0.88); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes wtRingSpin {
+  from { opacity: 0; transform: rotate(-18deg) scale(0.92); transform-origin: 44px 44px; }
+  to { opacity: 1; transform: rotate(0deg) scale(1); transform-origin: 44px 44px; }
+}
 @media (prefers-reduced-motion: no-preference) {
   .wt-bar-animated {
     animation: wtGrow 550ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .wt-pop-animated {
+    animation: wtPopIn 450ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .wt-ring-animated {
+    animation: wtRingSpin 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 }
 
@@ -191,16 +205,16 @@
 }
 
 .wt-gh-inner {
-  padding: 19px 20px;
+  padding: 18px 20px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 11px;
   height: 100%;
 }
 .wt-gh-header {
-  height: 54px;
-  padding: 9px 12px;
-  border-radius: 8px;
+  height: 56px;
+  padding: 8px 12px;
+  border-radius: 6px;
   border: 1px solid #d0d7de;
   background: #f6f8fa;
   display: flex;
@@ -218,7 +232,7 @@
 .wt-gh-repo-stack {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
   min-width: 0;
 }
 .wt-gh-repo-title-row {
@@ -228,9 +242,9 @@
   min-width: 0;
 }
 .wt-gh-title {
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 600;
-  line-height: 1.25;
+  line-height: 1.2;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -238,7 +252,7 @@
 .wt-gh-public-badge {
   font-size: 10px;
   font-weight: 600;
-  padding: 1px 6px;
+  padding: 1px 7px;
   border-radius: 999px;
   border: 1px solid #d0d7de;
   color: #59636e;
@@ -250,12 +264,15 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 .wt-gh-header-right {
   display: flex;
-   flex-direction: column;
+  flex-direction: column;
   align-items: flex-end;
-  gap: 5px;
+  gap: 4px;
   flex-shrink: 0;
 }
 .wt-gh-range-pill {
@@ -265,9 +282,45 @@
   border-radius: 999px;
   white-space: nowrap;
 }
-.wt-gh-contrib {
+.wt-gh-star-pill {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 4px;
+  border: 1px solid #d0d7de;
+  color: #59636e;
+  white-space: nowrap;
+}
+.wt-github-contrib-grid {
+  height: 82px;
+  border-radius: 6px;
+  border: 1px solid #d0d7de;
+  background: #f6f8fa;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  overflow: hidden;
+}
+.wt-gh-heatmap-pane {
+  padding: 8px 10px;
+  border-right: 1px solid #d0d7de;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 5px;
+}
+.wt-gh-heatmap-head {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 9.5px;
+  font-weight: 600;
+}
+.wt-gh-heatmap-matrix {
+  display: grid;
+  grid-template-rows: repeat(4, 8px);
+  grid-auto-flow: column;
+  grid-auto-columns: 8px;
   gap: 3px;
 }
 .wt-gh-cell {
@@ -276,34 +329,38 @@
   border-radius: 2px;
   border: 1px solid rgba(27, 31, 36, 0.08);
 }
+.wt-gh-kpis-pane {
+  display: grid;
+  min-width: 0;
+}
 .wt-gh-stats {
   height: 54px;
-  border-radius: 8px;
+  border-radius: 6px;
   border: 1px solid #d0d7de;
   background: #f6f8fa;
   display: grid;
   overflow: hidden;
 }
 .wt-gh-stat-cell {
-  padding: 8px 12px;
+  padding: 7px 9px;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 2px;
+  gap: 3px;
   min-width: 0;
 }
 .wt-gh-stat-cell + .wt-gh-stat-cell {
   border-left: 1px solid #d0d7de;
 }
 .wt-gh-stat-label {
-  font-size: 10.5px;
+  font-size: 9.5px;
   font-weight: 500;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .wt-gh-stat-val {
-  font-size: 14.5px;
+  font-size: 12.5px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -312,18 +369,29 @@
 }
 .wt-gh-panel {
   padding: 11px 13px;
-  border-radius: 8px;
+  border-radius: 6px;
   border: 1px solid #d0d7de;
   background: #f6f8fa;
 }
 .wt-gh-section-head {
-  height: 20px;
+  height: 22px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 10px;
   padding-bottom: 6px;
   font-size: 11px;
   font-weight: 600;
+}
+.wt-gh-diff-squares {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.wt-gh-diff-sq {
+  width: 7px;
+  height: 7px;
+  border-radius: 1.5px;
 }
 .wt-gh-footer {
   height: 28px;
@@ -339,5 +407,17 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
-</style><div class="wt-content-layer wt-gh-inner"><header class="wt-gh-header"><div class="wt-gh-repo-left"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 100 100" fill="none" aria-hidden="true" data-ide="vscode" style="flex-shrink:0;display:block"><mask id="wt-ide-vscode-light-66e506fe-4593-425e-9957--a" width="100" height="100" x="0" y="0" mask-type="alpha" maskUnits="userSpaceOnUse"><path fill="#fff" fill-rule="evenodd" d="M70.912 99.317a6.223 6.223 0 0 0 4.96-.19l20.589-9.907A6.25 6.25 0 0 0 100 83.587V16.413a6.25 6.25 0 0 0-3.54-5.632L75.874.874a6.226 6.226 0 0 0-7.104 1.21L29.355 38.04 12.187 25.01a4.162 4.162 0 0 0-5.318.236l-5.506 5.009a4.168 4.168 0 0 0-.004 6.162L16.247 50 1.36 63.583a4.168 4.168 0 0 0 .004 6.162l5.506 5.01a4.162 4.162 0 0 0 5.318.236l17.168-13.032L68.77 97.917a6.217 6.217 0 0 0 2.143 1.4ZM75.015 27.3 45.11 50l29.906 22.701V27.3Z" clip-rule="evenodd"/></mask><g mask="url(#wt-ide-vscode-light-66e506fe-4593-425e-9957--a)"><path fill="#0065A9" d="M96.461 10.796 75.857.876a6.23 6.23 0 0 0-7.107 1.207l-67.451 61.5a4.167 4.167 0 0 0 .004 6.162l5.51 5.009a4.167 4.167 0 0 0 5.32.236l81.228-61.62c2.725-2.067 6.639-.124 6.639 3.297v-.24a6.25 6.25 0 0 0-3.539-5.63Z"/><g filter="url(#wt-ide-vscode-light-66e506fe-4593-425e-9957--b)"><path fill="#007ACC" d="m96.461 89.204-20.604 9.92a6.229 6.229 0 0 1-7.107-1.207l-67.451-61.5a4.167 4.167 0 0 1 .004-6.162l5.51-5.009a4.167 4.167 0 0 1 5.32-.236l81.228 61.62c2.725 2.067 6.639.124 6.639-3.297v.24a6.25 6.25 0 0 1-3.539 5.63Z"/></g><g filter="url(#wt-ide-vscode-light-66e506fe-4593-425e-9957--c)"><path fill="#1F9CF0" d="M75.858 99.126a6.232 6.232 0 0 1-7.108-1.21c2.306 2.307 6.25.674 6.25-2.588V4.672c0-3.262-3.944-4.895-6.25-2.589a6.232 6.232 0 0 1 7.108-1.21l20.6 9.908A6.25 6.25 0 0 1 100 16.413v67.174a6.25 6.25 0 0 1-3.541 5.633l-20.601 9.906Z"/></g><path fill="url(#wt-ide-vscode-light-66e506fe-4593-425e-9957--d)" fill-rule="evenodd" d="M70.851 99.317a6.224 6.224 0 0 0 4.96-.19L96.4 89.22a6.25 6.25 0 0 0 3.54-5.633V16.413a6.25 6.25 0 0 0-3.54-5.632L75.812.874a6.226 6.226 0 0 0-7.104 1.21L29.294 38.04 12.126 25.01a4.162 4.162 0 0 0-5.317.236l-5.507 5.009a4.168 4.168 0 0 0-.004 6.162L16.186 50 1.298 63.583a4.168 4.168 0 0 0 .004 6.162l5.507 5.009a4.162 4.162 0 0 0 5.317.236L29.294 61.96l39.414 35.958a6.218 6.218 0 0 0 2.143 1.4ZM74.954 27.3 45.048 50l29.906 22.701V27.3Z" clip-rule="evenodd" opacity=".25" style="mix-blend-mode:overlay"/></g><defs><filter id="wt-ide-vscode-light-66e506fe-4593-425e-9957--b" width="116.727" height="92.246" x="-8.394" y="15.829" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feColorMatrix in="SourceAlpha" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0"/><feOffset/><feGaussianBlur stdDeviation="4.167"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/><feBlend in2="BackgroundImageFix" mode="overlay" result="effect1_dropShadow"/><feBlend in="SourceGraphic" in2="effect1_dropShadow" result="shape"/></filter><filter id="wt-ide-vscode-light-66e506fe-4593-425e-9957--c" width="47.917" height="116.151" x="60.417" y="-8.076" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feColorMatrix in="SourceAlpha" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0"/><feOffset/><feGaussianBlur stdDeviation="4.167"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/><feBlend in2="BackgroundImageFix" mode="overlay" result="effect1_dropShadow"/><feBlend in="SourceGraphic" in2="effect1_dropShadow" result="shape"/></filter><linearGradient id="wt-ide-vscode-light-66e506fe-4593-425e-9957--d" x1="49.939" x2="49.939" y1=".258" y2="99.742" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs></svg><div class="wt-gh-repo-stack"><div class="wt-gh-repo-title-row"><span class="wt-gh-title" style="color:#0969da">Coding Activity</span><span class="wt-gh-public-badge">Public</span></div><div class="wt-gh-subtitle" style="color:#59636e">LianHarman / wakatime-stats</div></div></div><div class="wt-gh-header-right"><span class="wt-gh-range-pill" style="background-color:#1f883d;color:#ffffff">Last 7 Days</span><div class="wt-gh-contrib" aria-hidden="true"><span class="wt-gh-cell" style="background-color:#ebedf0"></span><span class="wt-gh-cell" style="background-color:#9be9a8"></span><span class="wt-gh-cell" style="background-color:#40c463"></span><span class="wt-gh-cell" style="background-color:#30a14e"></span><span class="wt-gh-cell" style="background-color:#216e39"></span></div></div></header><div class="wt-gh-stats" style="grid-template-columns:repeat(3, minmax(0, 1fr))"><div class="wt-gh-stat-cell"><span class="wt-gh-stat-label" style="color:#59636e">Total commits time</span><span class="wt-gh-stat-val" style="color:#292827">28 hrs 27 mins</span></div><div class="wt-gh-stat-cell"><span class="wt-gh-stat-label" style="color:#59636e">Daily average</span><span class="wt-gh-stat-val" style="color:#0969da">4 hrs 3 mins</span></div><div class="wt-gh-stat-cell"><span class="wt-gh-stat-label" style="color:#59636e">Peak activity</span><span class="wt-gh-stat-val" style="color:#292827">6 hrs 42 mins</span></div></div><section class="wt-gh-panel"><div class="wt-gh-section-head" style="color:#59636e"><span>Languages</span><span style="color:#656d76">5 tracked</span></div><div class="wt-lang-list"><div class="wt-lang-row"><div class="wt-lang-meta"><div class="wt-lang-label"><span class="wt-dot" style="background-color:#3178c6" aria-hidden="true"></span><span class="wt-lang-name" style="color:#292827">TypeScript</span></div><span class="wt-lang-value" style="color:#59636e">14 hrs 33 mins · 49.4%</span></div><div class="wt-bar-track" style="background-color:#eaeef2"><div class="wt-bar-fill wt-bar-animated" style="width:49.4%;background-color:#3178c6"></div></div></div><div class="wt-lang-row"><div class="wt-lang-meta"><div class="wt-lang-label"><span class="wt-dot" style="background-color:#3572a5" aria-hidden="true"></span><span class="wt-lang-name" style="color:#292827">Python</span></div><span class="wt-lang-value" style="color:#59636e">6 hrs 41 mins · 22.7%</span></div><div class="wt-bar-track" style="background-color:#eaeef2"><div class="wt-bar-fill wt-bar-animated" style="width:22.7%;background-color:#3572a5"></div></div></div><div class="wt-lang-row"><div class="wt-lang-meta"><div class="wt-lang-label"><span class="wt-dot" style="background-color:#663399" aria-hidden="true"></span><span class="wt-lang-name" style="color:#292827">CSS</span></div><span class="wt-lang-value" style="color:#59636e">4 hrs 6 mins · 14.0%</span></div><div class="wt-bar-track" style="background-color:#eaeef2"><div class="wt-bar-fill wt-bar-animated" style="width:14%;background-color:#663399"></div></div></div><div class="wt-lang-row"><div class="wt-lang-meta"><div class="wt-lang-label"><span class="wt-dot" style="background-color:#292929" aria-hidden="true"></span><span class="wt-lang-name" style="color:#292827">JSON</span></div><span class="wt-lang-value" style="color:#59636e">1 hr 43 mins · 5.8%</span></div><div class="wt-bar-track" style="background-color:#eaeef2"><div class="wt-bar-fill wt-bar-animated" style="width:5.8%;background-color:#292929"></div></div></div><div class="wt-lang-row"><div class="wt-lang-meta"><div class="wt-lang-label"><span class="wt-dot" style="background-color:#083fa1" aria-hidden="true"></span><span class="wt-lang-name" style="color:#292827">Markdown</span></div><span class="wt-lang-value" style="color:#59636e">1 hr 22 mins · 4.6%</span></div><div class="wt-bar-track" style="background-color:#eaeef2"><div class="wt-bar-fill wt-bar-animated" style="width:4.6%;background-color:#083fa1"></div></div></div></div></section><footer class="wt-gh-footer"><span class="wt-gh-footer-left" style="color:#59636e">IDE: VS Code, Cursor  ·  OS: Windows</span><span style="color:#656d76;flex-shrink:0">Waka-TRACE</span></footer></div></div></div></foreignObject></svg>
+.wt-gh-verified {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1px solid #30a14e;
+  color: #216e39;
+  flex-shrink: 0;
+}
+</style><div class="wt-content-layer wt-gh-inner"><header class="wt-gh-header"><div class="wt-gh-repo-left"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 100 100" fill="none" aria-hidden="true" data-ide="vscode" style="flex-shrink:0;display:block"><mask id="wt-ide-vscode-light-66e506fe-4593-425e-9957--a" width="100" height="100" x="0" y="0" mask-type="alpha" maskUnits="userSpaceOnUse"><path fill="#fff" fill-rule="evenodd" d="M70.912 99.317a6.223 6.223 0 0 0 4.96-.19l20.589-9.907A6.25 6.25 0 0 0 100 83.587V16.413a6.25 6.25 0 0 0-3.54-5.632L75.874.874a6.226 6.226 0 0 0-7.104 1.21L29.355 38.04 12.187 25.01a4.162 4.162 0 0 0-5.318.236l-5.506 5.009a4.168 4.168 0 0 0-.004 6.162L16.247 50 1.36 63.583a4.168 4.168 0 0 0 .004 6.162l5.506 5.01a4.162 4.162 0 0 0 5.318.236l17.168-13.032L68.77 97.917a6.217 6.217 0 0 0 2.143 1.4ZM75.015 27.3 45.11 50l29.906 22.701V27.3Z" clip-rule="evenodd"/></mask><g mask="url(#wt-ide-vscode-light-66e506fe-4593-425e-9957--a)"><path fill="#0065A9" d="M96.461 10.796 75.857.876a6.23 6.23 0 0 0-7.107 1.207l-67.451 61.5a4.167 4.167 0 0 0 .004 6.162l5.51 5.009a4.167 4.167 0 0 0 5.32.236l81.228-61.62c2.725-2.067 6.639-.124 6.639 3.297v-.24a6.25 6.25 0 0 0-3.539-5.63Z"/><g filter="url(#wt-ide-vscode-light-66e506fe-4593-425e-9957--b)"><path fill="#007ACC" d="m96.461 89.204-20.604 9.92a6.229 6.229 0 0 1-7.107-1.207l-67.451-61.5a4.167 4.167 0 0 1 .004-6.162l5.51-5.009a4.167 4.167 0 0 1 5.32-.236l81.228 61.62c2.725 2.067 6.639.124 6.639-3.297v.24a6.25 6.25 0 0 1-3.539 5.63Z"/></g><g filter="url(#wt-ide-vscode-light-66e506fe-4593-425e-9957--c)"><path fill="#1F9CF0" d="M75.858 99.126a6.232 6.232 0 0 1-7.108-1.21c2.306 2.307 6.25.674 6.25-2.588V4.672c0-3.262-3.944-4.895-6.25-2.589a6.232 6.232 0 0 1 7.108-1.21l20.6 9.908A6.25 6.25 0 0 1 100 16.413v67.174a6.25 6.25 0 0 1-3.541 5.633l-20.601 9.906Z"/></g><path fill="url(#wt-ide-vscode-light-66e506fe-4593-425e-9957--d)" fill-rule="evenodd" d="M70.851 99.317a6.224 6.224 0 0 0 4.96-.19L96.4 89.22a6.25 6.25 0 0 0 3.54-5.633V16.413a6.25 6.25 0 0 0-3.54-5.632L75.812.874a6.226 6.226 0 0 0-7.104 1.21L29.294 38.04 12.126 25.01a4.162 4.162 0 0 0-5.317.236l-5.507 5.009a4.168 4.168 0 0 0-.004 6.162L16.186 50 1.298 63.583a4.168 4.168 0 0 0 .004 6.162l5.507 5.009a4.162 4.162 0 0 0 5.317.236L29.294 61.96l39.414 35.958a6.218 6.218 0 0 0 2.143 1.4ZM74.954 27.3 45.048 50l29.906 22.701V27.3Z" clip-rule="evenodd" opacity=".25" style="mix-blend-mode:overlay"/></g><defs><filter id="wt-ide-vscode-light-66e506fe-4593-425e-9957--b" width="116.727" height="92.246" x="-8.394" y="15.829" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feColorMatrix in="SourceAlpha" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0"/><feOffset/><feGaussianBlur stdDeviation="4.167"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/><feBlend in2="BackgroundImageFix" mode="overlay" result="effect1_dropShadow"/><feBlend in="SourceGraphic" in2="effect1_dropShadow" result="shape"/></filter><filter id="wt-ide-vscode-light-66e506fe-4593-425e-9957--c" width="47.917" height="116.151" x="60.417" y="-8.076" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feColorMatrix in="SourceAlpha" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0"/><feOffset/><feGaussianBlur stdDeviation="4.167"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.25 0"/><feBlend in2="BackgroundImageFix" mode="overlay" result="effect1_dropShadow"/><feBlend in="SourceGraphic" in2="effect1_dropShadow" result="shape"/></filter><linearGradient id="wt-ide-vscode-light-66e506fe-4593-425e-9957--d" x1="49.939" x2="49.939" y1=".258" y2="99.742" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs></svg><div class="wt-gh-repo-stack"><div class="wt-gh-repo-title-row"><span class="wt-gh-title" style="color:#0969da">LianHarman / Coding Activity</span><span class="wt-gh-public-badge">Public</span></div><div class="wt-gh-subtitle" style="color:#59636e"><span>⎇ main</span><span>·</span><span>wakatime-telemetry</span></div></div></div><div class="wt-gh-header-right"><span class="wt-gh-range-pill" style="background-color:#1f883d;color:#ffffff">Last 7 Days</span><span class="wt-gh-star-pill">★ 5 langs</span></div></header><div class="wt-github-contrib-grid"><div class="wt-gh-heatmap-pane"><div class="wt-gh-heatmap-head" style="color:#59636e"><span>Contributions</span><span style="color:#216e39">Active</span></div><div class="wt-gh-heatmap-matrix" aria-hidden="true"><span class="wt-gh-cell" style="background-color:#40c463"></span><span class="wt-gh-cell" style="background-color:#30a14e"></span><span class="wt-gh-cell" style="background-color:#30a14e"></span><span class="wt-gh-cell" style="background-color:#9be9a8"></span><span class="wt-gh-cell" style="background-color:#30a14e"></span><span class="wt-gh-cell" style="background-color:#216e39"></span><span class="wt-gh-cell" style="background-color:#ebedf0"></span><span class="wt-gh-cell" style="background-color:#216e39"></span><span class="wt-gh-cell" style="background-color:#30a14e"></span><span class="wt-gh-cell" style="background-color:#ebedf0"></span><span class="wt-gh-cell" style="background-color:#9be9a8"></span><span class="wt-gh-cell" style="background-color:#9be9a8"></span><span class="wt-gh-cell" style="background-color:#9be9a8"></span><span class="wt-gh-cell" style="background-color:#30a14e"></span><span class="wt-gh-cell" style="background-color:#9be9a8"></span><span class="wt-gh-cell" style="background-color:#30a14e"></span><span class="wt-gh-cell" style="background-color:#9be9a8"></span><span class="wt-gh-cell" style="background-color:#30a14e"></span><span class="wt-gh-cell" style="background-color:#ebedf0"></span><span class="wt-gh-cell" style="background-color:#9be9a8"></span><span class="wt-gh-cell" style="background-color:#ebedf0"></span><span class="wt-gh-cell" style="background-color:#9be9a8"></span><span class="wt-gh-cell" style="background-color:#216e39"></span><span class="wt-gh-cell" style="background-color:#9be9a8"></span><span class="wt-gh-cell" style="background-color:#40c463"></span><span class="wt-gh-cell" style="background-color:#9be9a8"></span><span class="wt-gh-cell" style="background-color:#216e39"></span><span class="wt-gh-cell" style="background-color:#40c463"></span><span class="wt-gh-cell" style="background-color:#30a14e"></span><span class="wt-gh-cell" style="background-color:#30a14e"></span><span class="wt-gh-cell" style="background-color:#9be9a8"></span><span class="wt-gh-cell" style="background-color:#30a14e"></span></div></div><div class="wt-gh-kpis-pane" style="grid-template-columns:repeat(3, minmax(0, 1fr))"><div class="wt-gh-stat-cell"><span class="wt-gh-stat-label" style="color:#59636e">Total time</span><span class="wt-gh-stat-val" style="color:#292827">28 hrs 27 mins</span></div><div class="wt-gh-stat-cell"><span class="wt-gh-stat-label" style="color:#59636e">Daily average</span><span class="wt-gh-stat-val" style="color:#0969da">4 hrs 3 mins</span></div><div class="wt-gh-stat-cell"><span class="wt-gh-stat-label" style="color:#59636e">Peak commit day</span><span class="wt-gh-stat-val" style="color:#292827">6 hrs 42 mins</span></div></div></div><section class="wt-gh-panel"><div class="wt-gh-section-head" style="color:#59636e"><span>Language breakdown</span><span class="wt-gh-diff-squares" aria-hidden="true"><span class="wt-gh-diff-sq" style="background-color:#3178c6"></span><span class="wt-gh-diff-sq" style="background-color:#3572a5"></span><span class="wt-gh-diff-sq" style="background-color:#663399"></span><span class="wt-gh-diff-sq" style="background-color:#292929"></span><span class="wt-gh-diff-sq" style="background-color:#083fa1"></span></span></div><div class="wt-lang-list"><div class="wt-lang-row"><div class="wt-lang-meta"><div class="wt-lang-label"><span class="wt-dot" style="background-color:#3178c6" aria-hidden="true"></span><span class="wt-lang-name" style="color:#292827">TypeScript</span></div><span class="wt-lang-value" style="color:#59636e">14 hrs 33 mins · 49.4%</span></div><div class="wt-bar-track" style="background-color:#eaeef2"><div class="wt-bar-fill wt-bar-animated" style="width:49.4%;background-color:#3178c6"></div></div></div><div class="wt-lang-row"><div class="wt-lang-meta"><div class="wt-lang-label"><span class="wt-dot" style="background-color:#3572a5" aria-hidden="true"></span><span class="wt-lang-name" style="color:#292827">Python</span></div><span class="wt-lang-value" style="color:#59636e">6 hrs 41 mins · 22.7%</span></div><div class="wt-bar-track" style="background-color:#eaeef2"><div class="wt-bar-fill wt-bar-animated" style="width:22.7%;background-color:#3572a5"></div></div></div><div class="wt-lang-row"><div class="wt-lang-meta"><div class="wt-lang-label"><span class="wt-dot" style="background-color:#663399" aria-hidden="true"></span><span class="wt-lang-name" style="color:#292827">CSS</span></div><span class="wt-lang-value" style="color:#59636e">4 hrs 6 mins · 14.0%</span></div><div class="wt-bar-track" style="background-color:#eaeef2"><div class="wt-bar-fill wt-bar-animated" style="width:14%;background-color:#663399"></div></div></div><div class="wt-lang-row"><div class="wt-lang-meta"><div class="wt-lang-label"><span class="wt-dot" style="background-color:#292929" aria-hidden="true"></span><span class="wt-lang-name" style="color:#292827">JSON</span></div><span class="wt-lang-value" style="color:#59636e">1 hr 43 mins · 5.8%</span></div><div class="wt-bar-track" style="background-color:#eaeef2"><div class="wt-bar-fill wt-bar-animated" style="width:5.8%;background-color:#292929"></div></div></div><div class="wt-lang-row"><div class="wt-lang-meta"><div class="wt-lang-label"><span class="wt-dot" style="background-color:#083fa1" aria-hidden="true"></span><span class="wt-lang-name" style="color:#292827">Markdown</span></div><span class="wt-lang-value" style="color:#59636e">1 hr 22 mins · 4.6%</span></div><div class="wt-bar-track" style="background-color:#eaeef2"><div class="wt-bar-fill wt-bar-animated" style="width:4.6%;background-color:#083fa1"></div></div></div></div></section><footer class="wt-gh-footer"><span class="wt-gh-footer-left" style="color:#59636e"><span class="wt-gh-verified">Verified</span><span>IDE: VS Code, Cursor  ·  OS: Windows</span></span><span style="color:#656d76;flex-shrink:0">Waka-TRACE</span></footer></div></div></div></foreignObject></svg>
