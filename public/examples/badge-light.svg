@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" width="362" height="32" viewBox="0 0 362 32" role="img" aria-label="LianHarman&#x27;s coding activity"><foreignObject x="0" y="0" width="362" height="32"><div xmlns="http://www.w3.org/1999/xhtml"><div class="wt-root wt-font-default wt-border-subtle wt-badge" style="width:362px;height:32px;background:#ffffff;color:#292827;border-radius:16px;border:1px solid #e8e4dd;font-family:ui-monospace, &quot;SFMono-Regular&quot;, &quot;Cascadia Code&quot;, Menlo, Consolas, monospace"><style>
-.wt-root { position: relative; overflow: hidden; isolation: isolate; box-sizing: border-box; font-family: ui-monospace, "SFMono-Regular", "Cascadia Code", Menlo, Consolas, monospace; -webkit-font-smoothing: antialiased; }
+.wt-root { position: relative; overflow: hidden; isolation: isolate; box-sizing: border-box; font-family: ui-monospace, "SFMono-Regular", "Cascadia Code", Menlo, Consolas, monospace; font-weight: 400; font-variation-settings: normal; line-height: 1.4; -webkit-font-smoothing: antialiased; }
 .wt-font-default { font-family: ui-monospace, "SFMono-Regular", "Cascadia Code", Menlo, Consolas, monospace; }
 .wt-root *, .wt-root *::before, .wt-root *::after { box-sizing: border-box; }
 .wt-style-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; }

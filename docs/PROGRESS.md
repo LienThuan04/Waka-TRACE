@@ -1,6 +1,6 @@
 # PROGRESS — Waka-TRACE
 
-Cập nhật: 2026-12-04 · **Tái thiết kế kiến trúc độc lập cho 8 Theme (`github`, `tokyo_night`, `dracula`, `catppuccin`, `nord`, `gruvbox`, `monokai`, `one_dark`), tinh chỉnh 14 Background Pattern & Đồng bộ toàn bộ tài liệu / SVG mẫu**, chưa commit/push.
+Cập nhật: 2026-12-06 · **Khắc phục tương phản màu thanh tiến độ ngôn ngữ (JSON `#292929`, Markdown, Lua, PLSQL, v.v.) trên mọi nền tối/sáng/wave & khóa đồng bộ 100% Web vs SVG**, tái tạo 72 SVG mẫu & xác minh CI local.
 
 ## Đang làm
 
@@ -50,6 +50,12 @@ Cập nhật: 2026-12-04 · **Tái thiết kế kiến trúc độc lập cho 8 
   - **Bảo toàn toàn bộ tùy chọn khi đổi theme (`withOption`)**: Tách `serializeOptionEntries()` trong [embed.ts](../src/lib/embed.ts) để `withOption()` luôn giữ nguyên mọi tùy chọn người dùng đã chỉnh.
   - **Cách ly CSS Font (`.wt-font-*`) & Hỗ trợ đổi Font trên mọi theme**: Gắn inline `fontFamily: styled.fontStack` và class `.wt-font-${options.font}` trong [styles/index.ts](../src/card/styles/index.ts).
   - **Hiển thị rõ `accent`, `title`, `hide_*` và dữ liệu `Sample Data` động**: Bổ sung `buildDemoCardData()` trong [demo-data.ts](../src/lib/demo-data.ts).
+- **Sửa lỗi tương phản màu thanh tiến độ & đồng bộ Web vs SVG — 2026-12-06:**
+  - Thêm `ensureColorContrast()` ([colors.ts](../src/lib/waka/colors.ts)) kiểm tra tương phản WCAG với cả nền card (`palette.surface`) lẫn rãnh thanh tiến độ (`barTrack`), tự nâng độ sáng các ngôn ngữ tối bị chìm trên nền tối (như `JSON` `#292929` → `#b8b8b8`, `Markdown`, `Lua`, `PowerShell`, `Ruby`, `Prisma`, `Dockerfile`), làm đậm các màu nhạt trên nền sáng (`PLSQL`, `INI`, `JavaScript`, `dotenv`) và tách biệt màu thanh ngôn ngữ #1 trên nền `wave` khi trùng màu nền.
+  - Áp dụng thống nhất qua `LanguageChart` (đủ 6 `chart_style`), [compact.tsx](../src/card/themes/compact.tsx), [badge.tsx](../src/card/themes/badge.tsx), [github.tsx](../src/card/themes/github.tsx) (diff squares), và [vscode-themes.tsx](../src/card/themes/vscode-themes.tsx) (Monokai minimap); đồng bộ `barTrack` bán trong suốt khi bật pattern/custom `bg` trên [terminal.tsx](../src/card/themes/terminal.tsx) và [github.tsx](../src/card/themes/github.tsx).
+  - Ghim `font-weight: 400; font-variation-settings: normal; line-height: 1.4` lên `.wt-root` ([styles/index.ts](../src/card/styles/index.ts)) để Web (`/live` & Studio) khớp 100% với SVG (`/api/[username]`).
+  - Bổ sung tests trong [tests/normalizer.test.ts](../tests/normalizer.test.ts) & [tests/themes.test.tsx](../tests/themes.test.tsx), cập nhật [README.md](../README.md), [wiki/Home.md](../wiki/Home.md), [THEME-CONTRACT.md](THEME-CONTRACT.md), và tái tạo **72 SVG mẫu** trong `public/examples/`. · (chưa commit/push).
+
 - **Tái thiết kế kiến trúc độc lập cho 8 Theme (`github`, `tokyo_night`, `dracula`, `catppuccin`, `nord`, `gruvbox`, `monokai`, `one_dark`) — 2026-12-04:**
   - Thay thế bố cục dùng chung của 8 theme từ `github` trở đi bằng **8 kiến trúc không gian và hàm `measure()` hoàn toàn riêng biệt**:
     - `github` ([github.tsx](../src/card/themes/github.tsx), `.wt-github-contrib-grid`): Khung GitHub Repository + ma trận đóng góp nhiều hàng (`4x8` / `4x15` ô contribution calendar) đặt cạnh các ô KPI Primer 1px, dải ô màu diff trong header Languages và huy hiệu `Verified` ở footer.

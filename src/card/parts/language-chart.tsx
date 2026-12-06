@@ -1,5 +1,6 @@
 import type { CardMode } from "@/lib/options";
 import type { ChartStyle, LangIconStyle } from "@/lib/style-options";
+import { ensureColorContrast } from "@/lib/waka/colors";
 import type { WakaMetricItem } from "@/lib/waka/types";
 import { LanguageMarker } from "./lang-icons";
 import type { EditorialPalette } from "./theme-kit";
@@ -219,10 +220,14 @@ export function LanguageChart({
   palette,
 }: LanguageChartProps) {
   if (languages.length === 0) return null;
+  const items = languages.map((lang) => ({
+    ...lang,
+    color: ensureColorContrast(lang.color, palette.surface, mode),
+  }));
   const animKey = animated ? "anim" : "static";
 
   if (chartStyle === "stacked") {
-    const totalPercent = languages.reduce((sum, l) => sum + l.percent, 0) || 1;
+    const totalPercent = items.reduce((sum, l) => sum + l.percent, 0) || 1;
     return (
       <div className="wt-lang-stacked">
         <div
@@ -232,7 +237,7 @@ export function LanguageChart({
             backgroundColor: palette.barTrack,
           }}
         >
-          {languages.map((lang) => {
+          {items.map((lang) => {
             const widthPct = Math.max(2, (lang.percent / totalPercent) * 100);
             return (
               <div
@@ -248,7 +253,7 @@ export function LanguageChart({
           })}
         </div>
         <div className="wt-stacked-legend">
-          {languages.map((lang) => (
+          {items.map((lang) => (
             <div key={lang.name} className="wt-legend-item">
               <LanguageMarker
                 name={lang.name}
@@ -275,7 +280,7 @@ export function LanguageChart({
   if (chartStyle === "pills") {
     return (
       <div className="wt-pills-grid">
-        {languages.map((lang) => (
+        {items.map((lang) => (
           <div
             key={`${lang.name}-${animKey}`}
             className={animated ? "wt-lang-pill wt-pop-animated" : "wt-lang-pill"}
@@ -308,8 +313,8 @@ export function LanguageChart({
   if (chartStyle === "ring") {
     const radius = 34;
     const circumference = 2 * Math.PI * radius;
-    const totalPercent = languages.reduce((sum, l) => sum + l.percent, 0) || 1;
-    const segments = languages.reduce<
+    const totalPercent = items.reduce((sum, l) => sum + l.percent, 0) || 1;
+    const segments = items.reduce<
       Array<{ lang: WakaMetricItem; dashArray: string; dashOffset: number; nextOffset: number }>
     >((acc, lang) => {
       const prevOffset = acc.length > 0 ? acc[acc.length - 1]!.nextOffset : 0;
@@ -359,7 +364,7 @@ export function LanguageChart({
           ))}
         </svg>
         <div className="wt-ring-legend">
-          {languages.map((lang) => (
+          {items.map((lang) => (
             <div key={lang.name} className="wt-legend-item">
               <LanguageMarker
                 name={lang.name}
@@ -387,7 +392,7 @@ export function LanguageChart({
     const segClass = chartStyle === "blocks" ? "wt-seg-block" : "wt-seg-dot";
     return (
       <div className="wt-lang-list">
-        {languages.map((lang) => {
+        {items.map((lang) => {
           const litCount = Math.max(1, Math.min(10, Math.round(lang.percent / 10)));
           return (
             <div key={`${lang.name}-${animKey}`} className="wt-lang-segment-row">
@@ -433,7 +438,7 @@ export function LanguageChart({
 
   return (
     <div className="wt-lang-list">
-      {languages.map((lang) => {
+      {items.map((lang) => {
         const barWidth = Math.max(2, Math.min(100, lang.percent));
         return (
           <div key={lang.name} className="wt-lang-row">

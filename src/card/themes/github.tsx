@@ -20,7 +20,7 @@ import {
 import { cardStyle } from "@/card/styles";
 import { StyleLayers } from "@/card/styles/layers";
 import { OPTION_NAMES, type WakaCardOptions } from "@/lib/options";
-import { isLightHex } from "@/lib/waka/colors";
+import { ensureColorContrast, isLightHex } from "@/lib/waka/colors";
 import type { WakaCardData, WakaErrorInfo } from "@/lib/waka/types";
 import { getCommonSections } from "./editorial";
 
@@ -58,7 +58,7 @@ function getGithubPalette(options: WakaCardOptions): EditorialPalette & {
       accent,
       pillBg: options.accent ?? "#1f883d",
       pillText: options.accent && isLightHex(options.accent) ? "#1b1938" : "#ffffff",
-      barTrack: "#eaeef2",
+      barTrack: useTranslucentPanels ? "rgba(31, 35, 40, 0.12)" : "#eaeef2",
       contribLevels: ["#ebedf0", "#9be9a8", "#40c463", "#30a14e", "#216e39"],
       badgeBorder: "#d0d7de",
     };
@@ -75,7 +75,7 @@ function getGithubPalette(options: WakaCardOptions): EditorialPalette & {
     accent,
     pillBg: options.accent ?? "#238636",
     pillText: options.accent && isLightHex(options.accent) ? "#0d1117" : "#ffffff",
-    barTrack: "#21262d",
+    barTrack: useTranslucentPanels ? "rgba(255, 255, 255, 0.16)" : "#21262d",
     contribLevels: ["#161b22", "#0e4429", "#006d32", "#26a641", "#39d353"],
     badgeBorder: "#30363d",
   };
@@ -541,7 +541,7 @@ ${PROJECTS_GRID_CSS}
                       <span
                         key={lang.name}
                         className="wt-gh-diff-sq"
-                        style={{ backgroundColor: lang.color }}
+                        style={{ backgroundColor: ensureColorContrast(lang.color, palette.surface, effectiveMode) }}
                       />
                     ))}
                   </span>

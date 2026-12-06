@@ -20,7 +20,7 @@ import {
 import { cardStyle, hexToRgba } from "@/card/styles";
 import { StyleLayers } from "@/card/styles/layers";
 import { OPTION_NAMES, type WakaCardOptions } from "@/lib/options";
-import { isLightHex } from "@/lib/waka/colors";
+import { ensureColorContrast, isLightHex } from "@/lib/waka/colors";
 import type { WakaCardData, WakaErrorInfo } from "@/lib/waka/types";
 import { getCommonSections } from "./editorial";
 
@@ -2332,7 +2332,7 @@ function MonokaiCard({ data, options: rawOptions, error }: CardProps) {
     palette.keyword,
     "#ffd866",
     "#ab9df2",
-    ...data.languages.map((l) => l.color),
+    ...data.languages.map((l) => ensureColorContrast(l.color, palette.surface, effectiveMode)),
   ];
 
   const css = `

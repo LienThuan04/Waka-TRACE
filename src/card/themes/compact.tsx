@@ -10,6 +10,7 @@ import {
 import { cardStyle, surfaceStyleParams } from "@/card/styles";
 import { StyleLayers } from "@/card/styles/layers";
 import type { OptionName, WakaCardOptions } from "@/lib/options";
+import { ensureColorContrast } from "@/lib/waka/colors";
 import type { WakaCardData, WakaErrorInfo } from "@/lib/waka/types";
 
 const COMPACT_SUPPORTED: readonly OptionName[] = [
@@ -66,7 +67,10 @@ export function CompactCard({ data, options: rawOptions, error }: CardProps) {
     options.gradient_angle,
   );
 
-  const topLangs = data.languages.slice(0, 4);
+  const topLangs = data.languages.slice(0, 4).map((lang) => ({
+    ...lang,
+    color: ensureColorContrast(lang.color, palette.surface, effectiveMode),
+  }));
   const totalPct = topLangs.reduce((acc, l) => acc + l.percent, 0) || 1;
 
   const css = `

@@ -1,4 +1,5 @@
 import { DOMParser } from "@xmldom/xmldom";
+import { renderToStaticMarkup } from "react-dom/server.edge";
 import { describe, expect, it } from "vitest";
 import activeFixture from "./fixtures/wakatime-active.json";
 import { getTheme, THEME_NAMES } from "@/card/theme-registry";
@@ -482,6 +483,96 @@ describe("all 8 themes matrix", () => {
           assertValidSvg(chartSvg, chartSize.width, chartSize.height);
         }
       }
+    }
+  });
+
+  it("maintains high-contrast language bars on dark, light, and wave surfaces with exact Web-vs-SVG parity", () => {
+    const contrastData = normalizeStats(
+      {
+        ...activeFixture.data,
+        languages: [
+          { name: "JSON", total_seconds: 12000, percent: 35 },
+          { name: "Markdown", total_seconds: 9000, percent: 25 },
+          { name: "Lua", total_seconds: 6000, percent: 18 },
+          { name: "PLSQL", total_seconds: 4000, percent: 12 },
+          { name: "JavaScript", total_seconds: 3000, percent: 10 },
+        ],
+      },
+      {
+        username: "66e506fe-4593-425e-9957-fefffdd20a83",
+        displayName: "LianHarman",
+        source: "wakatime",
+        requestedRange: "auto",
+        maxLangs: 5,
+        maxProjects: 3,
+        hideOther: false,
+      },
+    );
+
+    const terminalDarkSvg = renderSvg(
+      contrastData,
+      parseOptions(new URLSearchParams({ theme: "terminal", mode: "dark", bg: "0d1117", pattern: "mesh" })),
+    );
+    expect(terminalDarkSvg).not.toContain("background-color:#292929");
+    expect(terminalDarkSvg).toContain("background-color:#b8b8b8");
+
+    const githubDarkSvg = renderSvg(
+      contrastData,
+      parseOptions(new URLSearchParams({ theme: "github", mode: "dark" })),
+    );
+    expect(githubDarkSvg).not.toContain("background-color:#292929");
+
+    const compactDarkSvg = renderSvg(
+      contrastData,
+      parseOptions(new URLSearchParams({ theme: "compact", mode: "dark" })),
+    );
+    expect(compactDarkSvg).not.toContain("background-color:#292929");
+
+    const badgeSvg = renderSvg(
+      contrastData,
+      parseOptions(new URLSearchParams({ theme: "badge", mode: "light" })),
+    );
+    expect(badgeSvg).not.toContain("background-color:#292929");
+
+    const tsWaveData = normalizeStats(
+      {
+        ...activeFixture.data,
+        languages: [{ name: "TypeScript", total_seconds: 36000, percent: 100 }],
+      },
+      {
+        username: "tsdev",
+        displayName: "TS Dev",
+        source: "wakatime",
+        requestedRange: "auto",
+        maxLangs: 5,
+        maxProjects: 3,
+        hideOther: false,
+      },
+    );
+    const waveSvg = renderSvg(tsWaveData, parseOptions(new URLSearchParams({ theme: "wave", mode: "dark" })));
+    expect(waveSvg).toContain("background-color:#3178c6");
+    expect(waveSvg).not.toMatch(/wt-bar-fill[^>]*background-color:#3178c6/);
+
+    // Exact Web (target="live") vs SVG (target="svg") root markup parity across sample themes.
+    for (const [themeName, mode] of [
+      ["terminal", "dark"],
+      ["editorial", "light"],
+      ["wave", "dark"],
+      ["github", "dark"],
+    ] as const) {
+      const def = getTheme(themeName);
+      const opts = parseOptions(
+        new URLSearchParams({ theme: themeName, mode, pattern: "mesh", border: "gradient" }),
+      );
+      const Card = def.Component;
+      const liveRoot = renderToStaticMarkup(<Card data={contrastData} options={opts} target="live" />);
+      const svgOut = renderSvg(contrastData, opts);
+      const svgInnerMatch = svgOut.match(
+        /<div xmlns="http:\/\/www\.w3\.org\/1999\/xhtml">([\s\S]*)<\/div><\/foreignObject><\/svg>$/,
+      );
+      expect(svgInnerMatch?.[1]).toBeTruthy();
+      const normalizedSvgInner = svgInnerMatch![1]!.replaceAll(' xmlns="http://www.w3.org/2000/svg"', "");
+      expect(liveRoot).toBe(normalizedSvgInner);
     }
   });
 });

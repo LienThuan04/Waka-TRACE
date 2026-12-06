@@ -11,7 +11,7 @@ import { cardStyle } from "@/card/styles";
 import { StyleLayers } from "@/card/styles/layers";
 import type { OptionName, WakaCardOptions } from "@/lib/options";
 import { FONT_STACKS } from "@/lib/style-options";
-import { isLightHex } from "@/lib/waka/colors";
+import { ensureColorContrast, isLightHex } from "@/lib/waka/colors";
 import type { WakaCardData, WakaErrorInfo } from "@/lib/waka/types";
 
 const BADGE_SUPPORTED: readonly OptionName[] = [
@@ -144,7 +144,7 @@ ${styled.css}
           {parts.dotColor && (
             <LanguageMarker
               name={parts.topLangName ?? ""}
-              color={parts.dotColor}
+              color={ensureColorContrast(parts.dotColor, rightBg, isLightHex(rightBg) ? "light" : "dark")}
               langIcon={options.lang_icon}
               mode={isLightHex(rightBg) ? "light" : "dark"}
               contrastColor={rightInk}

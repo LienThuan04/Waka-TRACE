@@ -68,7 +68,7 @@ All 34 snake_case parameters work on `/api/{username}` and `/live/{username}` wh
 | `range` | `auto`, `last_7_days`, `last_30_days`, `last_6_months`, `last_year`, `all_time`, `today` | `auto` | Time range; `auto` reads the user's configured public default window (`/stats`). `today` requires server-side owner API key configuration and is hidden in Studio for non-owner users |
 | `source` | `wakatime`, `wakapi` | `wakatime` | Telemetry provider |
 | `accent` | 3, 6 or 8 hex digits; optional `#` | `null` (theme auto) | Accent color override |
-| `bg` | Hex color, `transparent`, or `gradient` | `null` (theme auto) | Card background; custom hex and `gradient` trigger automatic WCAG dark/light ink contrast |
+| `bg` | Hex color, `transparent`, or `gradient` | `null` (theme auto) | Card background; custom hex, `gradient`, and language bar/marker colors apply automatic WCAG contrast against the surface and track |
 | `gradient` | 2–4 hex colors separated by `-` or `,` (e.g. `1b1938-3f2b96-0e3030`) | `[]` | Custom linear gradient stops used by `bg=gradient`, `border=gradient`, atmospheric patterns (`aurora`, `spotlight`, `horizon`, `mesh`, `grid_glow`), `glass`, and `mesh` |
 | `gradient_angle` | Number, `0–360` | `135` | Linear gradient angle in degrees |
 | `radius` | Number, `0–48` | `16` | Outer corner radius (`badge` caps at `16`) |

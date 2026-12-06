@@ -107,7 +107,7 @@ export function cardStyle(
   if (options.pattern !== "none") classes.push(`wt-pt-${options.pattern}`);
 
   const cssRules: string[] = [
-    `.wt-root { position: relative; overflow: hidden; isolation: isolate; box-sizing: border-box; font-family: ${fontStack}; -webkit-font-smoothing: antialiased; }`,
+    `.wt-root { position: relative; overflow: hidden; isolation: isolate; box-sizing: border-box; font-family: ${fontStack}; font-weight: 400; font-variation-settings: normal; line-height: 1.4; -webkit-font-smoothing: antialiased; }`,
     `.wt-font-${options.font} { font-family: ${fontStack}; }`,
     `.wt-root *, .wt-root *::before, .wt-root *::after { box-sizing: border-box; }`,
     `.wt-style-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; }`,

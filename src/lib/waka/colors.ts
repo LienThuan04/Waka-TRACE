@@ -151,3 +151,107 @@ export function buildLinearGradient(stops: readonly string[], angle = 135): stri
   const clampedAngle = Number.isFinite(angle) ? Math.round(angle) : 135;
   return `linear-gradient(${clampedAngle}deg, ${safeStops.join(", ")})`;
 }
+
+function hexToRgb(hex: string): [number, number, number] {
+  const norm = normalizeHex(hex) ?? "#000000";
+  return [
+    parseInt(norm.slice(1, 3), 16),
+    parseInt(norm.slice(3, 5), 16),
+    parseInt(norm.slice(5, 7), 16),
+  ];
+}
+
+function rgbToHsl(r: number, g: number, b: number): [number, number, number] {
+  const rn = r / 255;
+  const gn = g / 255;
+  const bn = b / 255;
+  const max = Math.max(rn, gn, bn);
+  const min = Math.min(rn, gn, bn);
+  const l = (max + min) / 2;
+  if (max === min) return [0, 0, Math.round(l * 100)];
+  const d = max - min;
+  const s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+  let h = 0;
+  if (max === rn) h = (gn - bn) / d + (gn < bn ? 6 : 0);
+  else if (max === gn) h = (bn - rn) / d + 2;
+  else h = (rn - gn) / d + 4;
+  return [Math.round(h * 60), Math.round(s * 100), Math.round(l * 100)];
+}
+
+function contrastRatio(lumA: number, lumB: number): number {
+  const bright = Math.max(lumA, lumB);
+  const dark = Math.min(lumA, lumB);
+  return (bright + 0.05) / (dark + 0.05);
+}
+
+function colorDistance(hexA: string, hexB: string): number {
+  const [r1, g1, b1] = hexToRgb(hexA);
+  const [r2, g2, b2] = hexToRgb(hexB);
+  const dr = r1 - r2;
+  const dg = g1 - g2;
+  const db = b1 - b2;
+  return Math.sqrt(2 * dr * dr + 4 * dg * dg + 3 * db * db);
+}
+
+/**
+ * Adjust a language swatch/progress color when it would blend into the card surface or bar track
+ * (for example JSON `#292929` on dark terminals or JavaScript `#f1e05a` on its own light `wave` body).
+ */
+export function ensureColorContrast(
+  hex: string,
+  surface: string | null | undefined,
+  mode: "dark" | "light",
+): string {
+  const normalized = normalizeHex(hex);
+  if (!normalized) return hex;
+  const baseHex = normalized.slice(0, 7);
+
+  const surfaceNorm = surface ? normalizeHex(surface) : null;
+  const surfaceHex = surfaceNorm
+    ? surfaceNorm.slice(0, 7)
+    : mode === "light"
+      ? "#f6f8fa"
+      : "#161b22";
+
+  const bgLum = getRelativeLuminance(surfaceHex);
+  const trackLum =
+    mode === "dark" ? Math.min(0.28, bgLum + 0.025) : Math.max(0.55, bgLum - 0.11);
+
+  const minSurfaceContrast = mode === "dark" ? 3.0 : 2.6;
+  const minTrackContrast = mode === "dark" ? 2.4 : 1.9;
+  const minDistance = 135;
+
+  const passes = (candidate: string): boolean => {
+    const lum = getRelativeLuminance(candidate);
+    return (
+      contrastRatio(lum, bgLum) >= minSurfaceContrast &&
+      contrastRatio(lum, trackLum) >= minTrackContrast &&
+      colorDistance(candidate, surfaceHex) >= minDistance
+    );
+  };
+
+  const [r, g, b] = hexToRgb(baseHex);
+  const [h, rawS, rawL] = rgbToHsl(r, g, b);
+  const darkAchromatic = mode === "dark" && rawS < 8 && rawL < 25;
+
+  if (!darkAchromatic && passes(baseHex)) {
+    return baseHex;
+  }
+
+  const targetS = rawS >= 25 ? Math.max(rawS, 55) : rawS;
+  if (mode === "dark") {
+    const startL = darkAchromatic ? 72 : Math.max(rawL + 2, 24);
+    for (let l = startL; l <= 92; l += 2) {
+      const candidate = hslToHex(h, targetS, l);
+      if (passes(candidate)) return candidate;
+    }
+    return "#f0f6fc";
+  }
+
+  const startL = Math.min(rawL - 2, 78);
+  for (let l = startL; l >= 14; l -= 2) {
+    const candidate = hslToHex(h, targetS, l);
+    if (passes(candidate)) return candidate;
+  }
+  return "#1b1938";
+}

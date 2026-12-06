@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import activeFixture from "./fixtures/wakatime-active.json";
 import emptyFixture from "./fixtures/wakatime-empty.json";
-import { resolveLanguageColor } from "@/lib/waka/colors";
+import { ensureColorContrast, resolveLanguageColor } from "@/lib/waka/colors";
 import {
   formatDuration,
   formatHandleLabel,
@@ -111,6 +111,30 @@ describe("normalizeStats & helpers", () => {
       hideOther: false,
     });
     expect(dataNoBest.bestDay).toBeNull();
+  });
+
+  it("lifts dark language swatches like JSON and Markdown on dark surfaces while darkening pale swatches on light and wave surfaces", () => {
+    for (const lang of ["JSON", "Markdown", "Lua", "PowerShell", "Ruby", "Prisma", "Dockerfile"]) {
+      const lifted = ensureColorContrast(resolveLanguageColor(lang), "#0d1117", "dark");
+      expect(lifted).not.toBe(resolveLanguageColor(lang));
+      expect(lifted).toMatch(/^#[0-9a-f]{6}$/);
+    }
+    expect(ensureColorContrast("#292929", "#0d1117", "dark")).toBe("#b8b8b8");
+    expect(ensureColorContrast("#3178c6", "#0d1117", "dark")).toBe("#3178c6");
+    expect(ensureColorContrast("#3572a5", "#0d1117", "dark")).toBe("#3572a5");
+    expect(ensureColorContrast("#89e051", "#0d1117", "dark")).toBe("#89e051");
+
+    for (const lang of ["PLSQL", "INI", "JavaScript", "dotenv"]) {
+      const darkened = ensureColorContrast(resolveLanguageColor(lang), "#f6f8fa", "light");
+      expect(darkened).not.toBe(resolveLanguageColor(lang));
+      expect(darkened).toMatch(/^#[0-9a-f]{6}$/);
+    }
+    expect(ensureColorContrast("#3178c6", "#f6f8fa", "light")).toBe("#3178c6");
+    expect(ensureColorContrast("#292929", "#f6f8fa", "light")).toBe("#292929");
+
+    // Colored wave surfaces never swallow the #1 language's own progress bar.
+    expect(ensureColorContrast("#3178c6", "#3178c6", "dark")).not.toBe("#3178c6");
+    expect(ensureColorContrast("#f1e05a", "#f1e05a", "light")).not.toBe("#f1e05a");
   });
 });
 

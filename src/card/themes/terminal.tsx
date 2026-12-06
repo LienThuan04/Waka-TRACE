@@ -40,6 +40,7 @@ function getTerminalPalette(options: WakaCardOptions): EditorialPalette {
     options.gradient,
     options.gradient_angle,
   );
+  const useTranslucentPanels = Boolean(options.bg) || options.pattern !== "none";
   if (effective === "light") {
     return {
       surface,
@@ -51,7 +52,7 @@ function getTerminalPalette(options: WakaCardOptions): EditorialPalette {
       accent: options.accent ?? "#1b1938",
       pillBg: "#155555",
       pillText: "#ffffff",
-      barTrack: "#e8e4dd",
+      barTrack: useTranslucentPanels ? "rgba(27, 25, 56, 0.12)" : "#e8e4dd",
     };
   }
   return {
@@ -64,7 +65,7 @@ function getTerminalPalette(options: WakaCardOptions): EditorialPalette {
     accent: options.accent ?? "#c9b4fa",
     pillBg: "#155555",
     pillText: "#ffffff",
-    barTrack: "#21262d",
+    barTrack: useTranslucentPanels ? "rgba(255, 255, 255, 0.16)" : "#21262d",
   };
 }
 

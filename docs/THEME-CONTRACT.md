@@ -6,11 +6,12 @@ The shared card tree renders both the GitHub README SVG snapshot (`/api/[usernam
 
 - `src/lib/waka/types.ts`: Raw WakaTime/Wakapi API response types and status enums (`ok` | `private` | `empty` | `compiling` | `not_found` | `error`).
 - `src/lib/waka/normalize.ts`: `normalizeStats(raw, options): WakaCardData`. Normalization is pure and deterministic.
-- `src/lib/waka/colors.ts`: Curated GitHub Linguist language palette and deterministic fallback color resolver.
+- `src/lib/waka/colors.ts`: Curated GitHub Linguist language palette, deterministic fallback color resolver, and `ensureColorContrast()` surface/track WCAG adjustment helper.
 - `src/lib/options.ts`: `WakaCardOptions`, `OptionName`, `OPTION_NAMES`, `parseOptions(input): WakaCardOptions`. Query keys remain `snake_case`. Invalid values fall back independently without throwing.
 - `src/card/types.ts`: `CardProps`, `CardSize`, `CardError`, `ThemeDefinition`.
 - `src/card/theme-registry.ts`: `themes`, `THEME_NAMES`, `THEME_WIDTHS`, and `getTheme(name)` (falls back to `editorial`).
-- `src/card/parts/`: Shared header, summary metrics, language charts, editor/OS/project strips, and error/private/compiling fallbacks.
+- `src/card/parts/`: Shared header, summary metrics, language charts (`LanguageChart` / `CompactCard` / `BadgeCard` adjust swatch contrast via `ensureColorContrast()`), editor/OS/project strips, and error/private/compiling fallbacks.
+- `src/card/styles/index.ts`: `.wt-root` explicitly pins `font-weight: 400`, `font-variation-settings: normal`, and `line-height: 1.4` so Studio/Live global styles never drift from `/api/[username]` SVGs.
 - `src/card/themes/<name>.tsx` (plus `src/card/themes/vscode-themes.tsx` which implements 7 distinct editor-inspired layout architectures and dedicated `measure()` calculators for `tokyo_night`, `dracula`, `catppuccin`, `nord`, `gruvbox`, `monokai`, and `one_dark`): Theme component, deterministic layout calculator, and `ThemeDefinition`. CSS is scoped under `.wt-<name>` with `wt-` prefixed keyframes.
 - `src/lib/svg/render.tsx`: Synchronous `renderSvg(data, options, error?)` wrapping `renderToStaticMarkup` (`react-dom/server.edge`) inside `<svg><foreignObject><div xmlns="http://www.w3.org/1999/xhtml">...`.
 
