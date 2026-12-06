@@ -49,6 +49,7 @@ ${
   align-items: center;
   gap: 10px;
   min-width: 0;
+  flex: 1;
 }
 .wt-title-col {
   display: flex;
@@ -75,12 +76,16 @@ ${
 }
 .wt-range-pill {
   flex-shrink: 0;
+  max-width: 56%;
   padding: 4px 10px;
   border-radius: 9999px;
   font-size: 11px;
   font-weight: 540;
   letter-spacing: 0.1px;
   line-height: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .wt-kpi-grid {
   display: grid;
@@ -131,6 +136,7 @@ ${PROJECTS_GRID_CSS}
   height: 28px;
 }
 .wt-footer-text {
+  min-width: 0;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;

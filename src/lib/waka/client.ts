@@ -48,6 +48,13 @@ function buildPublicStatsUrl(base: string, source: WakaSource, username: string,
   return `${base}/users/${safeUser}/stats/${range}`;
 }
 
+function buildOwnerStatsUrl(base: string, range: WakaRange): string {
+  if (range === "auto") {
+    return `${base}/users/current/stats`;
+  }
+  return `${base}/users/current/stats/${range}`;
+}
+
 async function fetchJsonWithTimeout(
   url: string,
   fetchImpl: typeof fetch,
@@ -137,42 +144,103 @@ export async function fetchWakaStats(
   const base = getBaseUrl(options.source, env);
   const ownerApiKey = options.source === "wakatime" ? canUseOwnerKey(cleanUser, env) : null;
 
-  // Optional server-only owner `today` path (never exposed to browser or accepted via query params).
-  if (options.source === "wakatime" && options.range === "today" && ownerApiKey) {
-    const todayUrl = `${base}/users/current/status_bar/today`;
+  // Optional server-only owner paths (never exposed to browser or accepted via query params).
+  if (options.source === "wakatime" && ownerApiKey) {
     const authHeader = `Basic ${Buffer.from(ownerApiKey).toString("base64")}`;
-    try {
-      const { status, body } = await fetchJsonWithTimeout(todayUrl, fetchImpl, {
-        Authorization: authHeader,
-      });
-      const parsed = wakaTodayEnvelopeSchema.safeParse(body);
-      if (status === 200 && parsed.success && parsed.data.data) {
-        const cardData = normalizeTodayStats(parsed.data.data, {
-          username: cleanUser,
-          displayName: options.displayName,
-          source: options.source,
-          requestedRange: "today",
-          maxLangs: options.maxLangs,
-          maxProjects: options.maxProjects,
-          hideOther: options.hideOther,
+    if (options.range === "today") {
+      const todayUrl = `${base}/users/current/status_bar/today`;
+      try {
+        const { status, body } = await fetchJsonWithTimeout(todayUrl, fetchImpl, {
+          Authorization: authHeader,
         });
-        if (cardData.totalSeconds <= 0) {
-          return {
-            status: "empty",
-            data: cardData,
-            error: {
+        const parsed = wakaTodayEnvelopeSchema.safeParse(body);
+        if (status === 200 && parsed.success && parsed.data.data) {
+          const cardData = normalizeTodayStats(parsed.data.data, {
+            username: cleanUser,
+            displayName: options.displayName,
+            source: options.source,
+            requestedRange: "today",
+            maxLangs: options.maxLangs,
+            maxProjects: options.maxProjects,
+            hideOther: options.hideOther,
+          });
+          if (cardData.totalSeconds <= 0) {
+            return {
               status: "empty",
-              title: "No coding activity today yet",
-              message: "Start editing in your IDE with WakaTime enabled to log today's pulse.",
-            },
-            complete: false,
-          };
+              data: cardData,
+              error: {
+                status: "empty",
+                title: "No coding activity today yet",
+                message: "Start editing in your IDE with WakaTime enabled to log today's pulse.",
+              },
+              complete: false,
+            };
+          }
+          await writeStatsSnapshot(cardData, "today", fetchImpl, env);
+          return { status: "ok", data: cardData, complete: true };
         }
-        await writeStatsSnapshot(cardData, "today", fetchImpl, env);
-        return { status: "ok", data: cardData, complete: true };
+      } catch {
+        // Fall through to standard public endpoint / store fallback.
       }
-    } catch {
-      // Fall through to standard public endpoint / store fallback.
+    } else {
+      const ownerStatsUrl = buildOwnerStatsUrl(base, options.range);
+      try {
+        const { status, body } = await fetchJsonWithTimeout(ownerStatsUrl, fetchImpl, {
+          Authorization: authHeader,
+        });
+        if (status === 202) {
+          return tryStoreFallback(
+            options,
+            cleanUser,
+            "compiling",
+            "Compiling coding stats",
+            "WakaTime is calculating statistics for this profile. Refresh shortly.",
+            fetchImpl,
+            env,
+          );
+        }
+        const parsed = wakaStatsEnvelopeSchema.safeParse(body);
+        if (status === 200 && parsed.success && parsed.data.data) {
+          const raw = parsed.data.data;
+          if (raw.is_up_to_date === false && (raw.total_seconds ?? 0) === 0 && raw.languages.length === 0) {
+            return tryStoreFallback(
+              options,
+              cleanUser,
+              "compiling",
+              "Compiling coding stats",
+              "WakaTime is preparing public statistics for this account.",
+              fetchImpl,
+              env,
+            );
+          }
+          const cardData: WakaCardData = normalizeStats(raw, {
+            username: cleanUser,
+            displayName: options.displayName,
+            source: options.source,
+            requestedRange: options.range,
+            maxLangs: options.maxLangs,
+            maxProjects: options.maxProjects,
+            hideOther: options.hideOther,
+          });
+          if (cardData.totalSeconds <= 0 && cardData.languages.length === 0) {
+            return {
+              status: "empty",
+              data: cardData,
+              error: {
+                status: "empty",
+                title: "No coding activity in this range yet",
+                message:
+                  "Keep coding in your IDE with WakaTime enabled — stats update once WakaTime aggregates the window.",
+              },
+              complete: false,
+            };
+          }
+          await writeStatsSnapshot(cardData, options.range, fetchImpl, env);
+          return { status: "ok", data: cardData, complete: true };
+        }
+      } catch {
+        // Fall through to standard public endpoint / store fallback.
+      }
     }
   }
 

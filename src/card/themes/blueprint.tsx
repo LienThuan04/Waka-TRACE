@@ -13,6 +13,7 @@ import {
 import { measureStatusNotice, StatusNotice } from "@/card/parts/status-card";
 import {
   type EditorialPalette,
+  formatResponsiveRangeLabel,
   resolveCardBackground,
   resolveEffectiveMode,
   safeId,
@@ -132,7 +133,7 @@ ${styled.css}
 }
 .wt-bp-strip {
   height: 22px; padding: 0 9px; border-bottom: 1px solid transparent;
-  display: flex; align-items: center; justify-content: space-between;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
   font-family: ${codeFont}; font-size: 9.5px; font-weight: 600;
   text-transform: uppercase; letter-spacing: 0.7px;
 }
@@ -263,15 +264,35 @@ ${PROJECTS_GRID_CSS}
             style={{ backgroundColor: palette.surfaceSoft, borderColor: palette.hairline }}
           >
             <div className="wt-bp-strip" style={{ borderBottomColor: palette.hairline }}>
-              <span style={{ color: palette.accent }}>
+              <span
+                style={{
+                  color: palette.accent,
+                  minWidth: 0,
+                  whiteSpace: "nowrap",
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                }}
+              >
                 DWG WT-01 · SPEC // {data.source.toUpperCase()}
               </span>
-              <span style={{ color: palette.inkMute }}>
-                {truncateText(data.rangeLabel, 22)}
+              <span
+                style={{
+                  color: palette.inkMute,
+                  flexShrink: 0,
+                  maxWidth: "56%",
+                  whiteSpace: "nowrap",
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                }}
+              >
+                {formatResponsiveRangeLabel(data.rangeLabel, w, {
+                  reservePx: 235,
+                  charWidthPx: 6.4,
+                })}
               </span>
             </div>
             <div className="wt-bp-head-main">
-              <div style={{ display: "flex", alignItems: "center", gap: "9px", minWidth: 0 }}>
+              <div style={{ display: "flex", alignItems: "center", gap: "9px", minWidth: 0, flex: 1 }}>
                 <div className="wt-bp-reticle" style={{ borderColor: palette.hairline }}>
                   <IdeMark
                     editorName={error ? undefined : data.editors[0]?.name}
@@ -385,6 +406,7 @@ ${PROJECTS_GRID_CSS}
                   langIcon={options.lang_icon}
                   mode={effectiveMode}
                   seed={`${data.username}-blueprint`}
+                  cardWidth={w - 20}
                   hidePercent={options.hide_percent}
                   animated={options.animated}
                   palette={palette}
@@ -426,6 +448,7 @@ ${PROJECTS_GRID_CSS}
           <footer className="wt-bp-footer" style={{ borderTopColor: palette.hairline }}>
             <span
               style={{
+                minWidth: 0,
                 color: palette.inkMute,
                 whiteSpace: "nowrap",
                 overflow: "hidden",

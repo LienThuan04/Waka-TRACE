@@ -105,6 +105,37 @@ export function truncateText(text: string, maxChars: number): string {
   return `${text.slice(0, Math.max(1, maxChars - 1))}…`;
 }
 
+export interface ResponsiveRangeOptions {
+  reservePx?: number;
+  charWidthPx?: number;
+  minChars?: number;
+  maxChars?: number;
+}
+
+/** Scale a time-range badge cleanly to `cardWidth`, stripping parenthetical suffixes before slicing words. */
+export function formatResponsiveRangeLabel(
+  label: string,
+  cardWidth: number,
+  options: ResponsiveRangeOptions = {},
+): string {
+  const clean = label.trim();
+  const reservePx = options.reservePx ?? 220;
+  const charWidthPx = options.charWidthPx ?? 6.4;
+  const minChars = options.minChars ?? 16;
+  const maxChars = options.maxChars ?? 48;
+  const budget = Math.min(
+    maxChars,
+    Math.max(minChars, Math.floor((cardWidth - reservePx) / charWidthPx)),
+  );
+  if (clean.length <= budget) return clean;
+  const parenMatch = clean.match(/^([^(]+?)\s*\([^)]+\)$/);
+  if (parenMatch) {
+    const base = parenMatch[1]!.trim();
+    return base.length <= budget ? base : truncateText(base, budget);
+  }
+  return truncateText(clean, budget);
+}
+
 /** Inline cosmic flame + code-trace emblem (zero external assets). */
 export function TraceMark({
   color,

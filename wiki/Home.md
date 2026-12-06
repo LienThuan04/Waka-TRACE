@@ -342,11 +342,12 @@ One of the most frequent questions when adopting **Waka-TRACE** is whether users
 
 ### Why visitors never need an API key
 
-- All six standard public ranges (`auto`, `last_7_days`, `last_30_days`, `last_6_months`, `last_year`, `all_time`) read WakaTime's unauthenticated public `/api/v1/users/{username}/stats` endpoint. Once you enable the two checkboxes in WakaTime Profile Settings, your public username or User ID is all Waka-TRACE needs.
+- All six standard public ranges (`auto`, `last_7_days`, `last_30_days`, `last_6_months`, `last_year`, `all_time`) read WakaTime's unauthenticated public `/api/v1/users/{username}/stats` endpoint for visitors. Once you enable the two checkboxes in WakaTime Profile Settings, your public username or User ID is all Waka-TRACE needs.
 - Asking visitors to paste a secret WakaTime API key into a public web form or pass `?api_key=...` inside a README `<img>` URL would leak full account read credentials in browser history, server logs, and GitHub Markdown source. Waka-TRACE **never** accepts API keys in URL query parameters or browser requests.
-- **Why `range=today` is hidden for other handles:** WakaTime only exposes real-time same-day activity (`/api/v1/users/current/status_bar/today`) to authenticated requests using `WAKATIME_API_KEY`. On a hosted instance, allowing another person's handle to trigger the host's `WAKATIME_API_KEY` would expose the host's own `/users/current/` telemetry or fail. Therefore:
+- **How owner authentication works across ranges:** WakaTime exposes `/api/v1/users/current/status_bar/today` (`today`) and range-accurate `/api/v1/users/current/stats/{range}` (including historical ranges and range-scoped `projects` even when your public profile range is locked to `all_time`) only to authenticated requests using `WAKATIME_API_KEY`. On a hosted instance, allowing another person's handle to trigger the host's `WAKATIME_API_KEY` would expose the host's own `/users/current/` telemetry or fail. Therefore:
   1. Card Studio **hides `today`** from the **Time range** dropdown unless `source === "wakatime"`, both `WAKATIME_API_KEY` and `WAKATIME_OWNER_USERNAME` are set on the server, and the active Studio handle matches `WAKATIME_OWNER_USERNAME` (case-insensitive, `@` stripped).
-  2. If another username calls `/api/someone_else?range=today` directly, `canUseOwnerKey()` returns `null` and Waka-TRACE falls through safely to `someone_else`'s unauthenticated public `/stats` endpoint — never touching `WAKATIME_API_KEY`.
+  2. When the handle matches `WAKATIME_OWNER_USERNAME`, Waka-TRACE authenticates `today` via `/users/current/status_bar/today` and all non-`today` WakaTime ranges via `/users/current/stats[/{range}]`, falling back transparently to the public `/users/{username}/stats` path if needed.
+  3. If another username requests any range (including `/api/someone_else?range=today`), `canUseOwnerKey()` returns `null` and Waka-TRACE falls through safely to `someone_else`'s unauthenticated public `/stats` endpoint — never touching `WAKATIME_API_KEY`.
 
 ### Enabling `today` on your personal deployment
 
@@ -461,8 +462,8 @@ Never commit `.env` (already listed in `.gitignore`). Full environment table fro
 |---|---|---|---|
 | `WAKATIME_API_URL` | `https://wakatime.com/api/v1` | Server | Base URL for WakaTime v1 requests |
 | `WAKAPI_API_URL` | `https://wakapi.dev` | Server | Base URL for Wakapi compat routes (`source=wakapi`) |
-| `WAKATIME_API_KEY` | Optional (empty) | **Server only** | Optional personal WakaTime API key unlocking `range=today` for `WAKATIME_OWNER_USERNAME`; never exposed to browsers or URL params |
-| `WAKATIME_OWNER_USERNAME` | Optional (empty) | Server (`page.tsx` + `client.ts`) | Exact WakaTime username or UUID matching `WAKATIME_API_KEY` so `today` is enabled only for your own handle |
+| `WAKATIME_API_KEY` | Optional (empty) | **Server only** | Optional personal WakaTime API key unlocking `range=today` and authenticated multi-range `/users/current/stats/{range}` queries for `WAKATIME_OWNER_USERNAME`; never exposed to browsers or URL params |
+| `WAKATIME_OWNER_USERNAME` | Optional (empty) | Server (`page.tsx` + `client.ts`) | Exact WakaTime username or UUID matching `WAKATIME_API_KEY` so authenticated owner stats and `today` apply only to your own handle |
 | `NEXT_PUBLIC_SITE_URL` | Optional (empty) | Build / Public | Public origin embedded into generated Studio URLs; falls back to `x-forwarded-host` / `host` headers when empty |
 | `NEXT_PUBLIC_DEMO_USERNAME` | Owner demo ID | Build / Public | Default preview user loaded in Studio when the Username input is left blank |
 | `NEXT_PUBLIC_DEMO_DISPLAY_NAME` | `LianHarman` | Build / Public | Display name paired with `NEXT_PUBLIC_DEMO_USERNAME` when no custom display name is typed |
@@ -573,7 +574,7 @@ Every Waka-TRACE theme renders clean vector primitives and CSS variables without
 
 - WakaTime returns HTTP `400` if `?range=last_30_days` (or another explicit range) is requested while your WakaTime public settings only expose a different window (for instance `last_7_days` or `all_time`).
 - Waka-TRACE detects `"time range"` HTTP `400` responses automatically and retries `/users/{username}/stats` (`range=auto`), returning your configured public window seamlessly. To show another range on public profiles, change the public range inside WakaTime Settings.
-- **Projects by range:** WakaTime's public `/users/{username}/stats` endpoint intentionally omits the `projects` array to protect repository names, whereas `/users/current/status_bar/today` (authenticated with your server-side `WAKATIME_API_KEY`) and Wakapi's `/stats/{range}` endpoint include `projects` for that exact range. Waka-TRACE strictly scopes `projects` to the active time range and never mixes `today` projects into historical ranges (`last_7_days`, `last_30_days`, `all_time`, etc.). In **Sample Data** mode, every time range displays its own distinct project roster and durations so you can preview how any range renders.
+- **Projects by range:** WakaTime's public `/users/{username}/stats` endpoint intentionally omits the `projects` array to protect repository names, whereas `/users/current/status_bar/today`, owner `/users/current/stats/{range}` (both authenticated with your server-side `WAKATIME_API_KEY`), and Wakapi's `/stats/{range}` endpoint include `projects` for that exact range. Waka-TRACE strictly scopes `projects` to the active time range and never mixes `today` projects into historical ranges (`last_7_days`, `last_30_days`, `all_time`, etc.). In **Sample Data** mode, every time range displays its own distinct project roster and durations so you can preview how any range renders.
 
 ### Today range missing in Card Studio
 

@@ -13,6 +13,7 @@ import { measureStatusNotice, StatusNotice } from "@/card/parts/status-card";
 import { IdeMark } from "@/card/parts/ide-icons";
 import {
   type EditorialPalette,
+  formatResponsiveRangeLabel,
   resolveCardBackground,
   resolveEffectiveMode,
   truncateText,
@@ -293,7 +294,7 @@ ${PROJECTS_GRID_CSS}
         <header className="wt-wave-header" style={{ height: `${headerHeight}px` }}>
           {sec.showHeader && (
             <div className="wt-wave-top">
-              <div style={{ display: "flex", alignItems: "center", gap: "10px", minWidth: 0 }}>
+              <div style={{ display: "flex", alignItems: "center", gap: "10px", minWidth: 0, flex: 1 }}>
                 <IdeMark
                   editorName={error ? undefined : data.editors[0]?.name}
                   color={headerPalette.ink}
@@ -313,6 +314,7 @@ ${PROJECTS_GRID_CSS}
               <span
                 style={{
                   flexShrink: 0,
+                  maxWidth: "56%",
                   padding: "4px 10px",
                   borderRadius: "9999px",
                   backgroundColor: headerPalette.pillBg,
@@ -320,9 +322,12 @@ ${PROJECTS_GRID_CSS}
                   fontSize: "11px",
                   fontWeight: 540,
                   lineHeight: "14px",
+                  whiteSpace: "nowrap",
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
                 }}
               >
-                {truncateText(data.rangeLabel, 20)}
+                {formatResponsiveRangeLabel(data.rangeLabel, size.width, { reservePx: 225 })}
               </span>
             </div>
           )}
@@ -398,6 +403,7 @@ ${PROJECTS_GRID_CSS}
                     langIcon={options.lang_icon}
                     mode={isLightHex(waveColor) ? "light" : "dark"}
                     seed={`${data.username}-wave`}
+                    cardWidth={size.width}
                     hidePercent={options.hide_percent}
                     animated={options.animated}
                     palette={bodyPalette}
@@ -422,7 +428,7 @@ ${PROJECTS_GRID_CSS}
 
           {sec.showFooter && (
             <footer className="wt-wave-footer" style={{ borderTopColor: bodyPalette.hairline }}>
-              <span style={{ color: bodyPalette.inkMute, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+              <span style={{ minWidth: 0, color: bodyPalette.inkMute, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
                 {sec.footerItems.join("  ·  ")}
               </span>
               <span style={{ color: bodyPalette.inkFaint, flexShrink: 0 }}>

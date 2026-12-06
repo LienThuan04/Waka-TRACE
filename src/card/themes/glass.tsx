@@ -13,6 +13,7 @@ import {
 import { measureStatusNotice, StatusNotice } from "@/card/parts/status-card";
 import {
   type EditorialPalette,
+  formatResponsiveRangeLabel,
   resolveCardBackground,
   resolveEffectiveMode,
   truncateText,
@@ -243,7 +244,7 @@ ${PROJECTS_GRID_CSS}
       <div className="wt-content-layer wt-glass-inner">
         {sec.showHeader && (
           <header className="wt-glass-header">
-            <div style={{ display: "flex", alignItems: "center", gap: "10px", minWidth: 0 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "10px", minWidth: 0, flex: 1 }}>
               <div
                 className="wt-glass-well"
                 style={{ backgroundColor: palette.surfaceSoft, borderColor: palette.hairline }}
@@ -290,6 +291,7 @@ ${PROJECTS_GRID_CSS}
             <span
               style={{
                 flexShrink: 0,
+                maxWidth: "56%",
                 padding: "5px 11px",
                 borderRadius: "9999px",
                 backgroundColor: palette.pillBg,
@@ -299,9 +301,12 @@ ${PROJECTS_GRID_CSS}
                 fontSize: "11px",
                 fontWeight: 540,
                 lineHeight: "14px",
+                whiteSpace: "nowrap",
+                overflow: "hidden",
+                textOverflow: "ellipsis",
               }}
             >
-              {truncateText(data.rangeLabel, 22)}
+              {formatResponsiveRangeLabel(data.rangeLabel, size.width, { reservePx: 230 })}
             </span>
           </header>
         )}
@@ -352,6 +357,7 @@ ${PROJECTS_GRID_CSS}
                     langIcon={options.lang_icon}
                     mode={effectiveMode}
                     seed={`${data.username}-glass`}
+                    cardWidth={size.width - 170}
                     hidePercent={options.hide_percent}
                     animated={options.animated}
                     palette={palette}
@@ -396,6 +402,7 @@ ${PROJECTS_GRID_CSS}
                       langIcon={options.lang_icon}
                       mode={effectiveMode}
                       seed={`${data.username}-glass`}
+                      cardWidth={size.width - 20}
                       hidePercent={options.hide_percent}
                       animated={options.animated}
                       palette={palette}
@@ -428,6 +435,7 @@ ${PROJECTS_GRID_CSS}
           <footer className="wt-glass-footer" style={{ borderTopColor: palette.hairline }}>
             <span
               style={{
+                minWidth: 0,
                 color: palette.inkMute,
                 whiteSpace: "nowrap",
                 overflow: "hidden",

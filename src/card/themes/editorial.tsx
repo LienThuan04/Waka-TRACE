@@ -7,6 +7,7 @@ import { measureProjectsGrid, ProjectsGrid } from "@/card/parts/projects-grid";
 import { measureStatusNotice, StatusNotice } from "@/card/parts/status-card";
 import { IdeMark } from "@/card/parts/ide-icons";
 import {
+  formatResponsiveRangeLabel,
   getEditorialPalette,
   resolveCardBackground,
   resolveEffectiveMode,
@@ -182,7 +183,9 @@ export function EditorialCard({ data, options: rawOptions, error }: CardProps) {
     `${data.displayName} · ${data.source === "wakapi" ? "Wakapi" : "WakaTime"}`,
     44,
   );
-  const rangeLabel = truncateText(data.rangeLabel, 24);
+  const rangeLabel = formatResponsiveRangeLabel(data.rangeLabel, size.width, {
+    reservePx: 220,
+  });
 
   return (
     <div
@@ -311,6 +314,7 @@ export function EditorialCard({ data, options: rawOptions, error }: CardProps) {
                   langIcon={options.lang_icon}
                   mode={effectiveMode}
                   seed={`${data.username}-editorial`}
+                  cardWidth={size.width}
                   hidePercent={options.hide_percent}
                   animated={options.animated}
                   palette={palette}

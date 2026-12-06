@@ -13,6 +13,7 @@ import {
 import { measureStatusNotice, StatusNotice } from "@/card/parts/status-card";
 import {
   type EditorialPalette,
+  formatResponsiveRangeLabel,
   resolveCardBackground,
   resolveEffectiveMode,
   truncateText,
@@ -147,8 +148,12 @@ export function GithubCard({ data, options: rawOptions, error }: CardProps) {
   const effectiveMode = resolveEffectiveMode(options.mode, options.bg, options.gradient);
 
   const titleText = truncateText(options.title ?? "Coding Activity", 60);
-  const handleText = truncateText(data.displayName, 24);
-  const rangeLabel = truncateText(data.rangeLabel, 24);
+  const handleMaxChars = Math.min(40, Math.max(16, Math.floor(size.width / 18)));
+  const handleText = truncateText(data.displayName, handleMaxChars);
+  const rangeLabel = formatResponsiveRangeLabel(data.rangeLabel, size.width, {
+    reservePx: 235,
+    charWidthPx: 6.3,
+  });
   const showContribMatrix = size.width >= 410;
   const heatmapCols = size.width >= 600 ? 15 : size.width >= 460 ? 8 : 6;
   const heatmapRows = 4;
@@ -228,6 +233,8 @@ ${PROJECTS_GRID_CSS}
   align-items: flex-end;
   gap: 4px;
   flex-shrink: 0;
+  max-width: 52%;
+  min-width: 0;
 }
 .wt-gh-range-pill {
   font-size: 10.5px;
@@ -235,6 +242,9 @@ ${PROJECTS_GRID_CSS}
   padding: 2px 8px;
   border-radius: 999px;
   white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .wt-gh-star-pill {
   font-size: 10px;
@@ -358,6 +368,8 @@ ${PROJECTS_GRID_CSS}
   font-size: 11px;
 }
 .wt-gh-footer-left {
+  flex: 1;
+  min-width: 0;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -552,6 +564,7 @@ ${PROJECTS_GRID_CSS}
                   langIcon={options.lang_icon}
                   mode={effectiveMode}
                   seed={`${data.username}-github`}
+                  cardWidth={size.width - 20}
                   hidePercent={options.hide_percent}
                   animated={options.animated}
                   palette={palette}
@@ -579,7 +592,9 @@ ${PROJECTS_GRID_CSS}
           <footer className="wt-gh-footer">
             <span className="wt-gh-footer-left" style={{ color: palette.inkMute }}>
               <span className="wt-gh-verified">Verified</span>
-              <span>{sec.footerItems.join("  ·  ")}</span>
+              <span style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                {sec.footerItems.join("  ·  ")}
+              </span>
             </span>
             <span style={{ color: palette.inkFaint, flexShrink: 0 }}>
               {data.fromCache ? "Cached · Waka-TRACE" : "Waka-TRACE"}

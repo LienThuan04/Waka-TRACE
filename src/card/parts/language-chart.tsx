@@ -204,6 +204,7 @@ export interface LanguageChartProps {
   langIcon?: LangIconStyle;
   mode?: CardMode;
   seed?: string;
+  cardWidth?: number;
   hidePercent: boolean;
   animated: boolean;
   palette: EditorialPalette;
@@ -215,6 +216,7 @@ export function LanguageChart({
   langIcon = "dot",
   mode = "dark",
   seed = "card",
+  cardWidth = 460,
   hidePercent,
   animated,
   palette,
@@ -225,6 +227,17 @@ export function LanguageChart({
     color: ensureColorContrast(lang.color, palette.surface, mode),
   }));
   const animKey = animated ? "anim" : "static";
+  const barMaxChars = Math.min(44, Math.max(18, Math.floor((cardWidth - 170) / 6.8)));
+  const segMaxChars = Math.min(36, Math.max(14, Math.floor((cardWidth - 220) / 6.8)));
+  const ringMaxChars = Math.min(36, Math.max(14, Math.floor((cardWidth - 230) / 6.8)));
+  const stackedMaxChars = Math.min(
+    32,
+    Math.max(14, Math.floor(((cardWidth - 60) / 2 - 86) / 6.8)),
+  );
+  const pillsMaxChars = Math.min(
+    30,
+    Math.max(13, Math.floor(((cardWidth - 60) / 2 - 96) / 6.8)),
+  );
 
   if (chartStyle === "stacked") {
     const totalPercent = items.reduce((sum, l) => sum + l.percent, 0) || 1;
@@ -265,7 +278,7 @@ export function LanguageChart({
                 seed={`${seed}-${lang.name}`}
               />
               <span className="wt-legend-name" style={{ color: palette.ink }}>
-                {truncateText(lang.name, 14)}
+                {truncateText(lang.name, stackedMaxChars)}
               </span>
               <span className="wt-legend-val" style={{ color: palette.inkMute }}>
                 {hidePercent ? lang.text : `${lang.percent.toFixed(1)}%`}
@@ -299,7 +312,7 @@ export function LanguageChart({
               seed={`${seed}-${lang.name}`}
             />
             <span className="wt-legend-name" style={{ color: palette.ink }}>
-              {truncateText(lang.name, 13)}
+              {truncateText(lang.name, pillsMaxChars)}
             </span>
             <span className="wt-legend-val" style={{ color: palette.inkMute }}>
               {hidePercent ? lang.digital : `${lang.percent.toFixed(0)}%`}
@@ -376,7 +389,7 @@ export function LanguageChart({
                 seed={`${seed}-${lang.name}`}
               />
               <span className="wt-legend-name" style={{ color: palette.ink }}>
-                {truncateText(lang.name, 14)}
+                {truncateText(lang.name, ringMaxChars)}
               </span>
               <span className="wt-legend-val" style={{ color: palette.inkMute }}>
                 {hidePercent ? lang.text : `${lang.percent.toFixed(1)}%`}
@@ -407,7 +420,7 @@ export function LanguageChart({
                   seed={`${seed}-${lang.name}`}
                 />
                 <span className="wt-lang-name" style={{ color: palette.ink }}>
-                  {truncateText(lang.name, 15)}
+                  {truncateText(lang.name, segMaxChars)}
                 </span>
               </div>
               <div style={{ display: "flex", alignItems: "center", gap: "8px", flexShrink: 0 }}>
@@ -454,7 +467,7 @@ export function LanguageChart({
                   seed={`${seed}-${lang.name}`}
                 />
                 <span className="wt-lang-name" style={{ color: palette.ink }}>
-                  {truncateText(lang.name, 18)}
+                  {truncateText(lang.name, barMaxChars)}
                 </span>
               </div>
               <span className="wt-lang-value" style={{ color: palette.inkMute }}>

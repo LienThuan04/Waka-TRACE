@@ -219,11 +219,12 @@ describe("fetchWakaStats", () => {
     expect(storeFallback.data.fromCache).toBe(true);
   });
 
-  it("keeps range projects strictly scoped to the requested range without mixing today projects into historical ranges", async () => {
-    const requestedUrls: string[] = [];
-    const fetchStrictRange: typeof fetch = async (input) => {
+  it("uses authenticated /users/current/stats/{range} for owner non-today ranges and keeps projects strictly scoped to the requested range", async () => {
+    const calls: Array<{ url: string; auth?: string }> = [];
+    const fetchStrictRange: typeof fetch = async (input, init) => {
       const url = String(input);
-      requestedUrls.push(url);
+      const headers = init?.headers as Record<string, string> | undefined;
+      calls.push({ url, auth: headers?.Authorization });
       return mockJsonResponse(200, activeFixture);
     };
 
@@ -241,14 +242,98 @@ describe("fetchWakaStats", () => {
       },
     });
 
-    expect(requestedUrls).toEqual([
-      "https://wakatime.com/api/v1/users/66e506fe-4593-425e-9957-fefffdd20a83/stats/last_7_days",
-    ]);
+    expect(calls).toHaveLength(1);
+    expect(calls[0]?.url).toBe("https://wakatime.com/api/v1/users/current/stats/last_7_days");
+    expect(calls[0]?.auth).toMatch(/^Basic /);
     expect(res.status).toBe("ok");
     expect(res.data.projects.map((p) => p.name)).toEqual([
       "Waka-TRACE",
       "Discord-PULSE",
       "Spotify-SPARK",
+    ]);
+  });
+
+  it("authenticates owner auto, last_30_days, and all_time via /users/current/stats, falls back cleanly on auth failure, and never leaks auth for non-owners", async () => {
+    const ownerCalls: Array<{ url: string; auth?: string }> = [];
+    for (const [range, expectedUrl, rawRange] of [
+      ["auto", "https://wakatime.com/api/v1/users/current/stats", "last_7_days"],
+      ["last_30_days", "https://wakatime.com/api/v1/users/current/stats/last_30_days", "last_30_days"],
+      ["all_time", "https://wakatime.com/api/v1/users/current/stats/all_time", "all_time"],
+    ] as const) {
+      const res = await fetchWakaStats("66e506fe-4593-425e-9957-fefffdd20a83", {
+        source: "wakatime",
+        range,
+        displayName: "LianHarman",
+        maxLangs: 5,
+        maxProjects: 3,
+        hideOther: false,
+        fetchImpl: async (input, init) => {
+          const headers = init?.headers as Record<string, string> | undefined;
+          ownerCalls.push({ url: String(input), auth: headers?.Authorization });
+          return mockJsonResponse(200, {
+            data: { ...activeFixture.data, range: rawRange },
+          });
+        },
+        env: {
+          WAKATIME_API_KEY: "waka_secret_test",
+          WAKATIME_OWNER_USERNAME: "66e506fe-4593-425e-9957-fefffdd20a83",
+        },
+      });
+      expect(res.status).toBe("ok");
+      expect(res.data.range).toBe(rawRange);
+      expect(ownerCalls.at(-1)?.url).toBe(expectedUrl);
+      expect(ownerCalls.at(-1)?.auth).toMatch(/^Basic /);
+    }
+
+    const fallbackCalls: Array<{ url: string; auth?: string }> = [];
+    const fallbackRes = await fetchWakaStats("66e506fe-4593-425e-9957-fefffdd20a83", {
+      source: "wakatime",
+      range: "last_30_days",
+      maxLangs: 5,
+      maxProjects: 3,
+      hideOther: false,
+      fetchImpl: async (input, init) => {
+        const url = String(input);
+        const headers = init?.headers as Record<string, string> | undefined;
+        fallbackCalls.push({ url, auth: headers?.Authorization });
+        if (url.includes("/users/current/")) {
+          return mockJsonResponse(401, { error: "Unauthorized" });
+        }
+        return mockJsonResponse(200, {
+          data: { ...activeFixture.data, range: "last_30_days" },
+        });
+      },
+      env: {
+        WAKATIME_API_KEY: "waka_secret_test",
+        WAKATIME_OWNER_USERNAME: "66e506fe-4593-425e-9957-fefffdd20a83",
+      },
+    });
+    expect(fallbackRes.status).toBe("ok");
+    expect(fallbackCalls).toEqual([
+      { url: "https://wakatime.com/api/v1/users/current/stats/last_30_days", auth: expect.stringMatching(/^Basic /) },
+      { url: "https://wakatime.com/api/v1/users/66e506fe-4593-425e-9957-fefffdd20a83/stats/last_30_days", auth: undefined },
+    ]);
+
+    const nonOwnerCalls: Array<{ url: string; auth?: string }> = [];
+    const nonOwnerRes = await fetchWakaStats("torvalds", {
+      source: "wakatime",
+      range: "last_7_days",
+      maxLangs: 5,
+      maxProjects: 3,
+      hideOther: false,
+      fetchImpl: async (input, init) => {
+        const headers = init?.headers as Record<string, string> | undefined;
+        nonOwnerCalls.push({ url: String(input), auth: headers?.Authorization });
+        return mockJsonResponse(200, activeFixture);
+      },
+      env: {
+        WAKATIME_API_KEY: "waka_secret_test",
+        WAKATIME_OWNER_USERNAME: "66e506fe-4593-425e-9957-fefffdd20a83",
+      },
+    });
+    expect(nonOwnerRes.status).toBe("ok");
+    expect(nonOwnerCalls).toEqual([
+      { url: "https://wakatime.com/api/v1/users/torvalds/stats/last_7_days", auth: undefined },
     ]);
   });
 });

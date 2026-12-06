@@ -575,6 +575,70 @@ describe("all 8 themes matrix", () => {
       expect(liveRoot).toBe(normalizedSvgInner);
     }
   });
+
+  it("scales All Time rangeLabel and project names cleanly with card width across all width-supporting themes and preserves light-mode pill contrast", () => {
+    const allTimeData = normalizeStats(
+      {
+        ...activeFixture.data,
+        range: "all_time",
+        human_readable_range: "since Dec 1 2026",
+        projects: [
+          { name: "profileLienThuan04", total_seconds: 12000, percent: 60 },
+          { name: "Waka-TRACE", total_seconds: 8000, percent: 40 },
+        ],
+      },
+      {
+        username: "66e506fe-4593-425e-9957-fefffdd20a83",
+        displayName: "LianHarman",
+        source: "wakatime",
+        requestedRange: "all_time",
+        maxLangs: 5,
+        maxProjects: 3,
+        hideOther: false,
+      },
+    );
+    expect(allTimeData.rangeLabel).toBe("All Time (since Dec 1 2026)");
+
+    for (const themeName of THEME_NAMES) {
+      if (themeName === "badge") continue;
+      const def = getTheme(themeName);
+
+      const narrowOpts = parseOptions(new URLSearchParams({ theme: themeName, width: "300" }));
+      const narrowSize = def.measure(allTimeData, narrowOpts);
+      const narrowSvg = renderSvg(allTimeData, narrowOpts);
+      assertValidSvg(narrowSvg, 300, narrowSize.height);
+      expect(narrowSvg).toContain("All Time");
+      expect(narrowSvg).not.toContain("Dec 1 2…");
+
+      const midWidth = themeName === "bento" ? "640" : "480";
+      const midOpts = parseOptions(new URLSearchParams({ theme: themeName, width: midWidth }));
+      const midSvg = renderSvg(allTimeData, midOpts);
+      expect(midSvg).toContain("All Time (since Dec 1 2026)");
+
+      const wideOpts = parseOptions(
+        new URLSearchParams({ theme: themeName, width: "840", hide_projects: "false" }),
+      );
+      const wideSvg = renderSvg(allTimeData, wideOpts);
+      expect(wideSvg).toContain("All Time (since Dec 1 2026)");
+      if (def.supportedParams.includes("hide_projects")) {
+        expect(wideSvg).toContain("profileLienThuan04");
+        expect(wideSvg).not.toContain("profileLienThua…");
+      }
+    }
+
+    const bentoLightAccent = renderSvg(
+      allTimeData,
+      parseOptions(new URLSearchParams({ theme: "bento", mode: "light", accent: "fef08a", width: "360" })),
+    );
+    expect(bentoLightAccent).toContain("background-color:#fef08a;color:#1b1938");
+
+    const monokaiLight = renderSvg(
+      allTimeData,
+      parseOptions(new URLSearchParams({ theme: "monokai", mode: "light" })),
+    );
+    expect(monokaiLight).toContain("color:#b57614");
+    expect(monokaiLight).not.toMatch(/[;"\s]color:#ffd866/i);
+  });
 });
 
 

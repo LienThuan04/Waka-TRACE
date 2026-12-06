@@ -13,6 +13,7 @@ import {
 import { measureStatusNotice, StatusNotice } from "@/card/parts/status-card";
 import {
   type EditorialPalette,
+  formatResponsiveRangeLabel,
   resolveCardBackground,
   resolveEffectiveMode,
   truncateText,
@@ -170,7 +171,7 @@ ${styled.css}
 .wt-mesh-top { height: ${TOP_META_HEIGHT}px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .wt-mesh-user-pill {
   display: inline-flex; align-items: center; gap: 7px; height: 26px; padding: 0 10px 0 7px;
-  border-radius: 9999px; border: 1px solid transparent; min-width: 0; max-width: 68%;
+  border-radius: 9999px; border: 1px solid transparent; min-width: 0; max-width: 58%; flex: 0 1 auto;
   font-size: 11px; line-height: 14px;
 }
 .wt-mesh-hero {
@@ -263,6 +264,7 @@ ${PROJECTS_GRID_CSS}
             <span
               style={{
                 flexShrink: 0,
+                maxWidth: "56%",
                 padding: "4px 10px",
                 borderRadius: "9999px",
                 backgroundColor: palette.pillBg,
@@ -271,9 +273,12 @@ ${PROJECTS_GRID_CSS}
                 fontSize: "11px",
                 fontWeight: 540,
                 lineHeight: "14px",
+                whiteSpace: "nowrap",
+                overflow: "hidden",
+                textOverflow: "ellipsis",
               }}
             >
-              {truncateText(data.rangeLabel, 22)}
+              {formatResponsiveRangeLabel(data.rangeLabel, size.width, { reservePx: 225 })}
             </span>
           </header>
         )}
@@ -332,6 +337,7 @@ ${PROJECTS_GRID_CSS}
                       langIcon={options.lang_icon}
                       mode={effectiveMode}
                       seed={`${data.username}-mesh`}
+                      cardWidth={size.width - 24}
                       hidePercent={options.hide_percent}
                       animated={options.animated}
                       palette={palette}
@@ -365,6 +371,7 @@ ${PROJECTS_GRID_CSS}
           <footer className="wt-mesh-footer">
             <span
               style={{
+                minWidth: 0,
                 color: palette.inkMute,
                 whiteSpace: "nowrap",
                 overflow: "hidden",

@@ -2,6 +2,7 @@ import type { CardProps, CardSize, ThemeDefinition } from "@/card/types";
 import { IdeMark } from "@/card/parts/ide-icons";
 import { LanguageMarker } from "@/card/parts/lang-icons";
 import {
+  formatResponsiveRangeLabel,
   getEditorialPalette,
   resolveCardBackground,
   resolveEffectiveMode,
@@ -84,6 +85,12 @@ ${styled.css}
   const headingLabel = options.title
     ? `${truncateText(options.title, 60)} · ${truncateText(data.displayName, 20)}`
     : truncateText(data.displayName, 60);
+  const rangeLabel = formatResponsiveRangeLabel(data.rangeLabel, size.width, {
+    reservePx: 255,
+    charWidthPx: 6.2,
+  });
+  const langNameCap = Math.min(28, Math.max(12, Math.floor(size.width / 32)));
+  const errorCap = Math.max(48, Math.floor(size.width / 6.5));
 
   return (
     <div
@@ -112,7 +119,7 @@ ${styled.css}
       >
         {!options.hide_header && (
           <div className="wt-compact-top">
-            <div style={{ display: "flex", alignItems: "center", gap: "8px", minWidth: 0 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "8px", minWidth: 0, flex: 1 }}>
               <IdeMark
                 editorName={error ? undefined : data.editors[0]?.name}
                 color={palette.ink}
@@ -124,7 +131,7 @@ ${styled.css}
                 {headingLabel}
               </span>
               {!error && !options.hide_total && (
-                <span style={{ fontSize: "12px", color: palette.inkMute, whiteSpace: "nowrap" }}>
+                <span style={{ fontSize: "12px", color: palette.inkMute, whiteSpace: "nowrap", flexShrink: 0 }}>
                   · {truncateText(data.totalText, 14)}
                 </span>
               )}
@@ -132,6 +139,7 @@ ${styled.css}
             <span
               style={{
                 flexShrink: 0,
+                maxWidth: "52%",
                 padding: "3px 9px",
                 borderRadius: "9999px",
                 backgroundColor: palette.pillBg,
@@ -139,16 +147,19 @@ ${styled.css}
                 fontSize: "10px",
                 fontWeight: 540,
                 lineHeight: "14px",
+                whiteSpace: "nowrap",
+                overflow: "hidden",
+                textOverflow: "ellipsis",
               }}
             >
-              {truncateText(data.rangeLabel, 18)}
+              {rangeLabel}
             </span>
           </div>
         )}
 
         {error ? (
           <div style={{ fontSize: "12px", color: palette.inkMute, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-            {truncateText(`${error.title}: ${error.message}`, 72)}
+            {truncateText(`${error.title}: ${error.message}`, errorCap)}
           </div>
         ) : !options.hide_langs && topLangs.length > 0 ? (
           <div style={{ display: "flex", flexDirection: "column", gap: "7px" }}>
@@ -178,7 +189,7 @@ ${styled.css}
                     dotSize={7}
                     seed={`${data.username}-compact-${lang.name}`}
                   />
-                  <span style={{ color: palette.ink, fontWeight: 540 }}>{truncateText(lang.name, 12)}</span>
+                  <span style={{ color: palette.ink, fontWeight: 540 }}>{truncateText(lang.name, langNameCap)}</span>
                   {!options.hide_percent && (
                     <span style={{ color: palette.inkMute }}>{lang.percent.toFixed(0)}%</span>
                   )}

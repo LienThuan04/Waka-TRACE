@@ -13,6 +13,7 @@ import {
 import { measureStatusNotice, StatusNotice } from "@/card/parts/status-card";
 import {
   type EditorialPalette,
+  formatResponsiveRangeLabel,
   resolveCardBackground,
   resolveEffectiveMode,
   truncateText,
@@ -392,7 +393,10 @@ function TokyoNightCard({ data, options: rawOptions, error }: CardProps) {
 
   const titleText = truncateText(options.title ?? "Coding Activity", 60);
   const handleText = truncateText(data.displayName, 22);
-  const rangeLabel = truncateText(data.rangeLabel, 22);
+  const rangeLabel = formatResponsiveRangeLabel(data.rangeLabel, size.width, {
+    reservePx: 255,
+    charWidthPx: 6.2,
+  });
   const useSplit = !error && size.width >= 430 && sec.kpiCount > 0 && sec.showLangs;
 
   const css = `
@@ -482,6 +486,9 @@ ${PROJECTS_GRID_CSS}
   border-radius: 999px;
   white-space: nowrap;
   flex-shrink: 0;
+  max-width: 56%;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .wt-tn-crumbs {
   padding: 2px 10px 5px;
@@ -686,7 +693,7 @@ ${PROJECTS_GRID_CSS}
                 </span>
               </div>
               <div className="wt-tn-crumbs">
-                <span style={{ color: palette.inkMute, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                <span style={{ minWidth: 0, color: palette.inkMute, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                   {handleText} › src › {preset.tabFile}
                 </span>
                 <span style={{ color: palette.keyword, flexShrink: 0 }}>
@@ -722,6 +729,7 @@ ${PROJECTS_GRID_CSS}
                       langIcon={options.lang_icon}
                       mode={effectiveMode}
                       seed={`${data.username}-tokyo_night`}
+                      cardWidth={size.width - 200}
                       hidePercent={options.hide_percent}
                       animated={options.animated}
                       palette={palette}
@@ -752,6 +760,7 @@ ${PROJECTS_GRID_CSS}
                         langIcon={options.lang_icon}
                         mode={effectiveMode}
                         seed={`${data.username}-tokyo_night`}
+                        cardWidth={size.width - 60}
                         hidePercent={options.hide_percent}
                         animated={options.animated}
                         palette={palette}
@@ -779,7 +788,7 @@ ${PROJECTS_GRID_CSS}
 
           {sec.showFooter && (
             <footer className="wt-tn-statusbar">
-              <span style={{ color: palette.inkMute, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+              <span style={{ minWidth: 0, color: palette.inkMute, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                 <strong style={{ color: palette.accent }}>⎇ main*</strong> · {sec.footerItems.join(" · ")}
               </span>
               <span style={{ color: palette.inkFaint, flexShrink: 0 }}>
@@ -854,7 +863,10 @@ function DraculaCard({ data, options: rawOptions, error }: CardProps) {
 
   const titleText = truncateText(options.title ?? "Coding Activity", 60);
   const handleText = truncateText(data.displayName, 22);
-  const rangeLabel = truncateText(data.rangeLabel, 22);
+  const rangeLabel = formatResponsiveRangeLabel(data.rangeLabel, size.width, {
+    reservePx: 250,
+    charWidthPx: 6.4,
+  });
 
   const bufferLines: Array<{ num: string; key: string; val: string; comment: string; color: string }> = [
     {
@@ -929,7 +941,7 @@ ${PROJECTS_GRID_CSS}
   padding: 2px 7px;
   border-radius: 4px;
   background: ${palette.secondary};
-  color: #1e1f29;
+  color: ${isLightHex(palette.secondary) ? "#1e1f29" : "#ffffff"};
   flex-shrink: 0;
 }
 .wt-dr-title {
@@ -946,6 +958,9 @@ ${PROJECTS_GRID_CSS}
   border-radius: 4px;
   white-space: nowrap;
   flex-shrink: 0;
+  max-width: 54%;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .wt-dracula-gutter {
   border-radius: 8px;
@@ -970,6 +985,7 @@ ${PROJECTS_GRID_CSS}
   align-items: center;
   gap: 8px;
   min-width: 0;
+  flex: 1;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1032,7 +1048,7 @@ ${PROJECTS_GRID_CSS}
   align-items: center;
   font-weight: 700;
   background: ${palette.accent};
-  color: #1e1f29;
+  color: ${isLightHex(palette.accent) ? "#1e1f29" : "#ffffff"};
   flex-shrink: 0;
 }
 `;
@@ -1118,6 +1134,7 @@ ${PROJECTS_GRID_CSS}
                   langIcon={options.lang_icon}
                   mode={effectiveMode}
                   seed={`${data.username}-dracula`}
+                  cardWidth={size.width - 20}
                   hidePercent={options.hide_percent}
                   animated={options.animated}
                   palette={palette}
@@ -1145,7 +1162,7 @@ ${PROJECTS_GRID_CSS}
           <footer className="wt-dr-lualine">
             <div className="wt-dr-lua-left">
               <span className="wt-dr-lua-mode">NORMAL</span>
-              <span style={{ color: palette.inkMute, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+              <span style={{ minWidth: 0, color: palette.inkMute, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                 ⎇ main · {sec.footerItems.join(" · ")}
               </span>
             </div>
@@ -1220,7 +1237,10 @@ function CatppuccinCard({ data, options: rawOptions, error }: CardProps) {
 
   const titleText = truncateText(options.title ?? "Coding Activity", 60);
   const handleText = truncateText(data.displayName, 22);
-  const rangeLabel = truncateText(data.rangeLabel, 22);
+  const rangeLabel = formatResponsiveRangeLabel(data.rangeLabel, size.width, {
+    reservePx: 265,
+    charWidthPx: 6.3,
+  });
   const useHeroBento = size.width >= 410 && sec.kpiCount >= 2;
   const topLang = data.languages[0];
 
@@ -1265,6 +1285,7 @@ ${PROJECTS_GRID_CSS}
   border-radius: 999px;
   border: 1px solid ${palette.hairline};
   min-width: 0;
+  flex: 0 1 auto;
   font-size: 12px;
   font-weight: 600;
 }
@@ -1280,6 +1301,9 @@ ${PROJECTS_GRID_CSS}
   border-radius: 999px;
   white-space: nowrap;
   flex-shrink: 0;
+  max-width: 52%;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .wt-cp-bento {
   height: ${CP_HERO_BENTO_H}px;
@@ -1489,7 +1513,7 @@ ${PROJECTS_GRID_CSS}
                   {sec.showTotal && (
                     <div className="wt-cp-pill-card">
                       <span style={{ fontSize: "10px", color: palette.inkMute }}>Total Time</span>
-                      <span style={{ fontSize: "14px", fontWeight: 700, color: palette.ink }}>
+                      <span style={{ fontSize: "14px", fontWeight: 700, color: palette.ink, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
                         {truncateText(data.totalText, 16)}
                       </span>
                     </div>
@@ -1497,7 +1521,7 @@ ${PROJECTS_GRID_CSS}
                   {sec.showDailyAvg && (
                     <div className="wt-cp-pill-card">
                       <span style={{ fontSize: "10px", color: palette.inkMute }}>Daily Avg</span>
-                      <span style={{ fontSize: "14px", fontWeight: 700, color: palette.accent }}>
+                      <span style={{ fontSize: "14px", fontWeight: 700, color: palette.accent, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
                         {truncateText(data.dailyAvgText, 16)}
                       </span>
                     </div>
@@ -1505,7 +1529,7 @@ ${PROJECTS_GRID_CSS}
                   {sec.showBestDay && data.bestDay && (
                     <div className="wt-cp-pill-card">
                       <span style={{ fontSize: "10px", color: palette.inkMute }}>Best Day</span>
-                      <span style={{ fontSize: "14px", fontWeight: 700, color: palette.keyword }}>
+                      <span style={{ fontSize: "14px", fontWeight: 700, color: palette.keyword, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
                         {truncateText(data.bestDay.text, 16)}
                       </span>
                     </div>
@@ -1527,6 +1551,7 @@ ${PROJECTS_GRID_CSS}
                   langIcon={options.lang_icon}
                   mode={effectiveMode}
                   seed={`${data.username}-catppuccin`}
+                  cardWidth={size.width - 24}
                   hidePercent={options.hide_percent}
                   animated={options.animated}
                   palette={palette}
@@ -1552,7 +1577,7 @@ ${PROJECTS_GRID_CSS}
 
         {sec.showFooter && (
           <footer className="wt-cp-dock">
-            <span style={{ color: palette.inkMute, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+            <span style={{ minWidth: 0, color: palette.inkMute, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
               ✿ {sec.footerItems.join("  ·  ")}
             </span>
             <span style={{ color: palette.accent, fontWeight: 600, flexShrink: 0 }}>
@@ -1623,7 +1648,10 @@ function NordCard({ data, options: rawOptions, error }: CardProps) {
 
   const titleText = truncateText(options.title ?? "Coding Activity", 60);
   const handleText = truncateText(data.displayName, 24);
-  const rangeLabel = truncateText(data.rangeLabel, 24);
+  const rangeLabel = formatResponsiveRangeLabel(data.rangeLabel, size.width, {
+    reservePx: 235,
+    charWidthPx: 6.3,
+  });
   const frostColors = [palette.accent, palette.secondary, palette.keyword, "#5e81ac"];
 
   const css = `
@@ -1659,6 +1687,9 @@ ${PROJECTS_GRID_CSS}
   letter-spacing: 1px;
   text-transform: uppercase;
   font-family: ${codeFont};
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .wt-nd-title {
   font-size: 15px;
@@ -1675,6 +1706,9 @@ ${PROJECTS_GRID_CSS}
   border-radius: 4px;
   white-space: nowrap;
   flex-shrink: 0;
+  max-width: 54%;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .wt-nord-ledger {
   height: ${ND_LEDGER_H}px;
@@ -1879,6 +1913,7 @@ ${PROJECTS_GRID_CSS}
                   langIcon={options.lang_icon}
                   mode={effectiveMode}
                   seed={`${data.username}-nord`}
+                  cardWidth={size.width - 24}
                   hidePercent={options.hide_percent}
                   animated={options.animated}
                   palette={palette}
@@ -1904,7 +1939,7 @@ ${PROJECTS_GRID_CSS}
 
         {sec.showFooter && (
           <footer className="wt-nd-footer">
-            <span style={{ color: palette.inkMute, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+            <span style={{ minWidth: 0, color: palette.inkMute, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
               {sec.footerItems.join("  //  ")}
             </span>
             <span style={{ color: palette.inkFaint, flexShrink: 0 }}>
@@ -1996,7 +2031,10 @@ function GruvboxCard({ data, options: rawOptions, error }: CardProps) {
 
   const titleText = truncateText(options.title ?? "Coding Activity", 60);
   const handleText = truncateText(data.displayName, 22);
-  const rangeLabel = truncateText(data.rangeLabel, 22);
+  const rangeLabel = formatResponsiveRangeLabel(data.rangeLabel, size.width, {
+    reservePx: 250,
+    charWidthPx: 6.5,
+  });
 
   const css = `
 ${styled.css}
@@ -2050,6 +2088,9 @@ ${PROJECTS_GRID_CSS}
   border-radius: 2px;
   white-space: nowrap;
   flex-shrink: 0;
+  max-width: 54%;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .wt-gv-gauges {
   padding: 8px 12px;
@@ -2106,7 +2147,7 @@ ${PROJECTS_GRID_CSS}
   border-radius: 2px;
   font-weight: 700;
   background: ${palette.accent};
-  color: #1d2021;
+  color: ${isLightHex(palette.accent) ? "#1d2021" : "#ffffff"};
   margin-right: 4px;
 }
 `;
@@ -2226,6 +2267,7 @@ ${PROJECTS_GRID_CSS}
                   langIcon={options.lang_icon}
                   mode={effectiveMode}
                   seed={`${data.username}-gruvbox`}
+                  cardWidth={size.width - 20}
                   hidePercent={options.hide_percent}
                   animated={options.animated}
                   palette={palette}
@@ -2251,7 +2293,7 @@ ${PROJECTS_GRID_CSS}
 
         {sec.showFooter && (
           <footer className="wt-gruvbox-tui-frame wt-gv-fkeys">
-            <span style={{ color: palette.inkMute, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+            <span style={{ minWidth: 0, color: palette.inkMute, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
               <span className="wt-gv-key">F1</span>
               {sec.footerItems.join("  ·  ")}
             </span>
@@ -2323,7 +2365,10 @@ function MonokaiCard({ data, options: rawOptions, error }: CardProps) {
 
   const titleText = truncateText(options.title ?? "Coding Activity", 60);
   const handleText = truncateText(data.displayName, 22);
-  const rangeLabel = truncateText(data.rangeLabel, 22);
+  const rangeLabel = formatResponsiveRangeLabel(data.rangeLabel, size.width, {
+    reservePx: 250,
+    charWidthPx: 6.4,
+  });
   const showMinimap = !error && size.width >= 420 && (sec.showLangs || sec.kpiCount > 0);
 
   const minimapColors = [
@@ -2365,7 +2410,8 @@ ${PROJECTS_GRID_CSS}
   border-radius: 6px 6px 0 0;
   border-top: 2px solid ${palette.accent};
   background: ${palette.surface};
-  flex-shrink: 0;
+  flex-shrink: 1;
+  min-width: 0;
   max-width: 78%;
 }
 .wt-mk-title {
@@ -2382,6 +2428,9 @@ ${PROJECTS_GRID_CSS}
   border-radius: 5px;
   white-space: nowrap;
   flex-shrink: 0;
+  max-width: 54%;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .wt-mk-body-grid {
   display: grid;
@@ -2488,7 +2537,7 @@ ${PROJECTS_GRID_CSS}
                 style={{
                   fontSize: "12px",
                   fontWeight: 700,
-                  color: "#ffd866",
+                  color: effectiveMode === "dark" ? "#ffd866" : "#b57614",
                   fontVariantNumeric: "tabular-nums",
                   whiteSpace: "nowrap",
                   overflow: "hidden",
@@ -2557,6 +2606,7 @@ ${PROJECTS_GRID_CSS}
             langIcon={options.lang_icon}
             mode={effectiveMode}
             seed={`${data.username}-monokai`}
+            cardWidth={showMinimap ? size.width - 66 : size.width - 20}
             hidePercent={options.hide_percent}
             animated={options.animated}
             palette={palette}
@@ -2675,7 +2725,7 @@ ${PROJECTS_GRID_CSS}
 
         {sec.showFooter && (
           <footer className="wt-mk-status">
-            <span style={{ color: palette.inkMute, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+            <span style={{ minWidth: 0, color: palette.inkMute, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
               <span style={{ color: palette.secondary, fontWeight: 700 }}>Sublime</span> ·{" "}
               {sec.footerItems.join(" · ")}
             </span>
@@ -2763,7 +2813,10 @@ function OneDarkCard({ data, options: rawOptions, error }: CardProps) {
 
   const titleText = truncateText(options.title ?? "Coding Activity", 60);
   const handleText = truncateText(data.displayName, 22);
-  const rangeLabel = truncateText(data.rangeLabel, 22);
+  const rangeLabel = formatResponsiveRangeLabel(data.rangeLabel, size.width, {
+    reservePx: size.width >= 430 ? 295 : 220,
+    charWidthPx: 6.3,
+  });
   const useReversedSplit = !error && size.width >= 430 && sec.kpiCount > 0 && sec.showLangs;
 
   const css = `
@@ -2803,7 +2856,11 @@ ${PROJECTS_GRID_CSS}
   border-radius: 5px;
   border: 1px solid ${palette.hairline};
   color: ${palette.accent};
-  flex-shrink: 0;
+  flex-shrink: 1;
+  max-width: 45%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .wt-od-title {
   font-size: 13.5px;
@@ -2817,6 +2874,8 @@ ${PROJECTS_GRID_CSS}
   align-items: center;
   gap: 6px;
   flex-shrink: 0;
+  max-width: 56%;
+  min-width: 0;
 }
 .wt-od-run-badge {
   font-size: 10px;
@@ -2826,6 +2885,7 @@ ${PROJECTS_GRID_CSS}
   border-radius: 5px;
   border: 1px solid ${palette.hairline};
   color: ${palette.keyword};
+  flex-shrink: 0;
 }
 .wt-od-range {
   font-size: 10px;
@@ -2833,6 +2893,9 @@ ${PROJECTS_GRID_CSS}
   padding: 3px 9px;
   border-radius: 6px;
   white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .wt-onedark-split {
   display: grid;
@@ -3011,7 +3074,7 @@ ${PROJECTS_GRID_CSS}
               </span>
             </div>
             <div className="wt-od-tool-right">
-              <span className="wt-od-run-badge">▶ {data.source}</span>
+              {size.width >= 430 && <span className="wt-od-run-badge">▶ {data.source}</span>}
               <span
                 className="wt-od-range"
                 style={{ backgroundColor: palette.pillBg, color: palette.pillText }}
@@ -3041,6 +3104,7 @@ ${PROJECTS_GRID_CSS}
                     langIcon={options.lang_icon}
                     mode={effectiveMode}
                     seed={`${data.username}-one_dark`}
+                    cardWidth={size.width - 180}
                     hidePercent={options.hide_percent}
                     animated={options.animated}
                     palette={palette}
@@ -3078,6 +3142,7 @@ ${PROJECTS_GRID_CSS}
                       langIcon={options.lang_icon}
                       mode={effectiveMode}
                       seed={`${data.username}-one_dark`}
+                      cardWidth={size.width - 20}
                       hidePercent={options.hide_percent}
                       animated={options.animated}
                       palette={palette}
@@ -3105,7 +3170,7 @@ ${PROJECTS_GRID_CSS}
 
         {sec.showFooter && (
           <footer className="wt-od-footer">
-            <span style={{ color: palette.inkMute, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+            <span style={{ minWidth: 0, color: palette.inkMute, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
               <span style={{ color: palette.accent, fontWeight: 700 }}>Atom · One Dark</span> ·{" "}
               {sec.footerItems.join(" · ")}
             </span>

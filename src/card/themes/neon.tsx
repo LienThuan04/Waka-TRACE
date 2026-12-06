@@ -13,6 +13,7 @@ import {
 import { measureStatusNotice, StatusNotice } from "@/card/parts/status-card";
 import {
   type EditorialPalette,
+  formatResponsiveRangeLabel,
   resolveCardBackground,
   resolveEffectiveMode,
   truncateText,
@@ -238,7 +239,7 @@ ${PROJECTS_GRID_CSS}
               <span>{error ? "Status Notice" : `Live Telemetry · ${data.source.toUpperCase()}`}</span>
             </div>
             <div className="wt-neon-head-row">
-              <div style={{ display: "flex", alignItems: "center", gap: "10px", minWidth: 0 }}>
+              <div style={{ display: "flex", alignItems: "center", gap: "10px", minWidth: 0, flex: 1 }}>
                 <IdeMark
                   editorName={error ? undefined : data.editors[0]?.name}
                   color={palette.ink}
@@ -276,6 +277,7 @@ ${PROJECTS_GRID_CSS}
               <span
                 style={{
                   flexShrink: 0,
+                  maxWidth: "56%",
                   padding: "4px 9px",
                   borderRadius: "6px",
                   backgroundColor: palette.pillBg,
@@ -285,9 +287,15 @@ ${PROJECTS_GRID_CSS}
                   fontSize: "10.5px",
                   fontWeight: 600,
                   lineHeight: "13px",
+                  whiteSpace: "nowrap",
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
                 }}
               >
-                {truncateText(data.rangeLabel, 22)}
+                {formatResponsiveRangeLabel(data.rangeLabel, w, {
+                  reservePx: 230,
+                  charWidthPx: 6.6,
+                })}
               </span>
             </div>
           </header>
@@ -349,6 +357,7 @@ ${PROJECTS_GRID_CSS}
                   langIcon={options.lang_icon}
                   mode={effectiveMode}
                   seed={`${data.username}-neon`}
+                  cardWidth={w - 20}
                   hidePercent={options.hide_percent}
                   animated={options.animated}
                   palette={palette}
@@ -378,6 +387,7 @@ ${PROJECTS_GRID_CSS}
           <footer className="wt-neon-footer" style={{ borderTopColor: palette.hairline }}>
             <span
               style={{
+                minWidth: 0,
                 color: palette.inkMute,
                 whiteSpace: "nowrap",
                 overflow: "hidden",

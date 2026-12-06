@@ -13,6 +13,7 @@ import {
 import { measureStatusNotice, StatusNotice } from "@/card/parts/status-card";
 import {
   type EditorialPalette,
+  formatResponsiveRangeLabel,
   resolveCardBackground,
   resolveEffectiveMode,
   truncateText,
@@ -53,8 +54,8 @@ function getBentoPalette(options: WakaCardOptions): EditorialPalette {
       hairline: options.bg ? "rgba(27, 25, 56, 0.14)" : "#e8e4dd",
       accent: options.accent ?? "#1b1938",
       pillBg: options.accent ?? "#1b1938",
-      pillText: "#ffffff",
-      barTrack: "#ebe8e2",
+      pillText: options.accent && isLightHex(options.accent) ? "#1b1938" : "#ffffff",
+      barTrack: useTranslucentTiles ? "rgba(27, 25, 56, 0.12)" : "#ebe8e2",
     };
   }
   return {
@@ -140,7 +141,13 @@ export function BentoCard({ data, options: rawOptions, error }: CardProps) {
     `${data.displayName} · ${data.source === "wakapi" ? "Wakapi" : "WakaTime"}`,
     44,
   );
-  const rangeLabel = truncateText(data.rangeLabel, 22);
+  const heroRangeLabel = formatResponsiveRangeLabel(data.rangeLabel, Math.round(size.width * 0.6), {
+    reservePx: 155,
+  });
+  const rangeLabel = formatResponsiveRangeLabel(data.rangeLabel, size.width, {
+    reservePx: 220,
+  });
+  const topLangMaxChars = Math.min(32, Math.max(14, Math.floor((size.width - 200) / 10)));
 
   const css = `
 ${styled.css}
@@ -284,7 +291,7 @@ ${PROJECTS_GRID_CSS}
 
                 <div style={{ display: "flex", alignItems: "flex-end", justifyContent: sec.showTotal ? "space-between" : "flex-end", gap: "8px", minWidth: 0 }}>
                   {sec.showTotal && (
-                    <div style={{ minWidth: 0 }}>
+                    <div style={{ minWidth: 0, flex: 1 }}>
                       <div
                         style={{
                           fontSize: "10px",
@@ -304,6 +311,7 @@ ${PROJECTS_GRID_CSS}
                   <span
                     style={{
                       flexShrink: 0,
+                      maxWidth: sec.showTotal ? "55%" : "100%",
                       padding: "4px 9px",
                       borderRadius: "9999px",
                       backgroundColor: heroPillBg,
@@ -311,9 +319,12 @@ ${PROJECTS_GRID_CSS}
                       fontSize: "10.5px",
                       fontWeight: 540,
                       lineHeight: "13px",
+                      whiteSpace: "nowrap",
+                      overflow: "hidden",
+                      textOverflow: "ellipsis",
                     }}
                   >
-                    {truncateText(data.rangeLabel, 18)}
+                    {heroRangeLabel}
                   </span>
                 </div>
               </header>
@@ -436,7 +447,7 @@ ${PROJECTS_GRID_CSS}
                 className="wt-bento-header"
                 style={{ backgroundColor: headerTileBg, color: headerInk }}
               >
-                <div style={{ display: "flex", alignItems: "center", gap: "10px", minWidth: 0 }}>
+                <div style={{ display: "flex", alignItems: "center", gap: "10px", minWidth: 0, flex: 1 }}>
                   <IdeMark
                     editorName={error ? undefined : data.editors[0]?.name}
                     color={headerInk}
@@ -474,6 +485,7 @@ ${PROJECTS_GRID_CSS}
                 <span
                   style={{
                     flexShrink: 0,
+                    maxWidth: "54%",
                     padding: "4px 10px",
                     borderRadius: "9999px",
                     backgroundColor: heroPillBg,
@@ -481,6 +493,9 @@ ${PROJECTS_GRID_CSS}
                     fontSize: "11px",
                     fontWeight: 540,
                     lineHeight: "14px",
+                    whiteSpace: "nowrap",
+                    overflow: "hidden",
+                    textOverflow: "ellipsis",
                   }}
                 >
                   {rangeLabel}
@@ -552,7 +567,7 @@ ${PROJECTS_GRID_CSS}
               </span>
               {topLang && (
                 <span style={{ fontSize: "10.5px", fontWeight: 540, color: palette.inkMute }}>
-                  {truncateText(topLang.name, 14)}
+                  {truncateText(topLang.name, topLangMaxChars)}
                   {!options.hide_percent ? ` · ${topLang.percent.toFixed(0)}%` : ""}
                 </span>
               )}
@@ -563,6 +578,7 @@ ${PROJECTS_GRID_CSS}
               langIcon={options.lang_icon}
               mode={effectiveMode}
               seed={`${data.username}-bento`}
+              cardWidth={size.width - 24}
               hidePercent={options.hide_percent}
               animated={options.animated}
               palette={palette}

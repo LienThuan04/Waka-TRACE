@@ -13,6 +13,7 @@ import {
 import { measureStatusNotice, StatusNotice } from "@/card/parts/status-card";
 import {
   type EditorialPalette,
+  formatResponsiveRangeLabel,
   resolveCardBackground,
   resolveEffectiveMode,
   truncateText,
@@ -116,7 +117,10 @@ export function TerminalCard({ data, options: rawOptions, error }: CardProps) {
   const effectiveMode = resolveEffectiveMode(options.mode, options.bg, options.gradient);
   const promptAccent =
     options.accent ?? (effectiveMode === "dark" ? "#2dd4bf" : "#155555");
-  const rangeMaxChars = Math.min(32, Math.max(16, Math.floor(size.width / 22)));
+  const rangeLabel = formatResponsiveRangeLabel(data.rangeLabel, size.width, {
+    reservePx: 230,
+    charWidthPx: 6.8,
+  });
 
   const css = `
 ${styled.css}
@@ -131,7 +135,10 @@ ${styled.css}
 .wt-term-dot { width: 9px; height: 9px; border-radius: 9999px; }
 .wt-term-title { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1; font-size: 11px; }
 .wt-term-title-text { min-width: 0; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.wt-term-range { flex-shrink: 0; font-size: 11px; white-space: nowrap; }
+.wt-term-range {
+  flex-shrink: 0; font-size: 11px; white-space: nowrap;
+  max-width: 55%; overflow: hidden; text-overflow: ellipsis;
+}
 .wt-term-cmd {
   height: 22px; font-size: 12px; line-height: 22px;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
@@ -182,7 +189,7 @@ ${PROJECTS_GRID_CSS}
                 </div>
                 <span className="wt-term-title" style={{ color: palette.inkMute }}>
                   <IdeMark
-                    editorName={data.editors[0]?.name}
+                    editorName={error ? undefined : data.editors[0]?.name}
                     color={palette.ink}
                     accent={palette.accent}
                     mode={effectiveMode}
@@ -195,7 +202,7 @@ ${PROJECTS_GRID_CSS}
                 </span>
               </div>
               <span className="wt-term-range" style={{ color: palette.inkMute }}>
-                {truncateText(data.rangeLabel, rangeMaxChars)}
+                {rangeLabel}
               </span>
             </div>
             <div className="wt-term-cmd">
@@ -246,6 +253,7 @@ ${PROJECTS_GRID_CSS}
                   langIcon={options.lang_icon}
                   mode={effectiveMode}
                   seed={`${data.username}-terminal`}
+                  cardWidth={size.width}
                   hidePercent={options.hide_percent}
                   animated={options.animated}
                   palette={palette}
@@ -270,7 +278,7 @@ ${PROJECTS_GRID_CSS}
 
         {sec.showFooter && (
           <footer className="wt-term-footer" style={{ borderTopColor: palette.hairline }}>
-            <span style={{ color: palette.inkMute, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+            <span style={{ minWidth: 0, color: palette.inkMute, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
               {sec.footerItems.join(" | ")}
             </span>
             <span style={{ color: palette.inkFaint, flexShrink: 0 }}>exit 0</span>

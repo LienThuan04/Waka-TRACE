@@ -35,6 +35,8 @@ export const PROJECTS_GRID_CSS = `
   line-height: 14px;
 }
 .wt-proj-name {
+  min-width: 0;
+  flex: 1;
   font-weight: 540;
   white-space: nowrap;
   overflow: hidden;
@@ -59,6 +61,11 @@ export function ProjectsGrid({
 }) {
   if (projects.length === 0) return null;
   const cols = getProjectsColumns(cardWidth);
+  const chipWidth = Math.floor((cardWidth - 44 - (cols - 1) * PROJECT_GRID_GAP) / cols);
+  const maxNameChars = Math.min(
+    48,
+    Math.max(16, Math.floor(Math.max(96, chipWidth - 82) / 6.4)),
+  );
 
   return (
     <div
@@ -75,7 +82,7 @@ export function ProjectsGrid({
             color: palette.ink,
           }}
         >
-          <span className="wt-proj-name">{truncateText(proj.name, 16)}</span>
+          <span className="wt-proj-name">{truncateText(proj.name, maxNameChars)}</span>
           <span className="wt-proj-time" style={{ color: palette.inkMute }}>
             {proj.text}
           </span>

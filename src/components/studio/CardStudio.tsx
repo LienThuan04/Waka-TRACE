@@ -872,7 +872,7 @@ export function CardStudio({
                         ? `WakaTime locks public "/stats/{range}" requests to your profile's configured public range (${effectiveData.rangeLabel}). `
                         : ""}
                       {!options.hide_projects && effectiveData.projects.length === 0
-                        ? 'WakaTime public "/stats" does not expose project breakdowns (only "today" via plugin API key or Wakapi returns range projects). '
+                        ? 'WakaTime public "/stats" does not expose project breakdowns unless an owner API key or Wakapi is configured. '
                         : ""}
                       {!options.hide_best_day && !effectiveData.bestDay
                         ? 'This range payload has no "best_day" record from WakaTime. '
