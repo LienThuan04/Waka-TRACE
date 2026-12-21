@@ -27,23 +27,23 @@
     "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts"
   },
   "dependencies": {
-    "@opennextjs/cloudflare": "^1.21.0",
-    "next": "16.5.1",
+    "@opennextjs/cloudflare": "^1.21.2",
+    "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "thesvg": "^4.1.2",
+    "thesvg": "^4.1.6",
     "zod": "4.6.7"
   },
   "devDependencies": {
     "@types/node": "26.6.12",
-    "@types/react": "19.3.3",
+    "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "@xmldom/xmldom": "0.9.12",
     "eslint": "9.39.5",
-    "eslint-config-next": "16.5.1",
-    "tsx": "^4.23.15",
+    "eslint-config-next": "16.5.3",
+    "tsx": "^4.23.16",
     "typescript": "6.0.3",
     "vitest": "5.1.2",
-    "wrangler": "^4.173.1"
+    "wrangler": "^4.176.0"
   }
 }
