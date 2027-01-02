@@ -138,8 +138,8 @@
       "mode": "dark",
       "width": 460,
       "height": 249,
-      "bytes": 9207,
-      "sha256": "30db93a1d31c366a8118d20044c64a404b4ab9effe31e3376874b5d75c621469"
+      "bytes": 9127,
+      "sha256": "b4cf2059756973d87dfcbf2f21a4bb906680991d6330102de14d8618415c5857"
     },
     {
       "relPath": "editorial-light.svg",
@@ -158,8 +158,8 @@
       "mode": "dark",
       "width": 460,
       "height": 249,
-      "bytes": 9202,
-      "sha256": "37c50f066eb694cf8f0f9d62e71da3f0c1824b1a9ee57fe0377c4f6e27af5154"
+      "bytes": 9122,
+      "sha256": "0b6d14453bc7ef17e4c436987a6d0dabce8a41ac02c332e205d9b4e5f864b11b"
     },
     {
       "relPath": "editorial-projects-dark.svg",

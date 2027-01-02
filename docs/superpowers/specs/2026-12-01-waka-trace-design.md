@@ -112,7 +112,7 @@ URL query params ────────► parseOptions() ─► WakaCardOptio
   - Zero remote `<img>` or external fonts
 ```
 
-- **Zero external image/font fetches during SVG render:** All icons (editor/OS glyphs, code flame badges, clock, sparklines), progress bars, donut/ring arcs, and background patterns are inline SVG + scoped CSS. Result: ~10–40 KB SVG payloads, sub-150ms server render, immune to GitHub Camo external-fetch failures and 4s timeouts.
+- **Zero external image/font fetches during SVG render:** All icons (editor/OS glyphs, chrono trace emblems, clock, sparklines), progress bars, donut/ring arcs, and background patterns are inline SVG + scoped CSS. Result: ~10–40 KB SVG payloads, sub-150ms server render, immune to GitHub Camo external-fetch failures and 4s timeouts.
 - **Always HTTP 200 on `/api/[username]`:** Invalid usernames, private profiles, compiling states, or upstream failures return clean, themed SVG cards with HTTP 200 so GitHub READMEs never show broken image icons.
 - **Cache headers (`src/lib/cache-policy.ts`):**
   - Complete fresh snapshot: `public, max-age=0, s-maxage=300, stale-while-revalidate=3600`
@@ -193,8 +193,8 @@ Parsed by `parseOptions()` with Zod; unknown keys ignored; invalid fields fall b
 
 ## 9. Original App Icon
 
-- Same family DNA as **Spotify-SPARK** and **Discord-PULSE**: cosmic flame rising from the 3-spike collar and four-point star, shaded in Waka-TRACE's signature palette (`#c9b4fa` soft violet to `#155555` / `#2dd4bf` teal), paired with a `</>` code-trace badge.
-- Stored identically at `public/brand/icon.svg` and `src/app/icon.svg` (verified by tests), inlined as Card Studio's favicon and header mark.
+- Chrono Trace geometric mark: an open 270° deep indigo telemetry dial (`#4F46E5`) framing a rising three-segment teal activity trace and terminal node (`#14B8A6`).
+- Stored identically at `public/brand/icon.svg` and `src/app/icon.svg` (verified by tests), inlined as Card Studio's favicon and header mark, with a geometric `<TraceMark />` cutout used for fallback card headers.
 
 ## 10. Phased Delivery Plan
 

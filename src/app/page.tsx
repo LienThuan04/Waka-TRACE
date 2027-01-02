@@ -23,7 +23,7 @@ async function resolveOrigin(): Promise<string> {
     // Fallback outside request scope.
   }
 
-  return "https://waka-trace.vercel.app";
+  return "https://wakatrace.vercel.app";
 }
 
 export default async function HomePage() {

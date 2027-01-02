@@ -1,4 +1,4 @@
-<p align="center"><img src="public/brand/icon.svg" width="112" alt="Waka-TRACE icon: an indigo flame and code brackets emblem" /></p>
+<p align="center"><img src="public/brand/icon.svg" width="112" alt="Waka-TRACE icon: an open indigo chrono dial framing an ascending teal activity trace" /></p>
 
 # Waka-TRACE
 
@@ -20,10 +20,10 @@ Show coding time, daily average, best day, top languages with GitHub Linguist co
    - **Display code time publicly**
    - **Display languages, editors, os, categories publicly**
 2. Copy your WakaTime **Username** or **User ID** (with or without a leading `@` — leading `@` is stripped automatically). **No API key is required for public profiles.**
-3. Open your deployed **Card Studio** (`/`), enter your username or ID, pick a theme and style axes, and copy Markdown, HTML, `<picture>`, Live iframe, SVG URL, or JSON URL. Or replace `YOUR_WAKATIME_USERNAME` below with your own handle and `https://your-deployment.vercel.app` with your deployment origin:
+3. Open **Card Studio** ([`https://wakatrace.vercel.app`](https://wakatrace.vercel.app) or your own deployment `/`), enter your username or ID, pick a theme and style axes, and copy Markdown, HTML, `<picture>`, Live iframe, SVG URL, or JSON URL. Or replace `YOUR_WAKATIME_USERNAME` below with your own handle (and replace `https://wakatrace.vercel.app` with your own origin if self-hosting):
 
 ```markdown
-[![Coding activity](https://your-deployment.vercel.app/api/YOUR_WAKATIME_USERNAME?theme=editorial)](https://wakatime.com/@YOUR_WAKATIME_USERNAME)
+[![Coding activity](https://wakatrace.vercel.app/api/YOUR_WAKATIME_USERNAME?theme=editorial)](https://wakatime.com/@YOUR_WAKATIME_USERNAME)
 ```
 
 > Using **Wakapi** instead of WakaTime? Add `source=wakapi` (or pick **Wakapi (Compat API)** in Card Studio) so requests route through `/api/compat/wakatime/v1/users/{username}/stats/{range}`.
@@ -153,5 +153,9 @@ pnpm dev
 - `/api/{username}` returns a self-contained SVG snapshot (`Content-Type: image/svg+xml; charset=utf-8`, always HTTP `200` even for private/compiling/empty/unknown profiles so GitHub never shows broken image icons). New telemetry updates on each fresh HTTP request within GitHub Camo cache rules.
 - `/live/{username}` renders a live React card with auto-refresh and posts its height (`{ type: "wt:height", height }`) to parent windows for seamless portfolio embeds. Copy **Live iframe** from Card Studio and review the safe parent listener snippet in the [Wiki iframe guide](https://github.com/LienThuan04/Waka-TRACE/wiki#iframe-and-auto-resize).
 - `/api/{username}/stats` exposes normalized CORS-enabled JSON metrics for custom portfolio widgets.
+
+## Icon
+
+The app icon ([public/brand/icon.svg](public/brand/icon.svg), also the favicon `src/app/icon.svg` and Card Studio's header emblem) is original vector artwork: a 270° open indigo dial (`#4F46E5`) framing a rising teal activity trace and terminal node (`#14B8A6`). In empty or generic IDE states, `<TraceMark />` renders the matching inline vector dial and trace emblem.
 
 Maintained by [LianHarman(LienThuan04)](https://github.com/LienThuan04) under the [MIT License](LICENSE).

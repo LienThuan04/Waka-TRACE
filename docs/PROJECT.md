@@ -20,7 +20,7 @@
 | `/api/[username]` | Render card **SVG** tự chứa 100% (`image/svg+xml; charset=utf-8`, luôn HTTP `200` kể cả khi profile private/compiling/empty/not_found). Logo header tự nhận diện IDE đang hoạt động qua `IdeMark` (`src/card/parts/ide-icons.tsx`, dùng icon inline tree-shaken từ gói `thesvg`), không fetch ảnh ngoài lúc render. |
 | `/api/[username]/stats` | JSON stats đã chuẩn hóa (CORS `*`) dùng cho Studio, `/live/[username]` và các trang Portfolio ngoài. |
 | `/live/[username]` | Render **Live card** cho website/iframe; gửi chiều cao qua `postMessage({ type: "wt:height", height })`. |
-| `/icon.svg` | Icon thương hiệu gốc trùng khớp byte-by-byte với `public/brand/icon.svg`. |
+| `/icon.svg` | Icon Chrono Trace gốc (vòng đo chàm `#4F46E5` khuyết góc 270° cùng đường trace tăng dần và điểm nút xanh ngọc `#14B8A6`), trùng khớp byte-by-byte với `public/brand/icon.svg`. |
 
 ## Themes & Style Axes (34 query params)
 

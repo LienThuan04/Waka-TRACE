@@ -1,4 +1,4 @@
-<p align="center"><img src="https://github.com/LienThuan04/Waka-TRACE/raw/main/public/brand/icon.svg" width="96" alt="Waka-TRACE icon" /></p>
+<p align="center"><img src="https://github.com/LienThuan04/Waka-TRACE/raw/main/public/brand/icon.svg" width="96" alt="Waka-TRACE icon: an open indigo chrono dial with an ascending teal activity trace" /></p>
 
 # Waka-TRACE Wiki
 
@@ -23,6 +23,7 @@
 13. [Troubleshooting](#troubleshooting)
 14. [Development](#development)
 15. [Feedback and ideas](#feedback-and-ideas)
+16. [Icon](#icon)
 
 ## Card Studio
 
@@ -153,7 +154,7 @@ Waka-TRACE bundles tree-shaken subpath icons from [`thesvg`](https://github.com/
 | `svg` | Renders the inline [`thesvg`](https://github.com/glincker/thesvg) logo whenever a language is recognized and falls back automatically to the Linguist colored dot for obscure or unlisted languages | <img src="https://github.com/LienThuan04/Waka-TRACE/raw/main/public/examples/styles/lang-icon-svg.svg" width="320" alt="lang_icon=svg" /> |
 
 **31 Active IDE Header Marks (`IdeMark`):**  
-The top-left header emblem automatically reflects your #1 recorded editor (`editors[0].name`). Supported IDEs (`thesvg`): `VS Code`, `VSCodium`, `Cursor`, `Windsurf`, `Antigravity`, `Visual Studio`, `LazyVim`, `Neovim`, `Vim`, `IntelliJ IDEA`, `WebStorm`, `PyCharm`, `GoLand`, `PhpStorm`, `Rider`, `CLion`, `DataGrip`, `JetBrains Fleet`, `Android Studio`, `Xcode`, `Zed`, `Sublime Text`, `Emacs`, `Trae`, `Jupyter`, `Eclipse`, `Helix`, `Atom`, `Replit`, `Kiro`, and `RStudio`. Unlisted editor names render a clean generic IDE vector icon, and empty telemetry states render the signature `<TraceMark />` flame emblem.
+The top-left header emblem automatically reflects your #1 recorded editor (`editors[0].name`). Supported IDEs (`thesvg`): `VS Code`, `VSCodium`, `Cursor`, `Windsurf`, `Antigravity`, `Visual Studio`, `LazyVim`, `Neovim`, `Vim`, `IntelliJ IDEA`, `WebStorm`, `PyCharm`, `GoLand`, `PhpStorm`, `Rider`, `CLion`, `DataGrip`, `JetBrains Fleet`, `Android Studio`, `Xcode`, `Zed`, `Sublime Text`, `Emacs`, `Trae`, `Jupyter`, `Eclipse`, `Helix`, `Atom`, `Replit`, `Kiro`, and `RStudio`. Unlisted editor names render a clean generic IDE vector icon, and empty telemetry states render the signature `<TraceMark />` chrono trace emblem.
 
 **57 Language SVG Icons (`LanguageMarker`):**  
 Exact normalized alias matching (preventing short language names like `C` or `R` from false-matching longer strings) supports:
@@ -280,28 +281,28 @@ All query parsing lives in [`src/lib/options.ts`](https://github.com/LienThuan04
 
 ```html
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://your-deployment.vercel.app/api/YOUR_WAKATIME_USERNAME?theme=editorial&mode=dark&chart_style=bar&lang_icon=svg&pattern=aurora&pattern_opacity=25&hide_projects=false" />
-  <source media="(prefers-color-scheme: light)" srcset="https://your-deployment.vercel.app/api/YOUR_WAKATIME_USERNAME?theme=editorial&mode=light&chart_style=bar&lang_icon=svg&pattern=aurora&pattern_opacity=25&hide_projects=false" />
-  <img src="https://your-deployment.vercel.app/api/YOUR_WAKATIME_USERNAME?theme=editorial&mode=dark&chart_style=bar&lang_icon=svg&pattern=aurora&pattern_opacity=25&hide_projects=false" alt="Coding Activity" width="460" height="456" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://wakatrace.vercel.app/api/YOUR_WAKATIME_USERNAME?theme=editorial&mode=dark&chart_style=bar&lang_icon=svg&pattern=aurora&pattern_opacity=25&hide_projects=false" />
+  <source media="(prefers-color-scheme: light)" srcset="https://wakatrace.vercel.app/api/YOUR_WAKATIME_USERNAME?theme=editorial&mode=light&chart_style=bar&lang_icon=svg&pattern=aurora&pattern_opacity=25&hide_projects=false" />
+  <img src="https://wakatrace.vercel.app/api/YOUR_WAKATIME_USERNAME?theme=editorial&mode=dark&chart_style=bar&lang_icon=svg&pattern=aurora&pattern_opacity=25&hide_projects=false" alt="Coding Activity" width="460" height="456" />
 </picture>
 ```
 
 **Tokyo Night VS Code workbench card with `hex` honeycomb mesh and SVG language logos:**
 
 ```text
-https://your-deployment.vercel.app/api/YOUR_WAKATIME_USERNAME?theme=tokyo_night&pattern=hex&pattern_opacity=24&lang_icon=svg
+https://wakatrace.vercel.app/api/YOUR_WAKATIME_USERNAME?theme=tokyo_night&pattern=hex&pattern_opacity=24&lang_icon=svg
 ```
 
 **Blueprint card with custom tint, scale, dashed border, and monospace typography:**
 
 ```text
-https://your-deployment.vercel.app/api/YOUR_WAKATIME_USERNAME?theme=blueprint&pattern=blueprint&pattern_color=38bdf8&pattern_opacity=30&pattern_scale=120&border=dashed&font=mono&lang_icon=svg
+https://wakatrace.vercel.app/api/YOUR_WAKATIME_USERNAME?theme=blueprint&pattern=blueprint&pattern_color=38bdf8&pattern_opacity=30&pattern_scale=120&border=dashed&font=mono&lang_icon=svg
 ```
 
 **Self-hosted Wakapi user over `last_30_days`:**
 
 ```text
-https://your-deployment.vercel.app/api/YOUR_WAKAPI_USERNAME?source=wakapi&range=last_30_days&theme=terminal
+https://wakatrace.vercel.app/api/YOUR_WAKAPI_USERNAME?source=wakapi&range=last_30_days&theme=terminal
 ```
 
 [↑ Back to contents](#contents)
@@ -386,7 +387,7 @@ When you clone or fork **Waka-TRACE** to run your own deployment:
 ```html
 <iframe
   id="waka-trace-card"
-  src="https://your-deployment.vercel.app/live/YOUR_WAKATIME_USERNAME?theme=editorial&mode=dark&bg=transparent"
+  src="https://wakatrace.vercel.app/live/YOUR_WAKATIME_USERNAME?theme=editorial&mode=dark&bg=transparent"
   title="Live Coding Activity"
   width="460"
   height="364"
@@ -521,7 +522,7 @@ GitHub proxies every external Markdown image through **GitHub Camo**, which enfo
 Inspect live headers and payload size directly with `curl`:
 
 ```sh
-curl -sI "https://your-deployment.vercel.app/api/YOUR_WAKATIME_USERNAME?theme=editorial"
+curl -sI "https://wakatrace.vercel.app/api/YOUR_WAKATIME_USERNAME?theme=editorial"
 ```
 
 [↑ Back to contents](#contents)
@@ -657,5 +658,11 @@ More themes and telemetry integrations are always welcome. Suggest a new theme l
 - [Open an Issue](https://github.com/LienThuan04/Waka-TRACE/issues) (using the **Bug Report** or **Theme / Feature Request** forms)
 - [LianHarman(LienThuan04) on GitHub](https://github.com/LienThuan04)
 - Card Studio's **Coming soon** tile and footer **Suggest a theme or feature** link (`FEEDBACK_URL`)
+
+[↑ Back to contents](#contents)
+
+## Icon
+
+The app icon ([`public/brand/icon.svg`](https://github.com/LienThuan04/Waka-TRACE/blob/main/public/brand/icon.svg), also the favicon `src/app/icon.svg` and Card Studio's header emblem) is original vector artwork: a 270° open indigo dial (`#4F46E5`) framing a rising teal activity trace and terminal node (`#14B8A6`). Empty telemetry states and generic IDE cards render the matching `<TraceMark />` emblem.
 
 [↑ Back to contents](#contents)

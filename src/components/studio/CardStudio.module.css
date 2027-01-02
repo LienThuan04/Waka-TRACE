@@ -40,6 +40,9 @@
   height: 30px;
   border-radius: var(--radius-sm);
   display: block;
+  padding: 3px;
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.96);
 }
 
 .navLinks {

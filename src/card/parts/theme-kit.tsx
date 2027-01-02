@@ -136,7 +136,7 @@ export function formatResponsiveRangeLabel(
   return truncateText(clean, budget);
 }
 
-/** Inline cosmic flame + code-trace emblem (zero external assets). */
+/** Inline Chrono Trace dial + rising telemetry trace emblem (zero external assets). */
 export function TraceMark({
   color,
   accent,
@@ -156,16 +156,14 @@ export function TraceMark({
       style={{ flexShrink: 0, display: "block" }}
     >
       <path
-        d="M12 2.5C13.8 5.2 17 7.1 17 11.4C17 14.9 14.8 17.5 12 17.5C9.2 17.5 7 14.9 7 11.4C7 9.1 8.1 7.3 9.2 6C9.3 7.6 10.2 8.4 10.8 8.4C11.4 8.4 12 7.6 12 5.4V2.5Z"
+        d="M11.6 3V5.8A6.2 6.2 0 1 0 17.8 12H20.6A9 9 0 1 1 11.6 3Z"
         fill={accent}
       />
       <path
-        d="M7.5 19.2L10.2 17.6L12 20.5L13.8 17.6L16.5 19.2"
-        stroke={color}
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
+        d="M7 13.5L11.3 9.2L13.7 11.6L16.7 8.6L18.4 10.3L13.7 15L11.3 12.6L8.7 15.2Z"
+        fill={color}
       />
+      <circle cx="19.2" cy="7.6" r="1.85" fill={color} />
     </svg>
   );
 }

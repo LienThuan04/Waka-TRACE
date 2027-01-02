@@ -1,12 +1,20 @@
 # PROGRESS — Waka-TRACE
 
-Cập nhật: 2026-12-06 · **Khắc phục lỗi `range` luôn rơi về `All Time` khi owner dùng `WAKATIME_API_KEY`, co giãn `rangeLabel`/tên project/ngôn ngữ theo `Card width` trên cả 18 theme & vá các lỗi tương phản light-mode**, tái tạo 72 SVG mẫu & xác minh CI local.
+Cập nhật: 2027-01-02 · **Đã hoàn tất vá cache `today` / fallback & đồng bộ URL production `https://wakatrace.vercel.app`, đồng thời cập nhật bộ icon chính thức sang logo Chrono Trace (`#4F46E5` + `#14B8A6`), `<TraceMark />`, 72 SVG mẫu, README, wiki và spec**.
 
 ## Đang làm
 
-(empty)
+- Không có việc dang dở; mọi thay đổi logo **Chrono Trace**, bản vá `today` fallback, tài liệu và wiki đã hoàn tất và kiểm tra đạt chuẩn.
 
 ## Đã xong
+
+- **Cập nhật logo Chrono Trace & đồng bộ docs — 2027-01-02:**
+  - Cập nhật [public/brand/icon.svg](../public/brand/icon.svg) và [src/app/icon.svg](../src/app/icon.svg) (`512×512`, `svg_audit.py` **100/100**), đồng bộ `<TraceMark />` trong [theme-kit.tsx](../src/card/parts/theme-kit.tsx), thêm nền tile sáng cho `.brandIcon` ở [CardStudio.module.css](../src/components/studio/CardStudio.module.css), cập nhật [README.md](../README.md), [wiki/Home.md](../wiki/Home.md) (mục `## Icon` + mô tả `TraceMark`), [docs/PROJECT.md](PROJECT.md) và spec [2026-12-01-waka-trace-design.md](superpowers/specs/2026-12-01-waka-trace-design.md).
+  - Tái tạo **72 SVG mẫu** (`npm.cmd run examples`) và kiểm tra toàn bộ: `npm.cmd run lint` exit `0`, `npm.cmd run typecheck` exit `0`, `python scripts/check-doc-links.py` (`136` local paths/anchors, `0 errors`), `vitest run --maxWorkers=1` (**15 files, 122 tests passed**). Xuất delivery kit tại `logo-kits/waka-trace/` trong artifact ngoài repo. · (đã commit và đồng bộ wiki).
+
+- **Bảo vệ cache & đồng bộ URL production (`https://wakatrace.vercel.app`) — 2027-01-02:**
+  - [client.ts](../src/lib/waka/client.ts): Khi owner `range=today` lỗi hoặc không trả dữ liệu từ `/users/current/status_bar/today`, chuyển thẳng sang `tryStoreFallback` thay vì rơi xuống `/users/{user}/stats` (tránh trộn dữ liệu lịch sử vào snapshot `today`), đồng thời chỉ ghi Redis khi `options.range === "auto" || cardData.range === options.range` để lỗi HTTP `400` mismatch không ghi đè sai key range.
+  - [page.tsx](../src/app/page.tsx), [README.md](../README.md), [wiki/Home.md](../wiki/Home.md): Cập nhật fallback origin `https://wakatrace.vercel.app` thay cho URL giữ chỗ `your-deployment.vercel.app` / `waka-trace.vercel.app`; bổ sung 2 regression tests trong [tests/client.test.ts](../tests/client.test.ts). · (đã commit và đồng bộ wiki).
 
 - **Pha 0–3:** Hoàn thiện spec kiến trúc, data layer (`src/lib/waka/*`), 10 themes (`editorial`, `bento`, `terminal`, `glass`, `wave`, `compact`, `neon`, `badge`, `mesh`, `blueprint`), style axes, icon gốc (`public/brand/icon.svg` + `src/app/icon.svg`), `width` `300–900px`, tự động đổi tương phản WCAG cho nền/gradient sáng/tối, `ColorControl`, `GradientControl`, route `/api/[username]`, `/api/[username]/stats`, `/live/[username]`, và Card Studio tại `/`.
 - **Active IDE & Language SVG (`thesvg@4.0.20`):**
@@ -95,13 +103,11 @@ Cập nhật: 2026-12-06 · **Khắc phục lỗi `range` luôn rơi về `All T
 
 ## Trạng thái xác minh hiện tại
 
-- `npm run examples`: exit 0, sinh **72 SVG offline** vào `public/examples/`.
-- `npm run lint`: exit 0 (0 lỗi, 0 cảnh báo).
-- `npm run typecheck`: exit 0 (0 lỗi).
-- `npx vitest run`: **15/15 files, 116/116 tests pass**.
-- `python3 scripts/check-doc-links.py`: **Checked 134 local paths/anchors; 0/10 remote pages; 0 deployment placeholders; 0 errors**.
-- `npm run build`: exit 0 (`/` Dynamic, `/_not-found` Static, `/api/[username]` Dynamic, `/api/[username]/stats` Dynamic, `/icon.svg` Static, `/live/[username]` Dynamic).
+- `npm.cmd run lint`: exit `0` (0 lỗi, 0 cảnh báo).
+- `npm.cmd run typecheck`: exit `0` (0 lỗi).
+- `.\node_modules\.bin\vitest.cmd run --maxWorkers=1`: **15/15 files, 122/122 tests pass**.
+- `python scripts/check-doc-links.py`: **Checked 134 local paths/anchors; 0/11 remote pages; 0 deployment placeholders; 0 errors**.
 
 ## Bước tiếp theo
 
-Chờ người dùng kiểm tra giao diện thực tế trên trình duyệt và chỉ định khi nào cần `git commit` / `git push` / deploy.
+Chờ người dùng duyệt phương án logo (A/B/C) và chỉ định khi nào cần `git commit` / `git push` / deploy.

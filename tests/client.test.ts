@@ -336,5 +336,118 @@ describe("fetchWakaStats", () => {
       { url: "https://wakatime.com/api/v1/users/torvalds/stats/last_7_days", auth: undefined },
     ]);
   });
+
+  it("uses Redis today fallback without falling back to historical public /stats when owner today fails", async () => {
+    const requestedUrls: string[] = [];
+    const writes: string[] = [];
+    const cachedToday = JSON.stringify({
+      username: "66e506fe-4593-425e-9957-fefffdd20a83",
+      displayName: "LianHarman",
+      source: "wakatime",
+      range: "today",
+      rangeLabel: "Today",
+      totalSeconds: 3600,
+      totalText: "1 hr",
+      dailyAvgSeconds: 3600,
+      dailyAvgText: "1 hr",
+      bestDay: null,
+      languages: [{ name: "TypeScript", totalSeconds: 3600, percent: 100, text: "1 hr", digital: "1:00:00", color: "#3178c6" }],
+      editors: [],
+      operatingSystems: [],
+      projects: [],
+      categories: [],
+      aiModels: [],
+      days: [],
+      isUpToDate: true,
+      isIncludingToday: true,
+      fromCache: false,
+    });
+
+    const res = await fetchWakaStats("66e506fe-4593-425e-9957-fefffdd20a83", {
+      source: "wakatime",
+      range: "today",
+      displayName: "LianHarman",
+      maxLangs: 5,
+      maxProjects: 3,
+      hideOther: false,
+      fetchImpl: async (input) => {
+        const url = String(input);
+        requestedUrls.push(url);
+        if (url.includes("/status_bar/today")) {
+          return mockJsonResponse(500, { error: "Upstream down" });
+        }
+        if (url.startsWith("https://upstash.example.com/get/")) {
+          return mockJsonResponse(200, { result: cachedToday });
+        }
+        if (url.startsWith("https://upstash.example.com")) {
+          writes.push(url);
+          return mockJsonResponse(200, { result: "OK" });
+        }
+        throw new Error(`Unexpected public stats call: ${url}`);
+      },
+      env: {
+        WAKATIME_API_KEY: "waka_secret_test",
+        WAKATIME_OWNER_USERNAME: "66e506fe-4593-425e-9957-fefffdd20a83",
+        KV_REST_API_URL: "https://upstash.example.com",
+        KV_REST_API_TOKEN: "token123",
+      },
+    });
+
+    expect(requestedUrls.some((url) => url.includes("/users/66e506fe-4593-425e-9957-fefffdd20a83/stats"))).toBe(false);
+    expect(writes).toEqual([]);
+    expect(res.status).toBe("ok");
+    expect(res.fromStore).toBe(true);
+    expect(res.data.range).toBe("today");
+
+    const errRes = await fetchWakaStats("66e506fe-4593-425e-9957-fefffdd20a83", {
+      source: "wakatime",
+      range: "today",
+      maxLangs: 5,
+      maxProjects: 3,
+      hideOther: false,
+      fetchImpl: async () => {
+        throw new Error("Network error");
+      },
+      env: {
+        WAKATIME_API_KEY: "waka_secret_test",
+        WAKATIME_OWNER_USERNAME: "66e506fe-4593-425e-9957-fefffdd20a83",
+      },
+    });
+    expect(errRes.status).toBe("upstream_error");
+  });
+
+  it("does not overwrite a requested range snapshot in Redis after a 400 range-mismatch fallback", async () => {
+    const upstashPosts: unknown[] = [];
+    const res = await fetchWakaStats("66e506fe-4593-425e-9957-fefffdd20a83", {
+      source: "wakatime",
+      range: "last_7_days",
+      maxLangs: 5,
+      maxProjects: 3,
+      hideOther: false,
+      fetchImpl: async (input, init) => {
+        const url = String(input);
+        if (url.endsWith("/stats/last_7_days")) {
+          return mockJsonResponse(400, {
+            error: "Time range not matching user's public stats range.",
+          });
+        }
+        if (url.startsWith("https://upstash.example.com")) {
+          upstashPosts.push(init?.body ? JSON.parse(String(init.body)) : url);
+          return mockJsonResponse(200, { result: "OK" });
+        }
+        return mockJsonResponse(200, {
+          data: { ...activeFixture.data, range: "all_time" },
+        });
+      },
+      env: {
+        KV_REST_API_URL: "https://upstash.example.com",
+        KV_REST_API_TOKEN: "token123",
+      },
+    });
+
+    expect(res.status).toBe("ok");
+    expect(res.data.range).toBe("all_time");
+    expect(upstashPosts).toEqual([]);
+  });
 });
 

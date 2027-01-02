@@ -179,8 +179,27 @@ export async function fetchWakaStats(
           await writeStatsSnapshot(cardData, "today", fetchImpl, env);
           return { status: "ok", data: cardData, complete: true };
         }
+        // Never fall through to public /stats for range=today; that returns historical
+        // all-time metrics and would pollute the "today" Redis snapshot.
+        return tryStoreFallback(
+          options,
+          cleanUser,
+          "upstream_error",
+          "Today's stats unavailable",
+          "Could not reach WakaTime today's status bar endpoint. Please try again shortly.",
+          fetchImpl,
+          env,
+        );
       } catch {
-        // Fall through to standard public endpoint / store fallback.
+        return tryStoreFallback(
+          options,
+          cleanUser,
+          "upstream_error",
+          "Today's stats unavailable",
+          "Could not reach WakaTime today's status bar endpoint. Please try again shortly.",
+          fetchImpl,
+          env,
+        );
       }
     } else {
       const ownerStatsUrl = buildOwnerStatsUrl(base, options.range);
@@ -374,7 +393,10 @@ export async function fetchWakaStats(
       };
     }
 
-    await writeStatsSnapshot(cardData, options.range, fetchImpl, env);
+    // Do not overwrite an explicit requested range's Redis key if a 400 mismatch fell back to another window.
+    if (options.range === "auto" || cardData.range === options.range) {
+      await writeStatsSnapshot(cardData, options.range, fetchImpl, env);
+    }
     return { status: "ok", data: cardData, complete: true };
   } catch {
     return tryStoreFallback(
